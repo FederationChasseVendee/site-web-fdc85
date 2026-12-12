@@ -1,15 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFileSync } from "node:fs";
-import vm from "node:vm";
-import ts from "typescript";
-import { getUpcomingEvents } from "../src/lib/agenda.ts";
+import { getUpcomingEvents, removePastAgendaEvents } from "../src/lib/agenda.ts";
 
 test("la fermeture reste affichée jusqu'au 28 février inclus puis disparaît", () => {
   const closure = { title: "Fermeture de la chasse", date: new Date("2027-02-28") };
-  assert.deepEqual(getUpcomingEvents([closure], "2027-02-27"), [closure]);
-  assert.deepEqual(getUpcomingEvents([closure], "2027-02-28"), [closure]);
-  assert.deepEqual(getUpcomingEvents([closure], "2027-03-01"), []);
+  assert.deepEqual(getUpcomingEvents([closure], new Date("2027-02-27T12:00:00Z")), [closure]);
+  assert.deepEqual(getUpcomingEvents([closure], new Date("2027-02-28T22:59:59Z")), [closure]);
+  assert.deepEqual(getUpcomingEvents([closure], new Date("2027-02-28T23:00:00Z")), []);
 });
 
 test("l'agenda mélange les événements et les formations sans perdre les sessions en cours", () => {
@@ -19,14 +16,12 @@ test("l'agenda mélange les événements et les formations sans perdre les sessi
     { title: "Formation terminée", date: new Date("2027-02-25"), endDate: new Date("2027-02-27") },
     ...[1, 2, 3, 4].map((day) => ({ title: `Formation ${day}`, date: new Date(`2027-03-0${day}`) })),
   ];
-  assert.deepEqual(getUpcomingEvents(events, "2027-02-28"), [events[1], events[0], events[3], events[4]]);
-  assert.deepEqual(getUpcomingEvents([], "2027-02-28"), []);
+  const now = new Date("2027-02-28T12:00:00Z");
+  assert.deepEqual(getUpcomingEvents(events, now), [events[1], events[0], events[3], events[4]]);
+  assert.deepEqual(getUpcomingEvents([], now), []);
 });
 
 test("sur une page statique déjà générée, les événements passés sont retirés et l'état vide revient", () => {
-  const page = readFileSync(new URL("../src/pages/index.astro", import.meta.url), "utf8");
-  const script = page.match(/<script>([\s\S]*?)<\/script>/)[1];
-  const javascript = ts.transpile(script, { target: ts.ScriptTarget.ES2022 });
   const empty = { hidden: true };
   const events = {
     children: [
@@ -38,21 +33,13 @@ test("sur une page statique déjà générée, les événements passés sont ret
   events.children.forEach((event) => {
     event.remove = () => { events.children = events.children.filter((item) => item !== event); };
   });
-  const document = {
-    querySelector(selector) {
-      return { ".home-events": events, ".home-events-empty": empty }[selector] ?? null;
-    },
-  };
-  const runAt = (date) => vm.runInNewContext(javascript, {
-    document,
-    Date: class extends Date { constructor() { super(`${date}T12:00:00`); } },
-  });
-  runAt("2027-02-28");
+  const runAt = (instant) => removePastAgendaEvents(events, empty, new Date(instant));
+  runAt("2027-02-28T22:59:59Z");
   assert.equal(events.children.length, 2);
-  runAt("2027-03-01");
+  runAt("2027-02-28T23:00:00Z");
   assert.equal(events.children.length, 1);
   assert.equal(empty.hidden, true);
-  runAt("2027-03-03");
+  runAt("2027-03-02T23:00:00Z");
   assert.equal(events.children.length, 0);
   assert.equal(empty.hidden, false);
 });

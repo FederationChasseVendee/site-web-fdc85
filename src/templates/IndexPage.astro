@@ -83,11 +83,9 @@ if (data.source === "articles") {
 {data.source === "trainings" ? (
   <div class="container section">
     <h2 class="script-title">Nos formations</h2>
-    <div class="training-grid">
-      {trainingTiles.length > 0
-        ? <RoutingTiles label="Choisir une formation" links={trainingTiles} />
-        : <p class="empty-message">{data.emptyMessage}</p>}
-    </div>
+    {trainingTiles.length > 0
+      ? <RoutingTiles label="Choisir une formation" links={trainingTiles} compactPhotos />
+      : <p class="empty-message">{data.emptyMessage}</p>}
     {entry.body?.trim() && <div class="prose training-links"><Content /></div>}
     {data.links.length > 0 && (
       <nav class="section-links training-links" aria-label="Autres ressources">
@@ -131,6 +129,5 @@ if (data.source === "articles") {
 )}
 
 <style>
-  .training-grid :global(.tile-photo) { min-height: clamp(10rem, 16vw, 13rem); }
   .training-links { margin-top: 2rem; }
 </style>
