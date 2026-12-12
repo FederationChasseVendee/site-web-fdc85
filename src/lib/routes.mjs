@@ -4,7 +4,6 @@ const destinations = {
   "permis-et-formations/devenir-chasseur": "devenir-chasseur/comprendre-le-parcours",
   "permis-et-formations/passer-son-permis": "mes-demarches/passer-mon-permis",
   "permis-et-formations/formations": "formations",
-  "chasser-en-vendee/validation-du-permis": "mes-demarches/valider-mon-permis",
   "chasser-en-vendee/espace-adherent": "mes-demarches/mon-espace",
   "chasser-en-vendee/decladom": "mes-demarches/declarer-un-degat/decladom",
   "nature-et-territoires/chassadapt": "mes-demarches/declarer-mes-prelevements",
@@ -36,8 +35,10 @@ export function resolvePublicUrl(url, base) {
   return `${resolvedPath}${suffix}`;
 }
 
+export const permitValidationUrl = "https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85";
+
 export const procedures = [
-  { title: "Valider mon permis", url: "mes-demarches/valider-mon-permis/", text: "Accéder au service de validation.", group: "permit" },
+  { title: "Valider mon permis", url: permitValidationUrl, text: "Accéder au service de validation.", group: "permit" },
   { title: "Se former", url: "formations/", text: "Choisir une formation et trouver son inscription.", group: "permit" },
   { title: "Passer mon permis", url: "mes-demarches/passer-mon-permis/", text: "Préparer l’examen et accéder à l’inscription.", group: "permit" },
   { title: "Déclarer une perte", url: "mes-demarches/declarer-une-perte/", text: "Perte de mon permis ou perte d’une arme.", group: "report" },

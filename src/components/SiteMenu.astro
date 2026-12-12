@@ -1,5 +1,6 @@
 ---
 import site from "../content/site.json";
+import { permitValidationUrl } from "../lib/routes.mjs";
 import { resolveUrl } from "../lib/urls";
 import SmartLink from "./SmartLink.astro";
 
@@ -13,7 +14,7 @@ const currentPath = Astro.url.pathname;
 const isCurrent = (url: string) => currentPath === resolveUrl(url, base);
 
 const shortcuts: MenuLink[] = [
-  { label: "Valider mon permis", url: "mes-demarches/valider-mon-permis/" },
+  { label: "Valider mon permis", url: permitValidationUrl },
   { label: "Passer mon permis", url: "mes-demarches/passer-mon-permis/" },
   { label: "Nos formations", url: "formations/" },
   { label: "Devenir chasseur", url: "devenir-chasseur/" },

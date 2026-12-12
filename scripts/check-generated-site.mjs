@@ -1,11 +1,12 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { extname, join, relative } from "node:path";
-import { canonicalSlug, procedures } from "../src/lib/routes.mjs";
+import { canonicalSlug, procedures, resolvePublicUrl } from "../src/lib/routes.mjs";
 
 const configuredBase = process.env.ASTRO_BASE_PATH?.replace(/^\/+|\/+$/g, "");
 const base = configuredBase ? `/${configuredBase}/` : "/";
 const siteUrl = process.env.ASTRO_SITE ?? "https://fdc85.maury.app";
 const adherentPortal = "https://fdc85-2.retriever-ea.fr/html/Connexion.aspx";
+const permitValidationPortal = "https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85";
 const retiredAdherentPortalDomain = "fdc85.retriever-ea.fr";
 const publicationWarningPatterns = [
   /à confirmer avant publication/i,
@@ -68,7 +69,10 @@ for (const htmlFile of htmlFiles) {
     throw new Error(`Caractère de remplacement Unicode détecté dans ${displayPath}.`);
   }
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-  if (!canonical?.startsWith(absoluteRoot)) {
+  const redirectsToValidation = canonical === permitValidationPortal
+    && html.includes(`content="0; url=${permitValidationPortal}"`)
+    && html.includes('<meta name="robots" content="noindex, follow">');
+  if (!canonical?.startsWith(absoluteRoot) && !redirectsToValidation) {
     throw new Error(`URL canonique absente ou hors de ${absoluteRoot} dans ${displayPath}.`);
   }
 
@@ -125,8 +129,7 @@ for (const file of redirectFiles) {
 
   const route = relative(redirectDirectory, file).replace(/\\/g, "/").replace(/\.md$/, "");
   const html = readFileSync(join(distDirectory, ...route.split("/"), "index.html"), "utf8");
-  const destinationPath = destination.replace(/^\/+|\/+$/g, "");
-  const resolvedDestination = destinationPath ? `${base}${canonicalSlug(destinationPath)}/` : base;
+  const resolvedDestination = resolvePublicUrl(destination, base);
   const canonicalDestination = new URL(resolvedDestination, siteUrl).href;
 
   if (!html.includes(`content="0; url=${resolvedDestination}"`)) {
@@ -254,18 +257,18 @@ if (homeHtml.indexOf('class="home-folders') > homeHtml.indexOf('class="section n
 const proceduresHtml = readFileSync(join(distDirectory, "mes-demarches", "index.html"), "utf8");
 const proceduresMain = proceduresHtml.match(/<main id="contenu">([\s\S]*?)<\/main>/)?.[1];
 for (const procedure of procedures) {
-  if (!proceduresMain?.includes(`href="${base}${procedure.url}"`)) {
+  if (!proceduresMain?.includes(`href="${resolvePublicUrl(procedure.url, base)}"`)) {
     throw new Error(`Démarche absente de Vos démarches : ${procedure.title}`);
   }
 }
 const beginnerHtml = readFileSync(join(distDirectory, "devenir-chasseur", "index.html"), "utf8");
 const beginnerMain = beginnerHtml.match(/<main id="contenu">([\s\S]*?)<\/main>/)?.[1];
-for (const url of ["mes-demarches/passer-mon-permis/", "mes-demarches/valider-mon-permis/"]) {
-  if (!beginnerMain?.includes(`href="${base}${url}"`)) {
+for (const url of ["mes-demarches/passer-mon-permis/", permitValidationPortal]) {
+  if (!beginnerMain?.includes(`href="${resolvePublicUrl(url, base)}"`)) {
     throw new Error(`Le parcours Devenir chasseur doit rejoindre la démarche unique : ${url}`);
   }
 }
-for (const route of ["mes-demarches/", ...procedures.map(({ url }) => url)]) {
+for (const route of ["mes-demarches/", ...procedures.map(({ url }) => url).filter((url) => !url.startsWith("https://"))]) {
   if (!sitemap.includes(`<loc>${absoluteRoot}${route}</loc>`)) {
     throw new Error(`Nouvelle démarche absente du sitemap : ${route}`);
   }
@@ -276,6 +279,22 @@ for (const route of ["mes-demarches/", ...procedures.map(({ url }) => url)]) {
   if (sitemap.includes(`<loc>${absoluteRoot}mes-demarches/se-former/</loc>`)) {
     throw new Error("L’ancienne entrée Se former doit rediriger vers le catalogue, sans être indexée.");
   }
+}
+for (const route of [
+  "mes-demarches/valider-mon-permis/",
+  "chasser-en-vendee/validation-du-permis/",
+  "je-valide-mon-permis/",
+  "je-suis-chasseur/validite-du-permis/",
+]) {
+  const html = readFileSync(targetFor(`${base}${route}`), "utf8");
+  if (!html.includes(`content="0; url=${permitValidationPortal}"`)
+    || sitemap.includes(`<loc>${absoluteRoot}${route}</loc>`)) {
+    throw new Error(`L’ancienne adresse de validation doit rediriger vers le portail et être exclue du sitemap : ${route}`);
+  }
+}
+const headerShortcuts = homeHtml.match(/<nav class="header-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+if (!headerShortcuts?.includes(`href="${permitValidationPortal}"`)) {
+  throw new Error("L’en-tête doit proposer un lien direct vers le portail de validation.");
 }
 const spacesHtml = readFileSync(join(distDirectory, "mes-demarches", "mon-espace", "index.html"), "utf8");
 if (!spacesHtml.includes(`href="${adherentPortal}"`)) {
@@ -319,7 +338,7 @@ if (menuLinks.length > 18 || menuLinks.length !== new Set(menuLinks).size) {
   throw new Error("Le menu doit rester limité aux rubriques et aux raccourcis prioritaires, sans doublons.");
 }
 for (const url of [
-  "mes-demarches/valider-mon-permis/",
+  permitValidationPortal,
   "mes-demarches/passer-mon-permis/",
   "formations/",
   "mes-demarches/declarer-un-degat/",
@@ -330,7 +349,7 @@ for (const url of [
   "devenir-chasseur/",
   "contact/",
 ]) {
-  if (!menuLinks.includes(`${base}${url}`)) {
+  if (!menuLinks.includes(resolvePublicUrl(url, base))) {
     throw new Error(`Raccourci prioritaire absent du menu : ${url}`);
   }
 }

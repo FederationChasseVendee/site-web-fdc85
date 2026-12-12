@@ -13,7 +13,7 @@ links:
   - label: Voir les formations
     url: /permis-et-formations/formations/
   - label: Valider mon permis après l’examen
-    url: /mes-demarches/valider-mon-permis/
+    url: https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85
 cta:
   title: Une question sur votre dossier ?
   action:

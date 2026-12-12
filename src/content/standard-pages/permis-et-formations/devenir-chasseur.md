@@ -9,7 +9,7 @@ links:
   - label: Passer mon permis
     url: /permis-et-formations/passer-son-permis/
   - label: Valider mon permis en Vendée
-    url: /mes-demarches/valider-mon-permis/
+    url: https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85
   - label: Chasse accompagnée
     url: /permis-et-formations/chasse-accompagnee/
   - label: S’entraîner à l’examen
