@@ -1,0 +1,178 @@
+---
+import SmartLink from "./SmartLink.astro";
+import site from "../content/site.json";
+import { requireUmamiWebsiteId, UMAMI_CLOUD_SCRIPT_URL } from "../lib/umami.mjs";
+
+const websiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
+---
+
+<!-- Bandeau non modal, avec deux choix directs de même contraste. -->
+<section id="preferences-confidentialite" class="privacy-preferences" aria-labelledby="privacy-title" data-privacy-panel hidden>
+  <div class="container privacy-content">
+    <div>
+      <h2 id="privacy-title" tabindex="-1">Vos choix de confidentialité</h2>
+      <p>Umami mesure les visites. Les contenus YouTube et Facebook peuvent utiliser des traceurs. <SmartLink href="politique-cookies/">Cookies et services externes</SmartLink></p>
+    </div>
+    <form>
+      <div class="privacy-actions">
+        <button type="button" class="button button-outline" data-privacy-choice="refuse">Tout refuser</button>
+        <button type="button" class="button button-outline" data-privacy-choice="accept">Tout accepter</button>
+      </div>
+      <details>
+        <summary>Personnaliser mes choix</summary>
+        <fieldset>
+          <legend>Autoriser les services suivants</legend>
+          <label><input type="checkbox" name="analytics" /> Statistiques de fréquentation (Umami)</label>
+          <label><input type="checkbox" name="youtube" /> Lecteur vidéo YouTube (Google)</label>
+          <label><input type="checkbox" name="facebook" /> Publications Facebook (Meta)</label>
+        </fieldset>
+        <button type="submit" class="button button-outline">Enregistrer mes choix</button>
+      </details>
+    </form>
+    <p data-privacy-error role="status" tabindex="-1" hidden>Ce navigateur n’a pas pu mémoriser vos choix.</p>
+  </div>
+  <template data-privacy-analytics>
+    <script is:inline src={UMAMI_CLOUD_SCRIPT_URL} data-website-id={websiteId} data-do-not-track="true"></script>
+  </template>
+</section>
+
+<script>
+  import { storageKey, readPreferences, serializePreferences, services, type Choices } from "../lib/privacy-preferences";
+
+  const panel = document.querySelector<HTMLElement>("[data-privacy-panel]");
+  const trigger = document.querySelector<HTMLButtonElement>("[data-privacy-open]");
+  const form = panel?.querySelector("form");
+  const details = form?.querySelector("details");
+  const heading = panel?.querySelector<HTMLElement>("#privacy-title");
+  const error = panel?.querySelector<HTMLElement>("[data-privacy-error]");
+  const analytics = panel?.querySelector<HTMLTemplateElement>("[data-privacy-analytics]");
+  const mediaControls = document.querySelectorAll<HTMLElement>("[data-privacy-media]");
+
+  if (panel && trigger && form && details && heading && error && analytics) {
+    let openedFromFooter = false;
+    let analyticsStarted = false;
+    let currentChoices: Choices | null = null;
+    const reflect = (choices: Choices | null) => {
+      currentChoices = choices;
+      for (const service of services) {
+        const allowed = choices?.[service] === true;
+        const input = form.elements.namedItem(service);
+        if (input instanceof HTMLInputElement) input.checked = allowed;
+        document.documentElement.toggleAttribute(`data-allow-${service}`, allowed);
+      }
+      for (const controls of mediaControls) {
+        controls.hidden = document.documentElement.hasAttribute(`data-allow-${controls.dataset.privacyMedia}`);
+      }
+      document.dispatchEvent(new Event("fdc85:privacy-change"));
+
+      if (choices?.analytics && !analyticsStarted) {
+        analyticsStarted = true;
+        const source = analytics.content.querySelector("script");
+        if (source) {
+          const script = document.createElement("script");
+          for (const { name, value } of source.attributes) script.setAttribute(name, value);
+          document.head.append(script);
+        }
+      } else if (!choices?.analytics && analyticsStarted) {
+        // Removing the script tag would not stop code already running.
+        window.location.reload();
+      }
+    };
+
+    let initial: Choices | null = null;
+    if (history.state?.fdc85PrivacyStorageFailed) {
+      error.hidden = false;
+    } else {
+      try {
+        initial = readPreferences(localStorage.getItem(storageKey));
+      } catch (cause) {
+        console.warn("Préférences de confidentialité indisponibles.", cause);
+      }
+    }
+    reflect(initial);
+    panel.hidden = initial !== null;
+    trigger.hidden = false;
+
+    const save = (choices: Choices, mediaHeading?: HTMLElement | null) => {
+      try {
+        localStorage.setItem(storageKey, serializePreferences(choices));
+        if (history.state?.fdc85PrivacyStorageFailed) {
+          const state = { ...history.state };
+          delete state.fdc85PrivacyStorageFailed;
+          history.replaceState(state, "");
+        }
+      } catch (cause) {
+        console.warn("Impossible de mémoriser les préférences de confidentialité.", cause);
+        panel.hidden = false;
+        error.hidden = false;
+        if (mediaHeading) {
+          error.focus();
+          return;
+        }
+        if (analyticsStarted) {
+          history.replaceState({ ...history.state, fdc85PrivacyStorageFailed: true }, "");
+        }
+        reflect(null);
+        return;
+      }
+      reflect(choices);
+      panel.hidden = true;
+      error.hidden = true;
+      details.open = false;
+      const focus = mediaHeading ?? (openedFromFooter ? trigger : document.getElementById("contenu"));
+      focus?.focus({ preventScroll: !mediaHeading });
+      openedFromFooter = false;
+    };
+
+    trigger.addEventListener("click", () => {
+      openedFromFooter = true;
+      panel.hidden = false;
+      heading.focus();
+    });
+    form.querySelector('[data-privacy-choice="refuse"]')?.addEventListener("click", () =>
+      save({ analytics: false, youtube: false, facebook: false }));
+    form.querySelector('[data-privacy-choice="accept"]')?.addEventListener("click", () =>
+      save({ analytics: true, youtube: true, facebook: true }));
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      save({ analytics: data.has("analytics"), youtube: data.has("youtube"), facebook: data.has("facebook") });
+    });
+    for (const controls of mediaControls) {
+      const service = controls.dataset.privacyMedia;
+      if (service !== "youtube" && service !== "facebook") continue;
+      const mediaHeading = controls.closest("article")?.querySelector("h3");
+      controls.querySelector("button")?.addEventListener("click", () => {
+        const previous = currentChoices ?? { analytics: false, youtube: false, facebook: false };
+        save({ ...previous, [service]: true }, mediaHeading);
+      });
+    }
+    window.addEventListener("storage", (event) => {
+      if (event.storageArea !== localStorage || (event.key !== storageKey && event.key !== null)) return;
+      const updated = readPreferences(event.newValue);
+      reflect(updated);
+      if (!updated) panel.hidden = false;
+      else if (!panel.contains(document.activeElement)) panel.hidden = true;
+    });
+  }
+</script>
+
+<style>
+  .privacy-preferences { position: sticky; inset-block-end: 0; z-index: 15; max-block-size: 65dvh; overflow-y: auto; border-block-start: 2px solid var(--sable); background: var(--vert); color: var(--white); }
+  .privacy-content { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .35rem 1rem; padding-block: .55rem max(.55rem, env(safe-area-inset-bottom)); font-size: .875rem; line-height: 1.4; }
+  .privacy-content > div { flex: 1 1 18rem; }
+  form { flex: 1 1 15rem; max-width: 20rem; }
+  h2 { margin: 0 0 .2rem; color: inherit; font-size: 1rem; }
+  p { max-width: 70ch; margin: 0; }
+  p :global(a) { color: inherit; }
+  :focus-visible { outline-color: var(--sable); }
+  .privacy-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .button { min-height: 44px; padding: .4rem .7rem; border-color: var(--sable); color: var(--vert); text-transform: none; letter-spacing: normal; font: inherit; font-weight: 700; cursor: pointer; }
+  [data-privacy-choice="refuse"] { position: relative; isolation: isolate; padding-inline: .4rem; border-color: transparent; background: transparent; }
+  [data-privacy-choice="refuse"]::before { content: ""; position: absolute; inset: 3px -2px; z-index: -1; border: 2px solid var(--sable); border-radius: inherit; background: var(--white); pointer-events: none; }
+  summary { width: fit-content; padding-block: .65rem; min-height: 44px; cursor: pointer; font-weight: 700; }
+  fieldset { margin: 0 0 .75rem; padding: 0; border: 0; }
+  label { display: flex; align-items: center; gap: .65rem; min-height: 44px; cursor: pointer; }
+  input { flex: none; inline-size: 1.25rem; block-size: 1.25rem; accent-color: var(--sable); }
+  [data-privacy-error] { flex-basis: 100%; }
+</style>

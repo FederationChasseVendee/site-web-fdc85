@@ -14,7 +14,9 @@ links:
 
 ## Données traitées
 
-Le site éditorial ne comporte aucun formulaire et ne demande pas la création d’un compte. Lorsque vous contactez la Fédération par téléphone ou courriel, les informations que vous transmettez sont utilisées pour répondre à votre demande et assurer son suivi.
+Le site éditorial ne comporte aucun formulaire de contact et ne demande pas la création d’un compte. Lorsque vous contactez la Fédération par téléphone ou courriel, les informations que vous transmettez sont utilisées pour répondre à votre demande et assurer son suivi.
+
+La mesure de fréquentation et les contenus intégrés YouTube et Facebook ne se chargent qu’avec votre accord. La politique relative aux cookies décrit ces services et explique comment modifier ce choix.
 
 Les démarches de validation du permis, l’espace adhérent, DECLADOM et les autres services externes appliquent leurs propres politiques de confidentialité.
 

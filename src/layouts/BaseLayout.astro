@@ -1,9 +1,9 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import PrivacyPreferences from "../components/PrivacyPreferences.astro";
 import "../styles/global.css";
 import site from "../content/site.json";
-import { requireUmamiWebsiteId, UMAMI_CLOUD_SCRIPT_URL } from "../lib/umami.mjs";
 
 interface Props {
   title: string;
@@ -29,7 +29,6 @@ const canonical = new URL(redirectTo ?? Astro.url.pathname, Astro.site);
 const favicon = `${import.meta.env.BASE_URL}favicon.png`.replace(/\/{2,}/g, "/");
 const feed = `${import.meta.env.BASE_URL}feed.xml`.replace(/\/{2,}/g, "/");
 const socialImage = image ? new URL(`${import.meta.env.BASE_URL}${image.replace(/^\/+/, "")}`.replace(/\/{2,}/g, "/"), Astro.site) : undefined;
-const umamiWebsiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
 ---
 
 <!doctype html>
@@ -61,20 +60,14 @@ const umamiWebsiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
     {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
     <meta name="twitter:card" content={socialImage ? "summary_large_image" : "summary"} />
     <title>{pageTitle}</title>
-    <script
-      is:inline
-      defer
-      src={UMAMI_CLOUD_SCRIPT_URL}
-      data-website-id={umamiWebsiteId}
-      data-do-not-track="true"
-    ></script>
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <Header />
-    <main id="contenu" data-pagefind-body={searchable && !redirectTo ? "" : undefined}>
+    <main id="contenu" tabindex="-1" data-pagefind-body={searchable && !redirectTo ? "" : undefined}>
       <slot />
     </main>
-    <Footer />
+    <Footer privacyPreferences={!redirectTo} />
+    {!redirectTo && <PrivacyPreferences />}
   </body>
 </html>

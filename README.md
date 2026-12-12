@@ -59,7 +59,7 @@ Les contenus historiques sont préservés sans être présentés comme une valid
 
 Le site génère `sitemap.xml`, `robots.txt` et `feed.xml` sous la base configurée. Les articles conservent canonique, OpenGraph et données `NewsArticle` ; les pages de redirection ne sont pas indexées.
 
-Le site utilise Umami avec le Website ID public de `src/content/site.json > analytics.websiteId`. Le build exige un identifiant valide et vérifie que chaque page générée charge une seule fois le script officiel avec `defer` et `data-do-not-track="true"`. Ne pas ajouter de clé API ou de secret. Faire confirmer les obligations de confidentialité applicables avant publication.
+Le site utilise Umami avec le Website ID public de `src/content/site.json > analytics.websiteId`. Le build vérifie que le script officiel reste dans un gabarit inerte avec `data-do-not-track="true"`. Il est chargé uniquement après accord. Les préférences sont conservées dans le navigateur pendant 180 jours et modifiables depuis le pied de page. Ne pas ajouter de clé API ou de secret. Faire confirmer les obligations de confidentialité applicables avant publication.
 
 ## Publication
 
@@ -69,6 +69,6 @@ Les previews de branche Cloudflare sont indépendantes de Pages CMS ; aucun work
 
 ### Bloc YouTube et Facebook
 
-À chaque build, Astro consulte le flux public officiel de la chaîne YouTube pour identifier la dernière vidéo et récupérer sa vignette si disponible. Le lecteur en mode de confidentialité avancé (`youtube-nocookie.com`) ne se charge que lorsque son emplacement devient visible, sans lecture automatique. Le lien vers la chaîne reste disponible, y compris sans JavaScript. Si le flux est indisponible, le build signale le problème et la page renvoie vers la chaîne sans présenter d’ancienne vidéo comme la dernière.
+À chaque build, Astro consulte le flux public officiel de la chaîne YouTube pour identifier la dernière vidéo et récupérer sa vignette si disponible. Le lecteur en mode de confidentialité avancé (`youtube-nocookie.com`) ne se charge qu’après accord pour YouTube et lorsque son emplacement devient visible, sans lecture automatique. Le lien vers la chaîne reste disponible, y compris sans JavaScript. Si le flux est indisponible, le build signale le problème et la page renvoie vers la chaîne sans présenter d’ancienne vidéo comme la dernière.
 
-Un nouveau déploiement est nécessaire après une publication YouTube : aucun rafraîchissement du site déjà publié n’est programmé. Le [module officiel Facebook](https://developers.facebook.com/documentation/plugins/page-plugin) demande le fil de la page de la Fédération lorsque son emplacement devient visible, sans collecte des publications au build. Un lien direct vers la page reste disponible si Meta ne fournit pas le fil.
+Un nouveau déploiement est nécessaire après une publication YouTube : aucun rafraîchissement du site déjà publié n’est programmé. Le [module officiel Facebook](https://developers.facebook.com/documentation/plugins/page-plugin) demande le fil de la page de la Fédération après accord pour Facebook et lorsque son emplacement devient visible, sans collecte des publications au build. Un lien direct vers la page reste disponible sans accord et si Meta ne fournit pas le fil.

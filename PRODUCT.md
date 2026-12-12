@@ -51,6 +51,7 @@ La recherche se lance automatiquement à partir de quatre caractères après une
 - Placer les coordonnées, dont le numéro de téléphone, dans le pied de page commun et sur une page « Nous contacter », pas dans l'en-tête ni dans le contenu principal de l'accueil. Le pied de page reste présent sur l'accueil.
 - Ne pas inventer de dates, tarifs, conditions d'inscription, obligations réglementaires ou disponibilités de formation.
 - L’implémentation conserve Astro en génération statique. La publication Cloudflare Pages se fait à la racine de `https://fdc85.maury.app`, avec une redirection pour les anciennes adresses préfixées. Aucun serveur applicatif ni compte local n’est ajouté.
+- Conserver Umami, YouTube et Facebook derrière un module de consentement. Les liens externes et la consultation du site restent disponibles sans accord ; les choix peuvent être modifiés depuis le pied de page.
 
 ## Brand Commitments
 

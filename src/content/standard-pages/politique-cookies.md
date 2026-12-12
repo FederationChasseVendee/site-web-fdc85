@@ -1,7 +1,7 @@
 ---
 title: Politique relative aux cookies
 description: Information sur les cookies et les liens vers les services externes.
-intro: L’accueil intègre un lecteur YouTube et un module Facebook.
+intro: Les statistiques Umami, le lecteur YouTube et le module Facebook sont facultatifs.
 navigation:
   show: false
   order: 100
@@ -10,10 +10,18 @@ links:
     url: /rgpd/
 ---
 
-Le site éditorial ne dépose pas lui-même de cookies non essentiels.
+## Vos choix
 
-La vignette de la vidéo est servie par ce site. Dès que le bloc vidéo devient visible, le navigateur contacte YouTube pour charger le lecteur en mode de confidentialité avancé, même si vous ne lancez pas la vidéo. YouTube peut traiter des données de connexion et utiliser des traceurs selon sa [politique de confidentialité](https://policies.google.com/privacy?hl=fr).
+Vous pouvez tout accepter, tout refuser ou choisir les services à autoriser. Aucun de ces trois services ne se charge sans votre accord. Votre choix, y compris un refus, reste dans le stockage local de votre navigateur et est utilisé pendant 180 jours. Vous pouvez le modifier ou retirer votre accord à tout moment avec « Gérer mes choix de confidentialité » en pied de page.
 
-Lorsque le bloc Facebook devient visible, le navigateur contacte Meta pour demander le fil de la Fédération, même sans clic. Meta peut traiter des données de connexion et utiliser des traceurs selon sa [politique de confidentialité](https://www.facebook.com/privacy/policy/).
+Les boutons « Activer le lecteur YouTube » et « Activer le module Facebook » autorisent uniquement le service indiqué, sans modifier vos autres choix.
+
+## Services facultatifs
+
+- **Umami Cloud** mesure la fréquentation du site. D’après sa [politique de confidentialité](https://umami.is/privacy), Umami traite notamment l’adresse IP pour fournir le service et calculer des identifiants de visite.
+- **YouTube (Google)** fournit le lecteur vidéo. Après accord, le lecteur se charge quand son emplacement devient visible, sans lecture automatique. La vignette servie par notre site et le lien vers la chaîne restent disponibles sans accord. Consultez la [politique de confidentialité de Google](https://policies.google.com/privacy?hl=fr).
+- **Facebook (Meta)** fournit le module de publications. Après accord, il se charge quand son emplacement devient visible. Le lien vers la page Facebook reste disponible sans accord. Consultez la [politique de confidentialité de Meta](https://www.facebook.com/privacy/policy/).
+
+YouTube et Facebook peuvent traiter des données de connexion et utiliser des traceurs après le chargement de leur module.
 
 Les liens vers Facebook, l’espace adhérent, la validation du permis et les autres plateformes ouvrent des services externes, qui appliquent leurs propres politiques.

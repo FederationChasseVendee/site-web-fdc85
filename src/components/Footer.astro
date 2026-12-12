@@ -4,6 +4,11 @@ import SmartLink from "./SmartLink.astro";
 import SocialLinks from "./SocialLinks.astro";
 import { resolveUrl } from "../lib/urls";
 
+interface Props {
+  privacyPreferences: boolean;
+}
+
+const { privacyPreferences } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const year = new Date().getFullYear();
 const [street, ...city] = site.contact.address.split(", ");
@@ -37,6 +42,11 @@ const [street, ...city] = site.contact.address.split(", ");
     <SmartLink href="mentions-legales/">Mentions légales</SmartLink>
     <SmartLink href="rgpd/">Données personnelles</SmartLink>
     <SmartLink href="politique-cookies/">Cookies</SmartLink>
+    {privacyPreferences && <button class="footer-privacy" type="button" aria-controls="preferences-confidentialite" data-privacy-open hidden>Gérer mes choix de confidentialité</button>}
     <p>© {year} {site.footerText} · Météo : <SmartLink href="https://open-meteo.com/">Open-Meteo</SmartLink> (<SmartLink href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</SmartLink>)</p>
   </div>
 </footer>
+
+<style>
+  .footer-privacy { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+</style>

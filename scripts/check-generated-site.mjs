@@ -85,11 +85,16 @@ for (const htmlFile of htmlFiles) {
 
   const umamiScripts = html.match(/<script\b[^>]*>/g)
     ?.filter((script) => script.includes(umamiSrc) || script.includes(" data-website-id=")) ?? [];
-  if (umamiScripts.length !== 1 || !umamiScripts[0].includes(umamiSrc)
+  const isRedirect = html.includes('<meta http-equiv="refresh"');
+  const analyticsTemplate = html.match(/<template data-privacy-analytics\b[^>]*>([\s\S]*?)<\/template>/)?.[1];
+  if (isRedirect ? umamiScripts.length !== 0 : (
+    umamiScripts.length !== 1 || !analyticsTemplate?.includes(umamiScripts[0])
+    || !umamiScripts[0].includes(umamiSrc)
     || !umamiScripts[0].includes(` data-website-id="${umamiWebsiteId}"`)
     || !umamiScripts[0].includes(' data-do-not-track="true"')
-    || !/\sdefer(?=\s|>)/.test(umamiScripts[0])) {
-    throw new Error(`Script Umami absent, dupliqué ou mal configuré dans ${displayPath}.`);
+    || !html.includes("data-privacy-open")
+  )) {
+    throw new Error(`Le script Umami doit rester inerte avant le consentement dans ${displayPath}.`);
   }
 
   for (const image of html.matchAll(/<img\b[^>]*>/g)) {
@@ -247,6 +252,11 @@ const youtubeTemplates = templates.filter((content) =>
   /src="https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}"/.test(content));
 if (youtubeTemplates.length !== (hasPlayer ? 1 : 0)) {
   throw new Error("Le lecteur YouTube différé doit cibler une vidéo sans lecture automatique.");
+}
+const mediaControls = [...activeSocialHtml.matchAll(/<div\b[^>]*data-privacy-media="(youtube|facebook)"[^>]*\shidden\b[^>]*>[\s\S]*?<button\b[^>]*aria-describedby="\1-consent"/g)]
+  .map(([, service]) => service);
+if (mediaControls.join(",") !== (hasPlayer ? "youtube,facebook" : "facebook")) {
+  throw new Error("Chaque module social disponible doit proposer son propre bouton de consentement.");
 }
 const facebookSrc = templates
   .map((content) => content.match(/\bsrc="(https:\/\/www\.facebook\.com\/plugins\/page\.php\?[^"]+)"/)?.[1])
