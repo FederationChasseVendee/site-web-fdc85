@@ -2,9 +2,10 @@
 title: Déclarer une arme
 description: Accéder au Système d’information sur les armes et aux informations officielles pour les détenteurs.
 intro: Le Système d’information sur les armes (SIA) est un service de l’État, distinct de ce site.
-links:
+actions:
   - label: Ouvrir mon espace détenteur dans le SIA
     url: https://sia.detenteurs.interieur.gouv.fr/
+links:
   - label: Consulter les règles officielles relatives aux armes de catégorie C
     url: https://www.service-public.gouv.fr/particuliers/vosdroits/F2246
   - label: Déclarer la perte d’une arme

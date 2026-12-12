@@ -8,11 +8,8 @@ navigation:
 links:
   - label: Ressources
     url: /ressources/
-cta:
-  title: Question sur un abonnement ou un numéro ?
-  text: Aucun formulaire d’abonnement n’est proposé sur ce site.
-  action:
-    label: Contacter la Fédération
+actions:
+  - label: Contacter la Fédération
     url: /contact/
 ---
 

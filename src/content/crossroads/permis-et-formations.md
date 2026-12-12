@@ -20,8 +20,8 @@ cards:
     text: Découvrir la pratique avec un parrain.
     url: /permis-et-formations/chasse-accompagnee/
   - title: S’entraîner à l’examen
-    text: Accéder aux outils officiels de préparation.
-    url: /permis-et-formations/entrainement-examen/
+    text: Réviser les questions théoriques avec Chassexam, l’outil officiel gratuit.
+    url: https://www.chasseurdefrance.com/app-mobile-permis-chasse/
   - title: Toutes les formations
     text: Consulter le catalogue et les prochaines sessions.
     url: /permis-et-formations/formations/

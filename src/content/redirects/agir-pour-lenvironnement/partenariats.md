@@ -1,5 +1,5 @@
 ---
 title: Page déplacée
 description: Cette ancienne adresse est conservée pour vous conduire vers le contenu à jour.
-destination: /nature-et-territoires/partenariats/
+destination: /la-federation/partenaires/
 ---

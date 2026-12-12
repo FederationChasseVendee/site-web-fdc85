@@ -19,13 +19,13 @@ const groups = [
             <SmartLink class="folder-action" href={procedure.url}>
               <span>
                 <strong>{procedure.title}</strong>
-                {!["mes-demarches/declarer-un-degat/", "mes-demarches/declarer-une-perte/", "mes-demarches/mon-espace/"].includes(procedure.url) && <small>{procedure.text}</small>}
+                {!["mes-demarches/declarer-un-degat/", "mes-demarches/declarer-une-perte/"].includes(procedure.url) && <small>{procedure.text}</small>}
               </span>
             </SmartLink>
             {procedure.url === "mes-demarches/declarer-un-degat/" && (
               <div class="folder-subchoices">
                 <SmartLink href="mes-demarches/declarer-un-degat/grand-gibier/">Dégâts de grand gibier</SmartLink>
-                <SmartLink href="mes-demarches/declarer-un-degat/decladom/">Autres dégâts — DECLADOM</SmartLink>
+                <SmartLink href="https://decladom.fr/">Autres dégâts — DECLADOM (non indemnisables)</SmartLink>
               </div>
             )}
             {procedure.url === "mes-demarches/declarer-une-perte/" && (
@@ -36,8 +36,7 @@ const groups = [
             )}
             {procedure.group === "space" && (
               <div class="folder-spaces">
-                <SmartLink href="mes-demarches/mon-espace/#adherent">Espace Adhérent</SmartLink>
-                <p>Chasseurs et responsables de territoire</p>
+                <SmartLink href="mes-demarches/mon-espace/">Aide à la connexion</SmartLink>
               </div>
             )}
           </li>

@@ -89,7 +89,7 @@ Les personas ci-dessous sont des **hypothèses de conception**, pas les résulta
 
 | Persona | Besoin et actions | Entrée naturelle | Priorité proposée |
 | --- | --- | --- | --- |
-| Responsable d'association ou de territoire de chasse | Accéder à son espace, demander un plan de chasse, déclarer des prélèvements, préparer les documents de gestion et trouver les formations adaptées. | Mes démarches → « Se connecter à mon espace » → « Espace adhérent » ; ou Déclarer mes prélèvements. | Élevée : ses tâches diffèrent de celles du chasseur individuel, même si les deux utilisent le même accès adhérent. |
+| Responsable d'association ou de territoire de chasse | Accéder à son espace, demander un plan de chasse, déclarer des prélèvements, préparer les documents de gestion et trouver les formations adaptées. | Mes démarches → « Se connecter à mon espace » (portail RETRIEVER) ; ou Déclarer mes prélèvements. | Élevée : ses tâches diffèrent de celles du chasseur individuel, même si les deux utilisent le même accès adhérent. |
 | Agriculteur ou propriétaire | Comprendre la procédure relative aux dégâts, distinguer les dispositifs, trouver le bon contact ; se renseigner sur une plantation de haies. | Mes démarches → « Déclarer un dégât » → grand gibier ou DECLADOM ; Nature et biodiversité → plantations. | Élevée pour la lisibilité : ne pas supposer qu'il est chasseur. |
 | Enseignant, famille ou visiteur nature | Trouver une animation, découvrir un espace naturel et comprendre les actions de la Fédération. | Nature et biodiversité → animations ou espaces naturels. | Secondaire sur l'accueil, mais parcours complet. |
 
@@ -163,7 +163,7 @@ Les huit entrées demandées restent visibles sur la page carrefour, dans l'ordr
 | **Déclarer une arme** | Système d'information sur les armes (SIA). | Guider vers les démarches officielles correspondantes ; ne pas assimiler toute démarche sur une arme à la seule création d'un compte. |
 | **Déclarer un dégât** | **Dégâts de grand gibier** ; **Autres dégâts — DECLADOM (non indemnisables)**. | Orienter vers la bonne procédure. Le volet grand gibier vérifie les conditions applicables et ne promet pas une indemnisation automatique. |
 | **Déclarer une perte** | **Perte de mon permis** ; **Perte d'une arme**. | Deux démarches distinctes. Le permis peut nécessiter une demande de duplicata ; pour une arme, modalités et interlocuteurs officiels à vérifier, sans extrapoler la procédure du permis. |
-| **Se connecter à mon espace** | **Espace Adhérent**. | Un seul accès vers le portail RETRIEVER officiel, décrit par la Fédération pour les chasseurs et responsables de territoire. |
+| **Se connecter à mon espace** | **Espace Adhérent**, ouverture directe. | Un seul accès vers le portail RETRIEVER officiel ; « Aide à la connexion » mène aux instructions locales si nécessaire. |
 
 **Ajustements de libellés proposés, sans changer les actions :** garder « Mes démarches » et « Se former » ; développer « Grand Gibier » en « Dégâts de grand gibier » ; accompagner DECLADOM de « Autres dégâts » pour ne pas exiger de connaître l'outil ; nommer directement les deux types de pertes. L'orthographe et les accents sont harmonisés.
 
@@ -205,8 +205,7 @@ Accueil
 │   ├── Déclarer une perte
 │   │   ├── Perte de mon permis
 │   │   └── Perte d'une arme
-│   └── Se connecter à mon espace
-│       └── Espace Adhérent (chasseurs et responsables de territoire)
+│   └── Se connecter à mon espace → Espace Adhérent (RETRIEVER)
 ├── Devenir chasseur
 │   ├── Comprendre le parcours
 │   ├── Conditions et déroulement du permis
@@ -337,6 +336,8 @@ Pour chaque élément non couvert par une page permanente actuelle : vérifier l
 
 **La page parle avant le PDF.** Résumer à qui s'adresse une démarche, ce qu'il faut préparer, comment continuer et qui contacter. Le document complète l'explication. Afficher format, taille disponible, date et portée des documents ; ne pas inventer une taille inconnue.
 
+**L’action principale est visible dans le contenu.** La présenter comme un bouton ; réserver « Liens utiles » aux références complémentaires. Si une page ne fait que relayer un lien, orienter directement vers la destination et conserver l’ancienne URL en redirection.
+
 **Le lien annonce sa destination.** Préférer « Déclarer mes prélèvements avec ChassAdapt » à « ChassAdapt », « Accéder à mon espace de responsable de territoire » à « RETRIEVER ». Le service externe et un éventuel nouvel onglet sont annoncés ; l'ouverture dans un nouvel onglet n'est pas systématique.
 
 **Le visiteur sait où il est.** Titre explicite, fil d'Ariane, rubrique active, liens vers la prochaine étape et retour vers la rubrique. Viser les tâches prioritaires à un clic depuis l'accueil et les autres à deux choix de navigation ; ce sont des objectifs à tester, pas une garantie pour toutes les archives.
@@ -374,7 +375,7 @@ Présenter uniquement les libellés et l'arborescence, sans expliquer où clique
 | « Je veux connaître le programme de la formation sécurité décennale. » | Formations → Sécurité décennale. |
 | « Je veux m'inscrire à la formation sécurité décennale. » | Mes démarches → Se former → inscription concernée ; lien depuis la fiche également accepté. |
 | « Je veux connaître les dates d'ouverture et de fermeture. » | Chasser en Vendée → Dates. |
-| « Je cherche l’espace en ligne de la Fédération pour mes démarches. » | Mes démarches → Se connecter à mon espace → Espace Adhérent. |
+| « Je cherche l’espace en ligne de la Fédération pour mes démarches. » | Mes démarches → Se connecter à mon espace, qui ouvre directement l’Espace Adhérent. |
 | « Je dois déclarer des prélèvements. » | Mes démarches → Déclarer mes prélèvements → service adapté. |
 | « Je cherche la démarche de déclaration d'une arme. » | Mes démarches → Déclarer une arme. |
 | « Une parcelle a subi des dégâts et je cherche quoi faire. » | Mes démarches → Déclarer un dégât → orientation selon les conditions vérifiées. |
@@ -391,7 +392,7 @@ Critère de décision : les tâches prioritaires ne doivent pas nécessiter une 
 
 **Vérifications éditoriales et de destination — 1 novembre 2026 :** la page officielle [Se former](https://chasseur-vendeen.fr/je-suis-chasseur/se-former/) et les fiches de formation ont servi à recouper les tarifs, cautions et dates annoncées ; chaque fiche publique renvoie maintenant à la page officielle correspondante, ou au contact lorsque la Fédération ne publie pas de date ou de tarif. La [page Passer son permis](https://chasseur-vendeen.fr/je-veux-devenir-chasseur/passer-son-permis/) publie les dates, pièces et tarifs actualisés ; l’inscription s’effectue sur le [portail OFB](https://permischasser.ofb.fr/). La [page de validation](https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85) est bien le service externe de la Fédération de la Vendée. Les [horaires et coordonnées](https://chasseur-vendeen.fr/contactez-nous/) sont repris de la page officielle de contact. Les dates générales de chasse 2026-2027 ont été comparées à la [page officielle des dates](https://chasseur-vendeen.fr/connaitre-la-reglementation/les-dates-de-chasse/) ; les arrêtés et leurs modifications restent la référence avant chaque sortie.
 
-La page officielle [DECLADOM](https://chasseur-vendeen.fr/connaitre-la-reglementation/decladom/) décrit le dispositif mais ne publie pas de lien direct vers son formulaire de déclaration ; la page indique que ces déclarations ne donnent pas lieu à indemnisation. La [page officielle sur les dégâts de la faune](https://chasseur-vendeen.fr/connaitre-la-reglementation/les-degats-causes-par-la-faune/) distingue ce sujet de l’indemnisation des dégâts de grand gibier. Le formulaire PDF actuellement listé dans la section prédateurs/déprédateurs n’est pas présenté comme formulaire grand gibier ; les contenus renvoient vers la Fédération plutôt que d’inventer un canal ou un délai. La [page officielle des formulaires](https://chasseur-vendeen.fr/telechargement/formulaires-imprimes/) précise la procédure OFB pour les duplicatas et la distinction selon la date de délivrance. La fiche Service-Public [perte ou vol d’une arme](https://www.service-public.gouv.fr/particuliers/vosdroits/F2255) confirme le signalement immédiat aux forces de l’ordre et la mise à jour du SIA après obtention du récépissé.
+La page officielle [DECLADOM](https://chasseur-vendeen.fr/connaitre-la-reglementation/decladom/) oriente vers [le portail de déclaration](https://decladom.fr/), qui accueille directement les déclarants. L’entrée « Autres dégâts — DECLADOM » ouvre ce portail sans page intermédiaire. La [page officielle sur les dégâts de la faune](https://chasseur-vendeen.fr/connaitre-la-reglementation/les-degats-causes-par-la-faune/) distingue ces signalements sans indemnisation des demandes d’indemnisation des dégâts de grand gibier. Le formulaire PDF actuellement listé dans la section prédateurs/déprédateurs n’est pas présenté comme formulaire grand gibier ; les contenus renvoient vers la Fédération plutôt que d’inventer un canal ou un délai. La [page officielle des formulaires](https://chasseur-vendeen.fr/telechargement/formulaires-imprimes/) précise la procédure OFB pour les duplicatas et la distinction selon la date de délivrance. La fiche Service-Public [perte ou vol d’une arme](https://www.service-public.gouv.fr/particuliers/vosdroits/F2255) confirme le signalement immédiat aux forces de l’ordre et la mise à jour du SIA après obtention du récépissé.
 
 La [fiche officielle de chasse à l’arc](https://chasseur-vendeen.fr/58035-2/) demande un chèque de 10 € et un chèque de caution de 50 €, sans préciser les conditions d’encaissement de cette caution. La [fiche garde-chasse particulier](https://chasseur-vendeen.fr/formation-garde-chasse-particulier/) confirme la gratuité et le chèque de caution de 50 € nécessaire pour valider l’inscription, sans préciser ses conditions d’encaissement. Ces conditions ne sont pas déduites de celles des autres formations. La page grand gibier ne prescrit pas de délai ni d’intervention sur la parcelle faute de consigne publiée dans la source consultée.
 

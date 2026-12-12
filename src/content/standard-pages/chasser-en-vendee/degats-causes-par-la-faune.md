@@ -5,11 +5,10 @@ intro: La Fédération participe au suivi des dommages et gère la procédure d�
 navigation:
   show: false
   order: 100
-links:
-  - label: Déclarer un dégât — choisir le dispositif
+actions:
+  - label: Choisir comment déclarer un dégât
     url: /mes-demarches/declarer-un-degat/
-  - label: Déclarer un dommage avec DECLADOM
-    url: /chasser-en-vendee/decladom/
+links:
   - label: Contacter la Fédération
     url: /contact/
 ---

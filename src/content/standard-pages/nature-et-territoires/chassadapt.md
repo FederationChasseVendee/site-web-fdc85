@@ -5,11 +5,11 @@ intro: L’application permet d’enregistrer certains prélèvements et de suiv
 navigation:
   show: false
   order: 100
-links:
-  - label: Consulter les informations et les accès à ChassAdapt — Fédération Nationale des Chasseurs
+actions:
+  - label: Accéder à ChassAdapt
     url: https://www.chasseurdefrance.com/chassadapt/
-  - label: Ouvrir mon espace adhérent pour les suivis de territoire
-    url: /mes-demarches/mon-espace/#adherent
+  - label: Accéder au suivi de territoire
+    url: https://fdc85-2.retriever-ea.fr/html/Connexion.aspx
 documents:
   - label: Enregistrer une carte de prélèvement grand gibier
     url: /assets/documents/tutoriels/enregistrer-carte-prelevement-grand-gibier.pdf

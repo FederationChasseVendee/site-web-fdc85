@@ -5,9 +5,10 @@ intro: La gestion cynégétique cherche à concilier populations de faune sauvag
 navigation:
   show: false
   order: 100
+actions:
+  - label: Ouvrir l’Espace Adhérent
+    url: https://fdc85-2.retriever-ea.fr/html/Connexion.aspx
 links:
-  - label: Accéder à mon espace adhérent
-    url: /mes-demarches/mon-espace/#adherent
   - label: Consulter le SDGC
     url: /ressources/sdgc/
   - label: Dégâts causés par la faune

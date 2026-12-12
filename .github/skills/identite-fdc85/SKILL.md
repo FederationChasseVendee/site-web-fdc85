@@ -43,6 +43,7 @@ Les jetons et composants sont dans `src/styles/global.css`. Prendre les pages pu
 - Bandeau de page : photo pleine largeur (environ 40 % de la largeur d'écran) ou fond vert avec silhouette animale ; titre Merriweather en capitales blanches sur une bande ocre opaque partant du bord gauche. Fil d'Ariane sous le bandeau.
 - Titres de section : soit manuscrits Playlist Script en sauge sur blanc, en vert sur sable clair ou en blanc sur un aplat vert opaque par-dessus une photo, soit Century Gothic en capitales vertes précédées d'un filet partant du bord (`.rule-title`).
 - Liens de suite : libellé explicite en ocre foncé souligné (`.more-link`), sans chevron décoratif devant le texte.
+- Dans une page standard, déclarer les actions principales dans `actions` : boutons après l’introduction, le premier en ocre et les suivants à contour ocre. Réserver `links` aux références complémentaires, sans répéter les boutons.
 - Chiffres clés : Merriweather Black, légende Century Gothic, séparateurs ocre (`.figures`).
 - Zones sable à bords ondulés (`.band-sand`) ; pastilles blanches arrondies avec ombre ocre pour les contenus dépliables (`.pill`).
 - Tuiles (`.tile`) : ocre unie avec titre blanc centré, ou photo avec bande ocre opaque en bas ; « Plus d'informations » apparaît au survol et au focus. Le contour de focus est à l'intérieur de la tuile pour ne pas être rogné.

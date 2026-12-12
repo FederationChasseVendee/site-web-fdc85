@@ -5,9 +5,10 @@ intro: La sécurité relève de la responsabilité de chacun et s’impose penda
 navigation:
   show: false
   order: 100
+actions:
+  - label: Accéder à la formation sécurité décennale
+    url: /formations/#securite-decennale
 links:
-  - label: Formation sécurité décennale
-    url: /permis-et-formations/formations/
   - label: Voir toutes les formations
     url: /permis-et-formations/formations/
 ---

@@ -50,6 +50,7 @@ const standardPages = defineCollection({
   schema: pageBaseSchema.extend({
     intro: pageBaseSchema.shape.intro.optional(),
     huntingCalendar: z.boolean().default(false),
+    actions: z.array(linkSchema).default([]),
     documents: z.array(documentSchema).default([]),
     links: z.array(linkSchema).default([]),
     cta: ctaSchema.optional(),

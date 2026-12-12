@@ -5,7 +5,6 @@ const destinations = {
   "permis-et-formations/passer-son-permis": "mes-demarches/passer-mon-permis",
   "permis-et-formations/formations": "formations",
   "chasser-en-vendee/espace-adherent": "mes-demarches/mon-espace",
-  "chasser-en-vendee/decladom": "mes-demarches/declarer-un-degat/decladom",
   "nature-et-territoires/chassadapt": "mes-demarches/declarer-mes-prelevements",
 };
 
@@ -14,7 +13,7 @@ export function canonicalSlug(slug) {
   if (destinations[slug]) return destinations[slug];
   if (slug.startsWith("permis-et-formations/")) {
     const child = slug.slice("permis-et-formations/".length);
-    return `${["chasse-accompagnee", "entrainement-examen"].includes(child) ? "devenir-chasseur" : "formations"}/${child}`;
+    return `${child === "chasse-accompagnee" ? "devenir-chasseur" : "formations"}/${child}`;
   }
 
   if (slug === "nature-et-territoires" || slug.startsWith("nature-et-territoires/")) {
@@ -43,7 +42,7 @@ export const procedures = [
   { title: "Passer mon permis", url: "mes-demarches/passer-mon-permis/", text: "Préparer l’examen et accéder à l’inscription.", group: "permit" },
   { title: "Déclarer une perte", url: "mes-demarches/declarer-une-perte/", text: "Perte de mon permis ou perte d’une arme.", group: "report" },
   { title: "Déclarer mes prélèvements", url: "mes-demarches/declarer-mes-prelevements/", text: "Carnet numérique et documents de suivi.", group: "report" },
-  { title: "Se connecter à mon espace", url: "mes-demarches/mon-espace/", text: "Accès unique au portail RETRIEVER.", group: "space" },
+  { title: "Se connecter à mon espace", url: "https://fdc85-2.retriever-ea.fr/html/Connexion.aspx", text: "Espace Adhérent — portail RETRIEVER.", group: "space" },
   { title: "Déclarer un dégât", url: "mes-demarches/declarer-un-degat/", text: "Grand gibier ou autres dégâts — DECLADOM.", group: "report" },
   { title: "Déclarer une arme", url: "mes-demarches/declarer-une-arme/", text: "Système d’information sur les armes (SIA).", group: "report" },
 ];

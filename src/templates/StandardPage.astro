@@ -13,7 +13,7 @@ interface Props {
 
 const { entry, slug } = Astro.props;
 const { Content } = await render(entry);
-const { title, intro, hero, huntingCalendar, documents, links, cta } = entry.data;
+const { title, intro, hero, huntingCalendar, actions, documents, links, cta } = entry.data;
 const currentUrl = resolveUrl(`${slug}/`, import.meta.env.BASE_URL);
 const usefulLinks = links.filter((link) => link.url.includes("#") || resolveUrl(link.url, import.meta.env.BASE_URL) !== currentUrl);
 ---
@@ -21,7 +21,16 @@ const usefulLinks = links.filter((link) => link.url.includes("#") || resolveUrl(
 <PageHeader {slug} {title} {intro} image={hero} />
 <div class="container content-layout">
   {huntingCalendar && <HuntingCalendar />}
-  <article class="prose"><Content /></article>
+  <article class="prose">
+    {actions.length > 0 && (
+      <div class="button-row content-actions">
+        {actions.map(({ label, url }, index) => (
+          <SmartLink class={`button ${index === 0 ? "button-primary" : "button-outline"}`} href={url}>{label}</SmartLink>
+        ))}
+      </div>
+    )}
+    <Content />
+  </article>
   <ResourceLinks title="Documents à télécharger" items={documents} />
   <ResourceLinks title="Liens utiles" items={usefulLinks} />
   {usefulLinks.length !== links.length && (

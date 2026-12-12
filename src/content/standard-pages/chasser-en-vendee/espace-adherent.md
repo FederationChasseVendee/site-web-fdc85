@@ -1,11 +1,11 @@
 ---
-title: Se connecter à mon espace
+title: Aide à la connexion à l’Espace Adhérent
 description: Accéder à l’Espace Adhérent de la Fédération Départementale des Chasseurs de la Vendée.
 intro: Le portail RETRIEVER permet aux chasseurs et aux responsables de territoire d’accéder aux services en ligne de la Fédération.
 navigation:
   show: false
   order: 100
-links:
+actions:
   - label: Ouvrir l’Espace Adhérent
     url: https://fdc85-2.retriever-ea.fr/html/Connexion.aspx
 cta:
