@@ -8,29 +8,36 @@ import site from "../content/site.json";
 import { resolveUrl } from "../lib/urls";
 
 const base = import.meta.env.BASE_URL;
+const logoMask = resolveUrl("/assets/identite/logo-horizontal-blanc.svg", base);
 ---
 
 <header class="site-header">
   <div class="topbar">
-    <div class="container topbar-inner">
-      <div class="sun-times" data-sun-times>
-        <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="16" cy="16" r="6" />
-          <path d="M16 2v4M16 26v4M2 16h4M26 16h4M6.1 6.1l2.8 2.8M23.1 23.1l2.8 2.8M6.1 25.9l2.8-2.8M23.1 8.9l2.8-2.8" />
-        </svg>
-        <p><span class="sr-only">À La Roche-sur-Yon, aujourd’hui. </span>Lever : <time data-sunrise>—</time><br />Coucher : <time data-sunset>—</time></p>
+    <div class="topbar-inner">
+      <a class="brand" href={base} aria-label={`${site.shortName} — Accueil`} style={{ "--brand-mask": `url("${logoMask}")` }}></a>
+      <div class="header-conditions">
+        <div class="sun-times" data-sun-times>
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="16" cy="16" r="6" />
+            <path d="M16 2v4M16 26v4M2 16h4M26 16h4M6.1 6.1l2.8 2.8M23.1 23.1l2.8 2.8M6.1 25.9l2.8-2.8M23.1 8.9l2.8-2.8" />
+          </svg>
+          <p>
+            <span class="sr-only">À La Roche-sur-Yon, aujourd’hui. </span>
+            <span>Lever : <time data-sunrise>—</time></span>
+            <span>Coucher : <time data-sunset>—</time></span>
+          </p>
+        </div>
+        <WeatherWidget />
       </div>
-      <WeatherWidget />
-      <nav class="header-shortcuts" aria-label="Espace adhérent et permis">
-        <SmartLink href="https://fdc85-2.retriever-ea.fr/html/Connexion.aspx">Espace Adhérent</SmartLink>
-        <SmartLink href={permitValidationUrl}>Valider mon permis</SmartLink>
-      </nav>
-      <SiteSearch />
+      <div class="header-actions">
+        <nav class="header-shortcuts" aria-label="Espace adhérent et permis">
+          <SmartLink href="https://fdc85-2.retriever-ea.fr/html/Connexion.aspx">Espace Adhérent</SmartLink>
+          <SmartLink href={permitValidationUrl}>Valider mon permis</SmartLink>
+        </nav>
+        <SiteSearch />
+      </div>
     </div>
   </div>
-  <a class="brand" href={base} aria-label={`${site.shortName} — Accueil`}>
-    <img src={resolveUrl("/assets/identite/logo-horizontal-blanc.svg", base)} width="368" height="209" alt={site.name} />
-  </a>
   <SiteMenu />
 </header>
 
