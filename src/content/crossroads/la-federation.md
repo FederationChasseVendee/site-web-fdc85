@@ -2,6 +2,9 @@
 title: La Fédération
 description: Missions, organisation et publications de la Fédération Départementale des Chasseurs de la Vendée.
 intro: Découvrez la Fédération, ses élus, son équipe et ses partenaires.
+hero:
+  src: /assets/articles/actions-terrain/federation-chasseurs-vendee-37-477055ed.webp
+  decorative: true
 navigation:
   show: true
   label: La Fédération
@@ -30,4 +33,4 @@ cards:
     url: /la-federation/documents-statutaires/
 ---
 
-La Fédération représente les chasseurs vendéens et conduit des missions de service public, de gestion et de formation.
+La Fédération représente les chasseurs vendéens et agit pour la chasse et la nature.

@@ -31,4 +31,6 @@ Privilégier la nature, la faune, la flore et les actions de la Fédération ; l
 
 ## Accessibilité et décisions
 
-Conserver une lecture confortable, des liens explicites, des cibles faciles à activer, un focus visible et un usage complet au clavier, au toucher et au zoom. Ne pas remplacer les libellés par des icônes seules. L'utilisateur a retenu le principe des maquettes « La Fédération » et « Nos formations » ; leurs chiffres et photographies restent à vérifier séparément.
+Le site s'inspire des maquettes : fonds blancs et sable, vert profond et ocre, grandes photographies, titres sur bandeaux et cartes sobres. Utiliser des contrastes suffisants plutôt que reproduire les superpositions peu lisibles. Conserver les liens visibles, y compris sans survol.
+
+Le texte courant est à une taille normale et confortable (base 1rem), avec des titres hiérarchisés sans surdimensionnement. Écrire court et supprimer les explications redondantes. Conserver des cibles faciles à activer, un focus visible et un usage complet au clavier, au toucher et au zoom ; ne pas remplacer les libellés par des icônes seules. L'utilisateur a retenu le principe des maquettes « La Fédération » et « Nos formations » ; leurs chiffres et photographies restent à vérifier séparément.

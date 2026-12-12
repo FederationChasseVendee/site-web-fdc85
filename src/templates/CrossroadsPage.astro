@@ -44,7 +44,7 @@ const allCards = [...cards, ...generatedCards]
   .filter((card, index, list) => list.findIndex((candidate) => candidate.url === card.url) === index);
 ---
 
-<PageHeader {slug} {title} {intro} image={hero} />
+<PageHeader {slug} {title} {intro} image={hero} feature={slug === "la-federation"} />
 <div class="container content-layout">
   <article class="prose"><Content /></article>
   {slug === "la-federation" && (
@@ -77,11 +77,6 @@ const allCards = [...cards, ...generatedCards]
         </div>
         <SmartLink href="la-federation/qui-sommes-nous/">Découvrir toutes les missions</SmartLink>
       </section>
-      <section class="prose" aria-labelledby="federation-territoires-title">
-        <h2 id="federation-territoires-title">L’organisation territoriale</h2>
-        <p>Pour identifier l’interlocuteur compétent pour votre territoire, contactez la Fédération.</p>
-        <SmartLink href="contact/">Contacter la Fédération pour trouver son interlocuteur</SmartLink>
-      </section>
     </>
   )}
   <section aria-label={`Accès proposés dans ${title}`}>
@@ -95,13 +90,14 @@ const allCards = [...cards, ...generatedCards]
     </div>
 
     <style>
-      .federation-figures, .federation-missions { padding: clamp(1.5rem, 3vw, 2.5rem); background: #f1e7d4; }
-      .federation-figures h2, .federation-missions h2 { margin-top: 0; }
-      .federation-figures dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.5rem; margin-block: 2rem; }
-      .federation-figures dl div { display: flex; flex-direction: column-reverse; gap: .35rem; }
-      .federation-figures dd { margin: 0; color: #0f573e; font: 700 clamp(2rem, 4vw, 3rem)/1.1 "Merriweather FDC", Georgia, serif; }
+      .federation-figures { padding-block: .5rem 1rem; }
+      .federation-missions { padding: clamp(1.5rem, 3vw, 2.5rem); background: #f1e7d4; border-radius: .5rem; }
+      .federation-figures h2, .federation-missions h2 { margin: 0 0 .75rem; }
+      .federation-figures dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.5rem; margin-block: 1.5rem; }
+      .federation-figures dl div { display: flex; flex-direction: column-reverse; gap: .35rem; padding-inline: 1rem; border-left: 1px solid #d9c293; }
+      .federation-figures dd { margin: 0; color: #0f573e; font: 700 clamp(1.8rem, 3vw, 2.6rem)/1.1 "Merriweather FDC", Georgia, serif; }
       .federation-mission-list { display: grid; gap: .75rem; margin-block: 1.5rem; }
-      .federation-mission-list details { padding: 0 1.25rem; background: white; border: 1px solid #b7c8bb; }
+      .federation-mission-list details { padding: 0 1.25rem; background: white; border: 1px solid #d9c293; border-radius: .35rem; }
       .federation-mission-list summary { padding-block: 1rem; min-height: 48px; color: #0f573e; font-weight: 700; cursor: pointer; }
       .federation-mission-list p { margin-top: 0; }
     </style>
