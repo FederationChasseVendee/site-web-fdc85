@@ -11,7 +11,7 @@ const websiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
   <div class="container privacy-content">
     <div>
       <h2 id="privacy-title" tabindex="-1">Vos choix de confidentialité</h2>
-      <p>Umami mesure les visites ; YouTube et Facebook affichent des contenus externes et peuvent utiliser des traceurs. <SmartLink href="politique-cookies/">Cookies et services externes</SmartLink></p>
+      <p>Umami mesure les visites. Les contenus YouTube et Facebook peuvent utiliser des traceurs. <SmartLink href="politique-cookies/">Cookies et services externes</SmartLink></p>
     </div>
     <form>
       <div class="privacy-actions">
@@ -159,15 +159,16 @@ const websiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
 
 <style>
   .privacy-preferences { position: sticky; inset-block-end: 0; z-index: 15; max-block-size: 65dvh; overflow-y: auto; border-block-start: 2px solid var(--sable); background: var(--vert); color: var(--white); }
-  .privacy-content { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .5rem 1.5rem; padding-block: .85rem max(.85rem, env(safe-area-inset-bottom)); }
-  .privacy-content > div { flex: 1 1 26rem; }
-  form { flex: 1 1 17rem; max-width: 22rem; }
-  h2 { margin: 0 0 .25rem; color: inherit; font-size: 1.15rem; }
+  .privacy-content { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .35rem 1rem; padding-block: .55rem max(.55rem, env(safe-area-inset-bottom)); font-size: .875rem; line-height: 1.4; }
+  .privacy-content > div { flex: 1 1 18rem; }
+  form { flex: 1 1 15rem; max-width: 20rem; }
+  h2 { margin: 0 0 .2rem; color: inherit; font-size: 1rem; }
   p { max-width: 70ch; margin: 0; }
   p :global(a) { color: inherit; }
   :focus-visible { outline-color: var(--sable); }
   .privacy-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .button { min-height: 44px; padding: .5rem .7rem; border-color: var(--sable); color: var(--vert); text-transform: none; letter-spacing: normal; font-family: var(--sans); cursor: pointer; }
+  .button { min-height: 44px; padding: .4rem .7rem; border-color: var(--sable); color: var(--vert); text-transform: none; letter-spacing: normal; font: inherit; font-weight: 700; cursor: pointer; }
+  [data-privacy-choice="refuse"] { padding-inline: .4rem; }
   summary { width: fit-content; padding-block: .65rem; min-height: 44px; cursor: pointer; font-weight: 700; }
   fieldset { margin: 0 0 .75rem; padding: 0; border: 0; }
   label { display: flex; align-items: center; gap: .65rem; min-height: 44px; cursor: pointer; }
