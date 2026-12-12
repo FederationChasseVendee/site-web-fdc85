@@ -3,8 +3,8 @@
   <p data-app-install-intro>Retrouvez le site depuis l’écran d’accueil de votre appareil.</p>
   <p data-app-install-ios hidden>Dans Safari, touchez <strong>Partager</strong>, puis <strong>Sur l’écran d’accueil</strong>. Activez « Ouvrir comme app web » si l’option apparaît, puis touchez « Ajouter ».</p>
   <div class="app-install-actions">
-    <button type="button" class="button button-primary" data-app-install-open hidden>Installer</button>
     <button type="button" class="button button-outline" data-app-install-dismiss>Non merci</button>
+    <button type="button" class="button button-light" data-app-install-open hidden>Installer</button>
   </div>
   <p data-app-install-error role="status"></p>
 </section>
@@ -172,15 +172,18 @@
     padding: 1rem;
     border: 2px solid var(--sable);
     border-radius: .75rem;
-    background: var(--white);
-    color: var(--ink);
+    background: var(--vert);
+    color: var(--white);
     box-shadow: var(--shadow);
   }
 
-  h2 { margin: 0; color: var(--vert); font-size: 1.125rem; }
+  h2 { margin: 0; font-size: 1.125rem; }
   p { margin: .5rem 0 0; }
   p:empty { margin: 0; }
-  .app-install-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .75rem; }
+  .app-install-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; margin-block-start: .75rem; }
   .button { padding-inline: .8rem; font-family: inherit; text-transform: none; letter-spacing: normal; cursor: pointer; }
+  .button-outline { border-color: var(--sable); background: transparent; color: inherit; }
+  .button-light { color: var(--vert); }
+  .button:focus-visible { outline-color: var(--sable); }
   .button[hidden] { display: none; }
 </style>
