@@ -211,17 +211,19 @@ if (!mainHome || /02\s*51\s*47\s*80\s*90|tel:/.test(mainHome)) {
   throw new Error("Les coordonnées ne doivent pas apparaître dans le contenu principal de l’accueil.");
 }
 const socialPreviews = mainHome.match(/<section\b[^>]*aria-labelledby="social-title"[^>]*>[\s\S]*?<\/section>/)?.[0];
-const videoId = socialPreviews?.match(/href="https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})"/)?.[1];
+const hasPlayer = /\sdata-youtube-player\b/.test(socialPreviews ?? "");
 const playerTemplate = socialPreviews?.match(/<template\b[^>]*>([\s\S]*?)<\/template>/);
 const activeSocialHtml = playerTemplate ? socialPreviews.replace(playerTemplate[0], "") : socialPreviews;
 if (!socialPreviews ||
   /<(?:iframe|script|embed|object)\b|\s(?:src|srcset)="(?:https?:)?\/\//i.test(activeSocialHtml) ||
   !socialPreviews.includes('href="https://www.facebook.com/chasse85"') ||
-  !/href="https:\/\/www\.youtube\.com\/(?:watch\?v=|channel\/)/.test(socialPreviews)) {
-  throw new Error("Le bloc social doit proposer des liens YouTube et Facebook sans intégration externe active dans le HTML initial.");
+  (socialPreviews.match(/href="https:\/\/www\.youtube\.com\/channel\/UC[A-Za-z0-9_-]{22}"/g)?.length !== 1) ||
+  !socialPreviews.includes("Voir la chaîne YouTube de la Fédération") ||
+  /<time\b|href="https:\/\/www\.youtube\.com\/watch\?/.test(socialPreviews)) {
+  throw new Error("Le bloc social doit proposer un seul lien vers la chaîne YouTube, un lien Facebook et aucun lecteur actif ni date de publication dans le HTML initial.");
 }
-if (videoId ? !playerTemplate?.[1].includes(`src="https://www.youtube-nocookie.com/embed/${videoId}"`) : playerTemplate) {
-  throw new Error("Le lecteur YouTube différé doit correspondre à la vidéo liée, sans lecture automatique.");
+if (hasPlayer ? !/src="https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}"/.test(playerTemplate?.[1] ?? "") : playerTemplate) {
+  throw new Error("Le lecteur YouTube différé doit cibler une vidéo sans lecture automatique.");
 }
 if (homeHtml.indexOf('class="home-folders') > homeHtml.indexOf('class="section news-section')) {
   throw new Error("Les démarches doivent précéder les actualités.");

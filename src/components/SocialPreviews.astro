@@ -8,40 +8,32 @@ const facebook = site.socialLinks.find((link) => link.label === "Facebook");
 if (!youtube || !facebook) throw new Error("Liens YouTube ou Facebook manquants.");
 
 const video = await getYouTubePreview(youtube.url);
-const dateFormatter = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "Europe/Paris" });
 ---
 
 <section class="container social-previews" aria-labelledby="social-title">
   <h2 id="social-title" class="script-title">Suivez la Fédération</h2>
+  <h3 id="youtube-title">{video ? "Notre dernière vidéo" : "Sur YouTube"}</h3>
   <div class="social-previews-layout">
     <article aria-labelledby="youtube-title">
-      <h3 id="youtube-title">{video ? "Notre dernière vidéo" : "Sur YouTube"}</h3>
       {video ? (
-        <>
-          <div class="video-player" data-youtube-player>
-            {video.thumbnail && (
-              <img src={video.thumbnail} alt="" width="480" height="360" loading="lazy" decoding="async" />
-            )}
-            <template>
-              <iframe
-                src={video.embedUrl}
-                title={`Vidéo YouTube : ${video.title}`}
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="encrypted-media; picture-in-picture; fullscreen"
-                allowfullscreen
-              ></iframe>
-            </template>
-          </div>
-          <p class="video-title">{video.title}</p>
-          <p class="video-date">Publiée le <time datetime={video.published}>{dateFormatter.format(new Date(video.published))}</time></p>
-          <SmartLink class="social-link" href={video.href}>Voir la vidéo sur YouTube</SmartLink>
-        </>
+        <div class="video-player" data-youtube-player>
+          {video.thumbnail && (
+            <img src={video.thumbnail} alt="" width="480" height="360" loading="lazy" decoding="async" />
+          )}
+          <template>
+            <iframe
+              src={video.embedUrl}
+              title={`Vidéo YouTube : ${video.title}`}
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+            ></iframe>
+          </template>
+        </div>
       ) : (
-        <>
-          <p>L’aperçu de la dernière vidéo est indisponible.</p>
-          <SmartLink class="social-link" href={youtube.url}>Voir la chaîne YouTube</SmartLink>
-        </>
+        <p>L’aperçu de la dernière vidéo est indisponible.</p>
       )}
+      <SmartLink class="social-link" href={youtube.url}>Voir la chaîne YouTube de la Fédération</SmartLink>
     </article>
     <div class="social-network-links">
       <h3>Sur Facebook</h3>
@@ -50,8 +42,8 @@ const dateFormatter = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", time
       <div class="social-other-networks">
         <p>Retrouvez-nous aussi sur</p>
         <ul>
-          {site.socialLinks.filter((link) => link !== facebook && (video || link !== youtube)).map((link) => (
-            <li><SmartLink href={link.url}>{link.label === "YouTube" ? "Toutes nos vidéos YouTube" : link.label}</SmartLink></li>
+          {site.socialLinks.filter((link) => link !== facebook && link !== youtube).map((link) => (
+            <li><SmartLink href={link.url}>{link.label}</SmartLink></li>
           ))}
         </ul>
       </div>
@@ -79,8 +71,6 @@ const dateFormatter = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", time
   .video-player { position: relative; aspect-ratio: 16 / 9; border-radius: .75rem; background: var(--sable-clair); box-shadow: var(--shadow); }
   .video-player img, .video-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: inherit; }
   .video-player img { object-fit: cover; }
-  .video-title { margin: 1rem 0 .25rem; overflow-wrap: anywhere; font-weight: 700; }
-  .video-date { margin: 0; color: var(--muted); font-size: .875rem; }
   :global(.social-link) { display: inline-flex; align-items: center; min-height: 44px; color: var(--ocre-fonce); font-weight: 700; }
   .social-network-links { align-self: start; padding: clamp(1.25rem, 3vw, 1.75rem); border: 1px solid var(--ocre); border-radius: .75rem; background: var(--white); box-shadow: var(--shadow); }
   .social-network-links p { margin: 0 0 1rem; }
