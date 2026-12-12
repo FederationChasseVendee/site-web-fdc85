@@ -5,7 +5,7 @@ date: 2026-08-20
 category: "Alertes"
 summary: "Pour rappel, veuillez trouver ci-dessous les éléments réglementaires sur la chasse du Gibier d’Eau et la Caille des Blés pour la saison 2026-2027 :"
 documents:
-  - label: "Carnet_prelevement_Gibier_Deau_26_27-1.png (752 téléchargements )"
+  - label: "Carnet de prélèvement du gibier d’eau — saison 2026–2027"
     url: "/assets/documents/actualites/ouverture-gibier-deau-2026-2027/62026.png"
     type: "PNG"
 expiresAt: 2026-10-02

@@ -1,7 +1,9 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
+import FederationFigures from "../components/FederationFigures.astro";
 import HomePartners from "../components/HomePartners.astro";
 import PageHeader from "../components/PageHeader.astro";
+import RoutingTiles from "../components/RoutingTiles.astro";
 import SmartLink from "../components/SmartLink.astro";
 import { normalizeSlug } from "../lib/content";
 import { resolveUrl } from "../lib/urls";
@@ -70,12 +72,7 @@ const missions = [
 
     <section class="container section" aria-labelledby="federation-figures">
       <h2 id="federation-figures" class="script-title">En quelques chiffres…</h2>
-      <dl class="figures">
-        <div><dt>salariés</dt><dd>22</dd></div>
-        <div><dt>chasseurs ayant validé leur permis</dt><dd>11 902</dd></div>
-        <div><dt>territoires de chasse</dt><dd>1 589</dd></div>
-      </dl>
-      <p class="figures-more"><SmartLink class="more-link" href="la-federation/chiffres-cles/">Retrouvez tous nos chiffres</SmartLink></p>
+      <FederationFigures />
     </section>
 
     <section class="band-sand" aria-labelledby="federation-missions">
@@ -106,7 +103,7 @@ const missions = [
     <section class="container section" aria-label="Nos activités">
       <div class="card-grid federation-cards">
         <article class="tile tile-photo">
-          <img src={resolveUrl("/assets/photos/centre-de-formation.jpg", base)} alt="" width="908" height="418" loading="lazy" decoding="async" />
+          <img src={resolveUrl("/assets/photos/formation-salle.jpg", base)} alt="" width="908" height="418" loading="lazy" decoding="async" />
           <SmartLink href="formations/"><span class="tile-label">Nos formations</span></SmartLink>
         </article>
         <article class="tile tile-photo">
@@ -125,23 +122,14 @@ const missions = [
   </>
 ) : (
   <div class="container content-layout">
-    <article class="prose"><Content /></article>
-    <section aria-label={`Accès proposés dans ${title}`}>
-      <div class="card-grid">
-        {allCards.map((card) => (
-          <article class="tile">
-            <SmartLink href={card.url}>{card.title}<span class="tile-more" aria-hidden="true">Plus d’informations</span></SmartLink>
-          </article>
-        ))}
-      </div>
-    </section>
+    <RoutingTiles label={`Dans la rubrique ${title}`} links={allCards} />
+    {entry.body?.trim() && <div class="prose"><Content /></div>}
   </div>
 )}
 
 <style>
   .federation-intro { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
   .federation-intro img { width: 100%; }
-  .figures-more { display: flex; justify-content: flex-end; max-width: none; margin: 1rem 0 0; }
   .federation-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
   .federation-cards .tile { min-height: clamp(12rem, 20vw, 17rem); }
   .federation-more { margin-top: 2rem; }

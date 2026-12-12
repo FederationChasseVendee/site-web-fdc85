@@ -133,6 +133,8 @@ const indexes = defineCollection({
     category: z.string().optional(),
     emptyMessage: z.string().default("Aucun contenu n’est disponible pour le moment."),
     links: z.array(linkSchema).default([]),
+    linkDisplay: z.enum(["inline", "tiles"]).default("inline"),
+    itemsHeading: z.string().optional(),
   }),
 });
 

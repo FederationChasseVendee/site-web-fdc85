@@ -17,6 +17,7 @@
     "@astrojs/check": "^0.9.4",
     "@astrojs/markdown-remark": "^7.3.5",
     "astro": "^7.3.3",
+    "rehype-raw": "^7.0.0",
     "saxes": "^6.0.0",
     "typescript": "^5.9.2"
   }

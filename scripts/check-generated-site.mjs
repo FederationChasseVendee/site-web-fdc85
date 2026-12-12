@@ -17,8 +17,7 @@ const siteRoot = new URL(base, `${siteUrl.replace(/\/+$/, "")}/`).href;
 const absoluteRoot = siteRoot.endsWith("/") ? siteRoot : `${siteRoot}/`;
 const basePath = new URL(base, `${siteUrl.replace(/\/+$/, "")}/`).pathname;
 const legacyCanonicalRoot = "https://federationchassevendee.github.io/site-web/";
-const basePathPattern = base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const internalAttributePattern = new RegExp(`(?:href|src)="(${basePathPattern}[^"]*)"`, "g");
+const internalAttributePattern = /\s(?:href|src)="(\/(?!\/)[^"]*)"/g;
 const distDirectory = "dist";
 const site = JSON.parse(readFileSync("src/content/site.json", "utf8"));
 const newsMigration = JSON.parse(readFileSync("docs/migration-actualites.json", "utf8"));
@@ -54,6 +53,9 @@ for (const htmlFile of htmlFiles) {
   if (html.includes(retiredAdherentPortalDomain)) {
     throw new Error(`Ancien accès Espace Adhérent encore présent dans ${displayPath}.`);
   }
+  if (/\shref=["'](?:https?:)?\/\/(?:www\.)?(?:chasseur-vendeen|chasse85)\.fr(?=[:/?#"'])/i.test(html)) {
+    throw new Error(`Lien vers l’ancien site de la Fédération dans ${displayPath} : utiliser une destination locale.`);
+  }
   if (publicationWarningPatterns.some((pattern) => pattern.test(html))) {
     throw new Error(`Avertissement de chantier encore visible dans le site public généré : ${displayPath}.`);
   }
@@ -78,6 +80,9 @@ for (const htmlFile of htmlFiles) {
   }
 
   for (const match of html.matchAll(internalAttributePattern)) {
+    if (!match[1].startsWith(basePath)) {
+      throw new Error(`Lien local sans le préfixe ${basePath} dans ${displayPath} : ${match[1]}`);
+    }
     const target = targetFor(match[1]);
     if (!existsSync(target)) {
       throw new Error(`Cible locale absente dans ${displayPath} : ${match[1]}`);
@@ -229,9 +234,16 @@ for (const url of ["mes-demarches/passer-mon-permis/", "mes-demarches/valider-mo
     throw new Error(`Le parcours Devenir chasseur doit rejoindre la démarche unique : ${url}`);
   }
 }
-for (const route of ["mes-demarches/", "mes-demarches/se-former/", ...procedures.map(({ url }) => url)]) {
+for (const route of ["mes-demarches/", ...procedures.map(({ url }) => url)]) {
   if (!sitemap.includes(`<loc>${absoluteRoot}${route}</loc>`)) {
     throw new Error(`Nouvelle démarche absente du sitemap : ${route}`);
+  }
+  const catalogueHtml = readFileSync(join(distDirectory, "formations", "index.html"), "utf8");
+  if (!catalogueHtml.includes('id="securite-decennale"') || !catalogueHtml.includes(`href="${adherentPortal}"`)) {
+    throw new Error("Le catalogue doit conserver l’accès à la sécurité décennale.");
+  }
+  if (sitemap.includes(`<loc>${absoluteRoot}mes-demarches/se-former/</loc>`)) {
+    throw new Error("L’ancienne entrée Se former doit rediriger vers le catalogue, sans être indexée.");
   }
 }
 const spacesHtml = readFileSync(join(distDirectory, "mes-demarches", "mon-espace", "index.html"), "utf8");

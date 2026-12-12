@@ -42,4 +42,4 @@ Les plans de chasse déterminent, pour les espèces concernées, un nombre minim
 
 Un territoire peut relever d’une structure privée ou associative. Le droit de chasse dépend du droit de propriété ou d’un accord, notamment un bail : il ne doit jamais être présumé.
 
-Les documents de gestion repris du site existant doivent être vérifiés auprès de la Fédération avant transmission. Ils restent publics ; l’accès à l’espace adhérent n’est pas nécessaire pour les télécharger.
+Les formulaires ci-dessous sont accessibles sans compte. Avant d’envoyer un dossier, vérifiez auprès de la Fédération que vous utilisez le formulaire en vigueur.

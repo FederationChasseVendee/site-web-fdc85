@@ -45,6 +45,7 @@ Les jetons et composants sont dans `src/styles/global.css`. Prendre les pages pu
 - Chiffres clés : Merriweather Black, légende Century Gothic, séparateurs ocre (`.figures`).
 - Zones sable à bords ondulés (`.band-sand`) ; pastilles blanches arrondies avec ombre ocre pour les contenus dépliables (`.pill`).
 - Tuiles (`.tile`) : ocre unie avec titre blanc centré, ou photo avec bande ocre opaque en bas ; « Plus d'informations » apparaît au survol et au focus. Le contour de focus est à l'intérieur de la tuile pour ne pas être rogné.
+- Pour les pages carrefours, réutiliser `RoutingTiles` : un lien explicite par tuile, avec une photo uniquement si elle illustre sa destination. Les tuiles sans photo sont plus compactes et portent une feuille ton sur ton issue de la charte ; elle n’indique ni la catégorie ni l’action. Un index peut présenter ses accès thématiques en tuiles via `linkDisplay: tiles`, sans dupliquer son gabarit de liste.
 - Fiche formation : résumé dans un bloc sable, carte blanche bordée de sable pour objectifs et programme, informations pratiques avec pictogrammes ocre.
 - Pied de page ocre à bord ondulé, texte blanc (le noir de la maquette n'atteint pas 4,5:1), logo rond, réseaux sociaux en cercles sable.
 

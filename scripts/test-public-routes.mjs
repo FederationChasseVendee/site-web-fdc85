@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { canonicalSlug, procedures, resolvePublicUrl } from "../src/lib/routes.mjs";
-import { remarkLocalLinks } from "../src/lib/markdown-links.mjs";
+import { rehypeLocalLinks } from "../src/lib/markdown-links.mjs";
 
 test("les huit démarches restent explicites et ont une adresse unique", () => {
   assert.equal(procedures.length, 8);
@@ -19,9 +19,14 @@ test("les liens migrés respectent la base, les ancres et les paramètres", () =
     assert.equal(resolvePublicUrl("#inscription", base), "#inscription");
     assert.equal(resolvePublicUrl("https://example.org/#inscription", base), "https://example.org/#inscription");
     assert.equal(resolvePublicUrl("/formations/?destination=https://example.org/#inscription", base), `${base}formations/?destination=https://example.org/#inscription`);
-    const tree = { children: [{ type: "link", url: "/site-web/chasser-en-vendee/validation-du-permis/" }] };
-    remarkLocalLinks({ base })(tree);
-    assert.equal(tree.children[0].url, `${base}mes-demarches/valider-mon-permis/`);
+    const link = { href: "/site-web/chasser-en-vendee/validation-du-permis/" };
+    const image = { src: "/assets/articles/photo.webp", alt: "Une photo" };
+    const external = { src: "//example.org/logo.svg" };
+    const tree = { children: [{ properties: link }, { children: [{ properties: image }, { properties: external }] }] };
+    rehypeLocalLinks({ base })(tree);
+    assert.equal(link.href, `${base}mes-demarches/valider-mon-permis/`);
+    assert.deepEqual(image, { src: `${base}assets/articles/photo.webp`, alt: "Une photo" });
+    assert.equal(external.src, "//example.org/logo.svg");
   }
 });
 

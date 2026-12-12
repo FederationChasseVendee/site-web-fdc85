@@ -139,7 +139,7 @@ p { max-width: 70ch; }
 
 /* Mise en page de contenu */
 .content-layout { display: grid; gap: 3rem; padding-block: 2.5rem 4.5rem; }
-.prose { max-width: 70ch; }
+.prose { max-width: 70ch; overflow-wrap: anywhere; }
 .prose > :first-child { margin-top: 0; }
 .prose > :last-child { margin-bottom: 0; }
 .prose h2 { margin-top: 3rem; }
@@ -175,8 +175,8 @@ p { max-width: 70ch; }
 .tile:hover > img { transform: scale(1.04); }
 .link-card, .index-item { min-width: 0; padding: 1.25rem 1.4rem; border-radius: .75rem; background: var(--sable-clair); box-shadow: var(--shadow); }
 .link-card h2, .index-item h2, .index-item h3 { margin: 0 0 .4rem; color: var(--ocre-fonce); font: 700 1rem/1.3 var(--sans); letter-spacing: .02em; text-transform: uppercase; }
-.link-card h2 a, .index-item h2 a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
-.link-card h2 a:hover, .index-item h2 a:hover { text-decoration: underline; }
+.link-card h2 a, .index-item :is(h2, h3) a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
+.link-card h2 a:hover, .index-item :is(h2, h3) a:hover { text-decoration: underline; }
 .link-card p, .index-item p { margin: 0; color: var(--ink); font-size: .9375rem; }
 .index-items:not(.card-grid) { display: grid; gap: 1rem; max-width: 70ch; }
 .eyebrow { margin: 0 0 .5rem; color: var(--muted); font-size: .875rem; }

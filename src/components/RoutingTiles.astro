@@ -1,0 +1,45 @@
+---
+import SmartLink from "./SmartLink.astro";
+import { resolveUrl } from "../lib/urls";
+
+interface Props {
+  label: string;
+  links: { title: string; url: string; image?: { src: string } }[];
+}
+
+const { label, links } = Astro.props;
+const leaf = resolveUrl("/assets/identite/logos/ICONES/Feuille.svg", import.meta.env.BASE_URL);
+---
+
+<nav class="card-grid routing-tiles" aria-label={label} style={`--tile-leaf: url("${leaf}")`}>
+  {links.map(({ title, url, image }) => (
+    <div class:list={["tile", image && "tile-photo"]}>
+      {image && <img src={resolveUrl(image.src, import.meta.env.BASE_URL)} alt="" width="640" height="480" loading="lazy" decoding="async" />}
+      <SmartLink href={url}>
+        <span class="tile-label">
+          {title}
+          <span class="tile-more" aria-hidden="true">Plus d’informations</span>
+        </span>
+      </SmartLink>
+    </div>
+  ))}
+</nav>
+
+<style>
+  .routing-tiles { gap: 1rem; }
+  .routing-tiles .tile:not(.tile-photo) { min-height: 7.5rem; }
+  .routing-tiles .tile:not(.tile-photo)::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto .2rem -.55rem auto;
+    width: 6rem;
+    height: 6rem;
+    background: var(--ocre-fonce);
+    opacity: .65;
+    mask: var(--tile-leaf) center / 180% no-repeat;
+  }
+  .routing-tiles .tile:not(.tile-photo) :global(a) { padding: .8rem 1.2rem; }
+  .routing-tiles .tile:not(.tile-photo) .tile-label { position: relative; }
+  .routing-tiles .tile:not(.tile-photo) .tile-more { margin-top: .2rem; }
+</style>

@@ -4,11 +4,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SmartLink from "../components/SmartLink.astro";
 import SocialPreviews from "../components/SocialPreviews.astro";
 import HomePartners from "../components/HomePartners.astro";
-import latestNews from "../content/home-news.json";
-import { formatFrenchDate } from "../lib/news";
+import FederationFigures from "../components/FederationFigures.astro";
+import { normalizeSlug } from "../lib/content";
+import { formatFrenchDate, getArticlesByStatus } from "../lib/news";
 import { resolveUrl } from "../lib/urls";
 import { getUpcomingEvents } from "../lib/agenda";
 
+const latestNews = (await getArticlesByStatus(false)).slice(0, 6);
 const upcomingEvents = getUpcomingEvents([
   {
     date: new Date("2027-02-28"),
@@ -27,7 +29,7 @@ const shortcuts = [
   { title: "Gérer son territoire", href: "gestion-des-territoires/", icon: "Localisation" },
   { title: "Passer son permis", href: "mes-demarches/passer-mon-permis/", icon: "Chapeau diplome" },
   { title: "Découvrir nos actions", href: "nature-et-biodiversite/agir-pour-environnement/", icon: "Feuille" },
-  { title: "Se former", href: "mes-demarches/se-former/", icon: "Ampoule" },
+  { title: "Se former", href: "formations/", icon: "Ampoule" },
 ];
 const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
 ---
@@ -57,16 +59,16 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
     <div>
       <div class="section-heading-row">
         <h2 id="news-title" class="script-title">À la une…</h2>
-        <SmartLink class="more-link" href="https://chasseur-vendeen.fr/actualites/">Toutes les actualités</SmartLink>
+        <SmartLink class="more-link" href="actualites/">Toutes les actualités</SmartLink>
       </div>
       {latestNews.length > 0 ? (
         <div class="home-news-grid" id="home-news" role="region" tabindex="0" aria-label="Actualités à faire défiler">
-          {latestNews.map((article) => (
+          {latestNews.map(({ id, data: article }) => (
             <article class="news-card home-news-card">
-              {article.image && <img src={imageUrl(article.image)} alt="" loading="lazy" decoding="async" />}
+              {article.image && <img src={imageUrl(article.image.src)} alt="" loading="lazy" decoding="async" />}
               <div class="news-card-content">
-                <p class="news-date"><time datetime={article.date}>{formatFrenchDate(new Date(article.date))}</time></p>
-                <h3><SmartLink href={article.url}>{article.title}</SmartLink></h3>
+                <p class="news-date"><time datetime={article.date.toISOString()}>{formatFrenchDate(article.date)}</time></p>
+                <h3><SmartLink href={`${normalizeSlug(id)}/`}>{article.title}</SmartLink></h3>
               </div>
             </article>
           ))}
@@ -94,22 +96,14 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
         ))}
       </ul>
       <p class="home-events-empty" hidden={upcomingEvents.length > 0}>Aucun événement à venir n’est actuellement annoncé.</p>
-      <SmartLink class="more-link" href="mes-demarches/se-former/">Voir les formations</SmartLink>
+      <SmartLink class="more-link" href="formations/">Voir les formations</SmartLink>
     </aside>
   </section>
 
   <section class="band-sand" aria-labelledby="figures-title">
     <div class="container">
-      <p class="home-kicker">La FDC en action</p>
       <h2 id="figures-title" class="script-title">Les chiffres clés</h2>
-      <dl class="figures home-figures">
-        <div><dt>adhérentes et adhérents</dt><dd>12 314</dd></div>
-        <div><dt>collaborateurs</dt><dd>24</dd></div>
-        <div><dt>membres élus</dt><dd>16</dd></div>
-        <div><dt>ans d’existence</dt><dd>102</dd></div>
-        <div><dt>territoires en gestion</dt><dd>5</dd></div>
-      </dl>
-      <p class="home-figures-note">Chiffres publiés sur le site actuel, année non précisée.</p>
+      <FederationFigures />
       <p class="home-figures-action"><SmartLink class="button button-ocre" href="la-federation/">Découvrez la Fédération</SmartLink></p>
     </div>
   </section>
@@ -125,16 +119,9 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
     </div>
   </section>
 
-  <section class="container section home-split home-magazine" aria-labelledby="magazine-title">
-    <div>
-      <h2 id="magazine-title" class="rule-title">Le Chasseur Vendéen</h2>
-      <p>La revue fédérale partage la vie de la Fédération, ses actions de terrain et les informations utiles aux chasseurs. Le dernier numéro et les archives seront ajoutés dès qu’ils seront disponibles.</p>
-      <SmartLink class="more-link" href="la-federation/revue/">À propos de la revue</SmartLink>
-    </div>
-    <div class="home-magazine-cover" aria-hidden="true">
-      <span>La revue fédérale</span>
-      <strong>Le Chasseur Vendéen</strong>
-    </div>
+  <section class="container section" aria-labelledby="magazine-title">
+    <h2 id="magazine-title" class="rule-title">Le Chasseur Vendéen</h2>
+    <SmartLink class="more-link" href="la-federation/revue/">Abonnement et anciens numéros de la revue</SmartLink>
   </section>
 
   <div class="band-sand home-social"><SocialPreviews /></div>
@@ -213,34 +200,21 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
   .home-events time { color: var(--ocre-fonce); font-weight: 700; }
   .home-events :global(a) { min-height: 32px; padding-top: .25rem; color: var(--vert); font-weight: 700; }
   .home-events-empty[hidden] { display: none; }
-  .home-figures { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .home-figures dd { font-size: clamp(2.2rem, 4.5vw, 3.6rem); }
-  .home-figures dt { font-size: 1rem; }
-  .home-figures-note { margin: 1.5rem auto 0; color: var(--muted); font-size: .875rem; text-align: center; }
-  .home-figures-note :global(a) { color: var(--vert); font-weight: 700; }
-  .home-kicker { margin: 0 0 .25rem; color: var(--ocre-fonce); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .875rem; }
   .home-figures-action { display: flex; justify-content: flex-end; max-width: none; margin: 1rem 0 0; }
   .home-split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
   .home-split .rule-title { margin-bottom: 1rem; }
   .home-split-media + div .rule-title::before { width: 2rem; right: calc(100% + .75rem); }
   .home-split-media { min-height: clamp(14rem, 24vw, 20rem); }
-  .home-magazine { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .home-magazine-cover { display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(16rem, 26vw, 22rem); padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 1.5rem; background: var(--vert); color: var(--white); box-shadow: var(--shadow); }
-  .home-magazine-cover span { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .875rem; }
-  .home-magazine-cover strong { font: 900 clamp(2.2rem, 4.5vw, 3.6rem)/1.05 var(--serif); }
   .home-social :global(.social-previews) { padding-block: 0; }
   @media (max-width: 64rem) {
     .home-latest { grid-template-columns: 1fr; }
-    .home-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 44rem) {
     .home-shortcuts ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
     .home-shortcuts ul :global(a) { flex-direction: row; justify-content: flex-start; width: 100%; min-height: 4rem; aspect-ratio: auto; padding: .6rem .8rem; border-radius: .75rem; text-align: left; }
     .home-shortcut-icon { flex: none; width: 2.25rem; height: 2.25rem; }
     .home-news-grid { grid-auto-columns: 88%; }
-    .home-figures { grid-template-columns: 1fr 1fr; }
-    .home-split, .home-magazine { grid-template-columns: 1fr; }
+    .home-split { grid-template-columns: 1fr; }
     .home-hero { min-height: 0; padding-block: calc(var(--topbar) + 6rem) 2rem; }
-    .home-figures div + div { border-top: 0; }
   }
 </style>
