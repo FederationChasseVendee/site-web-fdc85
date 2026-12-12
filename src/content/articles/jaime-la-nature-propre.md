@@ -20,7 +20,7 @@ Les 16 et 17 mars se sont tenues les actions dans le cadre de J’aime la Nature
 
 Ce sont au total 96 enfants et 136 adultes qui ont participé à ramasser 24.55m³ de déchets. Le tout au cours des neuf opérations prévues sur toute la durée du week-end !
 
-La [FDC 85](</site-web/la-federation/qui-sommes-nous-fdc/>) souhaite ainsi remercier chaleureusement tous les bénévoles qui se sont déplacés pour ramasser les nombreux déchets trouvés sur leur route.
+La [FDC 85](</la-federation/qui-sommes-nous-fdc/>) souhaite ainsi remercier chaleureusement tous les bénévoles qui se sont déplacés pour ramasser les nombreux déchets trouvés sur leur route.
 
 Et un merci tout particulier aux communes et aux sociétés de chasse communales qui ont organisé ces opérations :
 

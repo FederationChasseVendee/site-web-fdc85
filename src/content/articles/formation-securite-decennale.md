@@ -18,7 +18,7 @@ _La formation sécurité décennale part du postulat que la sécurité en matiè
 
 Tous les 10 ans, chaque chasseur a l’obligation de passer une formation de remise à niveau sur la sécurité, et ce afin de garantir la sécurité de tous les usagers de la nature, quel qu’ils soient.
 
-Cette formation a pour objectif de sensibiliser les chasseurs aux risques liés à la pratique de la chasse et de leur fournir les compétences nécessaires, considérant, qu’il s’agisse de la sécurité des chasseurs ou de la [protection de l’environnement](</site-web/agir-pour-lenvironnement/>) et des autres utilisateurs de la nature.
+Cette formation a pour objectif de sensibiliser les chasseurs aux risques liés à la pratique de la chasse et de leur fournir les compétences nécessaires, considérant, qu’il s’agisse de la sécurité des chasseurs ou de la [protection de l’environnement](</agir-pour-lenvironnement/>) et des autres utilisateurs de la nature.
 
 > La formation sécurité décennale n’est pas un examen.
 

@@ -30,7 +30,7 @@ Ces opérations de plantations et de boisements initiées après la tempête de 
 
 Qu’il s’agisse de plantations linéaires en création ou en renforcement de haies existantes, qu’il s’agisse de boisements, l’objectif demeure le même : contribuer à améliorer la diversité biologique des paysages.
 
-L’arbre, la haie, la forêt sont en effet source de vie. La [faune sauvage](</site-web/preserver-la-faune/>) s’y abrite, s’y nourrit, s’y reproduit.
+L’arbre, la haie, la forêt sont en effet source de vie. La [faune sauvage](</preserver-la-faune/>) s’y abrite, s’y nourrit, s’y reproduit.
 
 L’arbre constitue un élément fixe du paysage bocager : Il interfère sur la gestion, tant quantitative que qualitative, de l’eau. Il contribue également à lutter contre les gaz à effet de serre et le réchauffement de la planète. De plus, il n’est plus considéré comme un handicap, mais comme un atout agronomique.
 

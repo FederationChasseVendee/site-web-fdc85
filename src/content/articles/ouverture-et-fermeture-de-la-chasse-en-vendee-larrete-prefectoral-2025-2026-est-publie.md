@@ -24,6 +24,6 @@ Ce document essentiel, fruit d’un travail de concertation et d’expertise, en
 
 Nous vous invitons à consulter l’intégralité de l’arrêté préfectoral.
 
-[Lire l’arrêté](</site-web/connaitre-la-reglementation/les-dates-de-chasse/>)
+[Lire l’arrêté](</connaitre-la-reglementation/les-dates-de-chasse/>)
 
 ##

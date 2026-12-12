@@ -19,7 +19,7 @@ _Vendredi 26 janvier 2024_
 
 <img src="/assets/articles/lancien-president-distingue-chevalier-de-lordre-du-merite-agricole/20240126-130646-1024x768-4d54c605.webp" alt="L&#x27;ancien président distingué Chevalier de l&#x27;Ordre du Mérite Agricole" loading="lazy" decoding="async">
 
-Gilles DOUILLARD, Président de la [Fédération Départementale des Chasseurs de la Vendée](</site-web/la-federation/qui-sommes-nous-fdc/>) de 2004 à 2022, s’est vu distingué Chevalier de l’Ordre du Mérite Agricole pour ses actions à la tête de la fédération et ses actions en lien avec la profession agricole, qui ont toujours été constructives en Vendée malgré les divergences.
+Gilles DOUILLARD, Président de la [Fédération Départementale des Chasseurs de la Vendée](</la-federation/qui-sommes-nous-fdc/>) de 2004 à 2022, s’est vu distingué Chevalier de l’Ordre du Mérite Agricole pour ses actions à la tête de la fédération et ses actions en lien avec la profession agricole, qui ont toujours été constructives en Vendée malgré les divergences.
 
 Bruno RETAILLEAU, sénateur de la Vendée, présent pour l’occasion, n’a pas manqué de saluer sa passion pour la chasse et son engagement pour la préservation de nos territoires. Il a ensuite remis à Gilles DOUILLARD la Médaille de l’Ordre du Mérite Agricole sous un tonnerre d’applaudissements.
 

@@ -33,7 +33,7 @@ En cas de difficultés pour créer votre compte SIA, **vous pouvez vous faire ai
 
 <img src="/assets/articles/sia-permanence-a-la-federation/screenshot-20230113-123256-ecosia-768x1024-f5c84956.webp" alt="Illustration de l’article « SIA : permanence à la fédération ! »" loading="lazy" decoding="async">
 
-À la demande de ses adhérents, la [Fédération Départementale des Chasseurs de la Vendée](</site-web/la-federation/qui-sommes-nous-fdc/>) va également ouvrir un point d’accueil pour accompagner ses chasseurs dans cette démarche. Le conseil d’administration a validé la mise à disposition de matériels et de personnels pour cette occasion. Cette aide est **_uniquement sur rendez-vous_** , certains mardis en fonction de l’affluence et des contraintes administratives que cela occasionnerait.
+À la demande de ses adhérents, la [Fédération Départementale des Chasseurs de la Vendée](</la-federation/qui-sommes-nous-fdc/>) va également ouvrir un point d’accueil pour accompagner ses chasseurs dans cette démarche. Le conseil d’administration a validé la mise à disposition de matériels et de personnels pour cette occasion. Cette aide est **_uniquement sur rendez-vous_** , certains mardis en fonction de l’affluence et des contraintes administratives que cela occasionnerait.
 
 ## Quelles sont les modalités ?
 

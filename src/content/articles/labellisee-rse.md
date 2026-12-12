@@ -21,7 +21,7 @@ Un label qui atteste de nos engagements forts, tant sociaux, que sociétaux et e
 
 ## Notre démarche
 
-_« Il nous a semblé indispensable de poser un regard sur l’ensemble de nos actions en termes d’environnement, de travail, de relations sociales et professionnelles, internes comme externes, et de concentrer cela au sein d’une démarche de Responsabilité Sociétale des entreprises […] »_ explique David MARCHEGAY, Président de la [Fédération Départementale des Chasseurs de la Vendée](</site-web/la-federation/qui-sommes-nous-fdc/>). Cet engagement se matérialise de manière très concrète au sein de notre fédération. Par exemple : la mise en place de la collecte et du recyclage des cartouches de chasse ; l’achat d’un véhicule électrique pour les liaisons administratives ou les réunions de secteur autour du siège social…
+_« Il nous a semblé indispensable de poser un regard sur l’ensemble de nos actions en termes d’environnement, de travail, de relations sociales et professionnelles, internes comme externes, et de concentrer cela au sein d’une démarche de Responsabilité Sociétale des entreprises […] »_ explique David MARCHEGAY, Président de la [Fédération Départementale des Chasseurs de la Vendée](</la-federation/qui-sommes-nous-fdc/>). Cet engagement se matérialise de manière très concrète au sein de notre fédération. Par exemple : la mise en place de la collecte et du recyclage des cartouches de chasse ; l’achat d’un véhicule électrique pour les liaisons administratives ou les réunions de secteur autour du siège social…
 
 <img src="/assets/articles/labellisee-rse/20230928-150325-1024x768-14b9701c.webp" alt="Cartouches usagées" loading="lazy" decoding="async"> <img src="/assets/articles/labellisee-rse/voiture-electrique-floutee-1-1024x828-e05a8421.webp" alt="Voiture électrique" loading="lazy" decoding="async">
 
@@ -29,7 +29,7 @@ Nous avons co-construit notre démarche pendant plusieurs mois avec les membres 
 
 La Fédération Départementale des Chasseurs de la Vendée est une Association agréé au titre de la protection de l’environnement. En ayant obtenu cet agrément, elle est reconnue compétente pour siéger dans de nombreuses commissions départementales dans lesquelles sont abordés les grands thèmes environnementaux.
 
-Ainsi, notre labélisation concrétiste toutes les actions que nous menons depuis plusieurs années : [la plantation de haies](</site-web/>), la préservation de [la Lagune de Bouin](</site-web/agir-pour-lenvironnement/les-territoires/la-lagune-de-bouin/>), [le nettoyage du Marais de Lieu-Dieu](</site-web/matinee-danimation-et-de-ramassage-de-dechets/>)…
+Ainsi, notre labélisation concrétiste toutes les actions que nous menons depuis plusieurs années : [la plantation de haies](</>), la préservation de [la Lagune de Bouin](</agir-pour-lenvironnement/les-territoires/la-lagune-de-bouin/>), [le nettoyage du Marais de Lieu-Dieu](</matinee-danimation-et-de-ramassage-de-dechets/>)…
 
 ## La Labellisation
 
@@ -39,4 +39,4 @@ C’est bien en s’appuyant sur les 7 piliers de la norme internationale ISO 26
 >
 > Alan Fustec, Président de l’Agence LUCIE
 >
-> [Tweet](</site-web/>)
+> [Tweet](</>)

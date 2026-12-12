@@ -18,7 +18,7 @@ _La Lagune de Bouin est un Espace Naturel Sensible de 44 hectares géré par vot
 
 <img src="/assets/articles/lagune-de-bouin/img-6408-1024x683-b56bb70a.webp" alt="Lagune de Bouin" loading="lazy" decoding="async">
 
-L’hiver, les limicoles profitent des ilots pour se reposer. Au printemps, ils nichent à même le sol. Mais tout cela est difficile avec cette végétation envahissante ! C’est pour cela que, pour la première fois, la [Lagune de Bouin](</site-web/agir-pour-lenvironnement/les-territoires/la-lagune-de-bouin/>) a ouvert ses portes aux humains, afin d’aider les oiseaux.
+L’hiver, les limicoles profitent des ilots pour se reposer. Au printemps, ils nichent à même le sol. Mais tout cela est difficile avec cette végétation envahissante ! C’est pour cela que, pour la première fois, la [Lagune de Bouin](</agir-pour-lenvironnement/les-territoires/la-lagune-de-bouin/>) a ouvert ses portes aux humains, afin d’aider les oiseaux.
 
 Le 16 février 2023, cet Espace Naturel Sensible, normalement interdit au public, a grouillé d’activité humaine. La raison ? Un grand nettoyage des ilots afin de faciliter la vie aux oiseaux qui souhaiteraient se reposer ou nicher. Cette opération organisée par la Fédération Départementale des Chasseurs de la Vendée est une grande première, mais elle n’a pas pu se faire seule. Nous avons en effet pu compter sur le soutien du [Département de la Vendée](<https://www.vendee.fr/>), l’[Office Français de la Biodiversité](<https://www.ofb.gouv.fr/>), et la [Fédération Nationale des Chasseurs](<https://www.chasseurdefrance.com/>). La commune de [Bouin](<https://www.bouin.fr/>) a également apporté son concours tout au long de la journée.
 

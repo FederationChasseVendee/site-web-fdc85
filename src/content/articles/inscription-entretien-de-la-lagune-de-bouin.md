@@ -19,7 +19,7 @@ archived: true
 
 ## **Participez à l’entretien de la Lagune de Bouin : un geste pour la nature !**
 
-Le mardi 11 février, la Fédération Départementale des Chasseurs de la Vendée vous invite à rejoindre une action de bénévolat au cœur de la [Lagune de Bouin](</site-web/agir-pour-lenvironnement/les-territoires/la-lagune-de-bouin/>). Cette initiative vise à améliorer les conditions d’accueil des oiseaux nicheurs pour le printemps, contribuant ainsi à la préservation de la biodiversité locale.
+Le mardi 11 février, la Fédération Départementale des Chasseurs de la Vendée vous invite à rejoindre une action de bénévolat au cœur de la [Lagune de Bouin](</agir-pour-lenvironnement/les-territoires/la-lagune-de-bouin/>). Cette initiative vise à améliorer les conditions d’accueil des oiseaux nicheurs pour le printemps, contribuant ainsi à la préservation de la biodiversité locale.
 
 ## **Pourquoi cet entretien est-il important ?**
 

@@ -3,8 +3,8 @@ import { extname, join, relative } from "node:path";
 import { canonicalSlug, procedures } from "../src/lib/routes.mjs";
 
 const configuredBase = process.env.ASTRO_BASE_PATH?.replace(/^\/+|\/+$/g, "");
-const base = process.env.ASTRO_BASE_PATH !== undefined ? (configuredBase ? `/${configuredBase}/` : "/") : "/site-web/";
-const siteUrl = process.env.ASTRO_SITE ?? "https://federationchassevendee.github.io";
+const base = configuredBase ? `/${configuredBase}/` : "/";
+const siteUrl = process.env.ASTRO_SITE ?? "https://fdc85.maury.app";
 const adherentPortal = "https://fdc85-2.retriever-ea.fr/html/Connexion.aspx";
 const retiredAdherentPortalDomain = "fdc85.retriever-ea.fr";
 const publicationWarningPatterns = [
@@ -16,7 +16,6 @@ const publicationWarningPatterns = [
 const siteRoot = new URL(base, `${siteUrl.replace(/\/+$/, "")}/`).href;
 const absoluteRoot = siteRoot.endsWith("/") ? siteRoot : `${siteRoot}/`;
 const basePath = new URL(base, `${siteUrl.replace(/\/+$/, "")}/`).pathname;
-const legacyCanonicalRoot = "https://federationchassevendee.github.io/site-web/";
 const internalAttributePattern = /\s(?:href|src)="(\/(?!\/)[^"]*)"/g;
 const distDirectory = "dist";
 const site = JSON.parse(readFileSync("src/content/site.json", "utf8"));
@@ -69,7 +68,7 @@ for (const htmlFile of htmlFiles) {
     throw new Error(`Caractère de remplacement Unicode détecté dans ${displayPath}.`);
   }
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-  if (!canonical?.startsWith(absoluteRoot) && !canonical?.startsWith(legacyCanonicalRoot)) {
+  if (!canonical?.startsWith(absoluteRoot)) {
     throw new Error(`URL canonique absente ou hors de ${absoluteRoot} dans ${displayPath}.`);
   }
 
@@ -119,8 +118,7 @@ for (const file of redirectFiles) {
   for (const route of unicodeRedirects) {
     const html = readFileSync(join(distDirectory, route, "index.html"), "utf8");
     if (!html.includes('<meta name="robots" content="noindex, follow">')
-      || (!html.includes(`<link rel="canonical" href="${absoluteRoot}`)
-        && !html.includes(`<link rel="canonical" href="${legacyCanonicalRoot}`))) {
+      || !html.includes(`<link rel="canonical" href="${absoluteRoot}`)) {
       throw new Error(`Redirection Unicode incomplète pour /${route}/.`);
     }
   }
@@ -184,6 +182,12 @@ for (const xmlFile of ["sitemap.xml", "feed.xml"]) {
   const xml = readFileSync(join(distDirectory, xmlFile), "utf8");
   if (!xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>') || xml.includes("\uFFFD")) {
     throw new Error(`${xmlFile} n’est pas un document XML UTF-8 exploitable.`);
+  }
+  const urls = xmlFile === "sitemap.xml" ? /<loc>([^<]+)<\/loc>/g : /<link href="([^"]+)"/g;
+  for (const [, url] of xml.matchAll(urls)) {
+    if (!url.startsWith(absoluteRoot) || !existsSync(targetFor(url))) {
+      throw new Error(`URL hors du site ou cible absente dans ${xmlFile} : ${url}`);
+    }
   }
 }
 

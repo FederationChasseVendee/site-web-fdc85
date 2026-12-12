@@ -34,7 +34,7 @@ Pour une liste d’espèces comprenant l’ensemble des espèces de sauvagines, 
 
 ## **2\. Mise en place d’un système de déclaration obligatoire des prélèvements**
 
-Pour assurer un suivi précis et en temps réel, **tout chasseur ayant prélevé une sauvagine doit enregistrer sa capture dès sa réalisation sur[ChassAdapt.](</site-web/decouvrir/chassadapt/>)**
+Pour assurer un suivi précis et en temps réel, **tout chasseur ayant prélevé une sauvagine doit enregistrer sa capture dès sa réalisation sur[ChassAdapt.](</decouvrir/chassadapt/>)**
 
 **La caille des blés sera également concernée par ChassAdapt.**
 
