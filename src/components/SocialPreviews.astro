@@ -49,6 +49,7 @@ facebookPlugin.search = new URLSearchParams({
     <article aria-labelledby="facebook-title">
       <h3 id="facebook-title">Sur Facebook</h3>
       <div class="facebook-preview" data-social-embed="facebook" style={`--facebook-height: ${facebookHeight}px`}>
+        <p>Retrouvez les publications de la Fédération via le lien Facebook ci-dessous.</p>
         <template>
           <iframe
             src={facebookPlugin.href}
@@ -64,27 +65,48 @@ facebookPlugin.search = new URLSearchParams({
 </section>
 
 <script>
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting, intersectionRatio } of entries) {
-        if (!isIntersecting || intersectionRatio < 0.01) continue;
-        observer.unobserve(target);
-        const source = target.querySelector("template")?.content.querySelector("iframe");
-        if (!source) continue;
-        const frame = document.importNode(source, true);
-        if (target.matches('[data-social-embed="facebook"]')) {
-          const url = new URL(frame.src);
-          url.searchParams.set("width", String(Math.max(180, Math.floor(target.clientWidth))));
-          frame.src = url.href;
-        }
-        target.append(frame);
+  const targets = document.querySelectorAll<HTMLElement>("[data-social-embed]");
+  const isAllowed = (target: HTMLElement) =>
+    document.documentElement.hasAttribute(`data-allow-${target.dataset.socialEmbed}`);
+
+  function showFrame(target: HTMLElement) {
+    if (!isAllowed(target) || target.querySelector("iframe")) return;
+    const source = target.querySelector("template")?.content.querySelector("iframe");
+    if (!source) return;
+    const frame = document.importNode(source, true);
+    if (target.dataset.socialEmbed === "facebook") {
+      const url = new URL(frame.src);
+      url.searchParams.set("width", String(Math.max(180, Math.floor(target.clientWidth))));
+      frame.src = url.href;
+    }
+    target.append(frame);
+  }
+
+  const observer = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      if (!(target instanceof HTMLElement) || !isIntersecting || intersectionRatio < 0.01) continue;
+      observer?.unobserve(target);
+      showFrame(target);
+    }
+  }, { threshold: 0.01 }) : null;
+
+  function syncEmbeds() {
+    for (const target of targets) {
+      const allowed = isAllowed(target);
+      target.toggleAttribute("data-embed-enabled", allowed);
+      if (!allowed) {
+        observer?.unobserve(target);
+        target.querySelector("iframe")?.remove();
+      } else if (observer) {
+        if (!target.querySelector("iframe")) observer.observe(target);
+      } else {
+        showFrame(target);
       }
-    }, { threshold: 0.01 });
-    for (const target of document.querySelectorAll("[data-social-embed]")) {
-      target.setAttribute("data-embed-enabled", "");
-      observer.observe(target);
     }
   }
+
+  document.addEventListener("fdc85:privacy-change", syncEmbeds);
+  syncEmbeds();
 </script>
 
 <style>
@@ -97,6 +119,7 @@ facebookPlugin.search = new URLSearchParams({
   .video-player img { object-fit: cover; }
   .facebook-preview { max-width: 500px; align-self: center; }
   .facebook-preview[data-embed-enabled] { min-height: var(--facebook-height); }
+  .facebook-preview[data-embed-enabled] > p { display: none; }
   .facebook-preview iframe { display: block; width: 100%; border: 0; }
   @media (max-width: 44rem) {
     .social-previews-layout { grid-template-columns: 1fr; }
