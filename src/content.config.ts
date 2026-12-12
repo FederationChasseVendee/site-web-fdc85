@@ -125,7 +125,7 @@ const trainings = defineCollection({
     })).default([]),
     documents: z.array(documentSchema).default([]),
     registrationUrl: z.string().min(1),
-    image: imageSchema.optional(),
+    image: imageSchema,
   }),
 });
 

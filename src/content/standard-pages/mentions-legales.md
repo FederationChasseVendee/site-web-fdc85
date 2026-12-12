@@ -35,7 +35,7 @@ Les informations sont fournies à titre général. Les textes officiels en vigue
 
 ## Photographies
 
-Les photos d’illustration ne documentent pas nécessairement le lieu ou l’événement évoqué par une actualité. Les fichiers ci-dessous ont été redimensionnés et convertis en WebP ; leur affichage peut être recadré. Les licences indiquées concernent les photos, pas l’ensemble du site.
+Les photos d’illustration ne documentent pas nécessairement le lieu ou l’événement présenté. Les fichiers ci-dessous ont été redimensionnés et convertis en WebP ; leur affichage peut être recadré. Les licences indiquées concernent les photos, pas l’ensemble du site.
 
 - [Pigeon ramier à Enghien](https://commons.wikimedia.org/wiki/File:Common_Wood-Pigeon_Enghien.jpg) — Alexis Lours, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - [Chevreuil en sous-bois](https://commons.wikimedia.org/wiki/File:Roe_deer_in_woodland,_France.jpg) — Clément Bardot, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
@@ -48,3 +48,5 @@ Les photos d’illustration ne documentent pas nécessairement le lieu ou l’é
 - [Marais de Bouin](https://commons.wikimedia.org/wiki/File:Bouin,_vend%C3%A9e,_les_marais.JPG) — Marie-Thérèse MARLIN, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - [Forêt de Mervent–Vouvant](https://commons.wikimedia.org/wiki/File:For%C3%AAt_de_Mervent-Vouvant,_bord_de_la_M%C3%A8re.jpg) — Charly G., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - [Bocage de Pleumeleuc](https://commons.wikimedia.org/wiki/File:Pleumeleuc_-_%C3%89pinay_bocage_vue_a%C3%A9rienne_20190824.jpg) — Pymouss, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- [Buse de Harris sur le gant d’un fauconnier](https://commons.wikimedia.org/wiki/File:Parabuteo_unicinctus01.jpg) — Georges Jansoone (JoJan), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) ; photo recadrée.
+- [Cibles de tir à l’arc à Blackbirds Moor](https://commons.wikimedia.org/wiki/File:Archery_targets_on_Blackbirds_Moor,_for_the_2025_Box_Moor_Trust_Autumn_Festival,_Boxmoor,_Hemel_Hempstead,_September_2025.jpg) — No Swan So Fine, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ; photo recadrée.

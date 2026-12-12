@@ -79,7 +79,7 @@ if (data.source === "articles") {
 }
 ---
 
-<PageHeader {slug} title={data.title} intro={data.intro} image={data.hero} feature={data.source === "trainings"} />
+<PageHeader {slug} title={data.title} intro={data.intro} image={data.hero} feature={data.source === "trainings"} compact={data.source === "trainings"} />
 {data.source === "trainings" ? (
   <div class="container section">
     <h2 class="script-title">Nos formations</h2>
