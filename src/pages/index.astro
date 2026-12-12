@@ -5,6 +5,7 @@ import SmartLink from "../components/SmartLink.astro";
 import SocialPreviews from "../components/SocialPreviews.astro";
 import HomePartners from "../components/HomePartners.astro";
 import FederationFigures from "../components/FederationFigures.astro";
+import { huntingSeason } from "../content/hunting-season";
 import { normalizeSlug } from "../lib/content";
 import { formatFrenchDate, getArticlesByStatus } from "../lib/news";
 import { resolveUrl } from "../lib/urls";
@@ -13,9 +14,9 @@ import { getUpcomingEvents } from "../lib/agenda";
 const latestNews = (await getArticlesByStatus(false)).slice(0, 6);
 const upcomingEvents = getUpcomingEvents([
   {
-    date: new Date("2027-02-28"),
+    date: new Date(huntingSeason.general.closing),
     title: "Fermeture de la chasse",
-    note: "Fermeture générale en Vendée, saison 2026-2027. Des dates particulières s’appliquent selon les espèces et les modes de chasse.",
+    note: `Fermeture générale en Vendée, saison ${huntingSeason.label}. Des dates particulières s’appliquent selon les espèces et les modes de chasse.`,
     href: "chasser-en-vendee/dates-de-chasse/",
   },
   ...(await getCollection("trainings"))

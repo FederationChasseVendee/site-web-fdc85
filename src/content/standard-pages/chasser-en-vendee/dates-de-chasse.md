@@ -1,7 +1,7 @@
 ---
 title: Dates de chasse
 description: Consulter les périodes d’ouverture et de fermeture de la chasse en Vendée.
-intro: Les dates dépendent des espèces, des modes de chasse et des arrêtés applicables.
+huntingCalendar: true
 navigation:
   show: false
   order: 100
@@ -10,6 +10,6 @@ links:
     url: /ressources/reglementation/
 ---
 
-Pour la saison **2026-2027**, l’ouverture générale en Vendée est fixée au **dimanche 20 septembre 2026** et la fermeture générale au **dimanche 28 février 2027**. À compter du 1er octobre, l’heure générale de début est fixée à **9 heures**.
+Pour les oiseaux de passage et le gibier d’eau, consultez les annexes de l’arrêté et les arrêtés ministériels en vigueur.
 
-Avant chaque sortie, vérifiez l’arrêté préfectoral et ses éventuelles modifications : des dispositions particulières peuvent s’appliquer selon l’espèce, le territoire ou le mode de chasse.
+La chasse à tir du lapin, du lièvre, de la perdrix, du faisan et de la bécasse est suspendue le mardi, sauf les jours fériés et dans les établissements de chasse à caractère commercial.

@@ -59,7 +59,7 @@ Les contenus historiques sont préservés sans être présentés comme une valid
 | Dégâts de grand gibier | Canal, pièces et conditions à confirmer ; aucune promesse d’indemnisation. |
 | Perte de permis ou d’arme | Orientations et documents conservés ; modalités détaillées à confirmer avant publication. |
 | Formations | Tarifs et informations historiques signalés ; absence de dates confirmées ne signifie pas absence de sessions. |
-| Dates de chasse | Repères généraux 2026-2027 recoupés le 1 novembre 2026 avec la Fédération ; consulter les arrêtés et modifications. |
+| Dates de chasse | Saison, périodes et sources officielles dans `src/content/hunting-season.ts`. Mettre cette source à jour après lecture des arrêtés et de leurs modifications : elle alimente le calendrier et l’agenda d’accueil. |
 | Coordonnées, horaires, annuaires et autres liens | Faire confirmer leur actualité avant publication. |
 
 ## Référencement et mesure d’audience

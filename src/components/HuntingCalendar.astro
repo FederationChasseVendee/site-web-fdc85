@@ -1,0 +1,83 @@
+---
+import { huntingSeason } from "../content/hunting-season";
+import SmartLink from "./SmartLink.astro";
+
+const { label, general, species, methods, decree, officialPage } = huntingSeason;
+const formatter = new Intl.DateTimeFormat("fr-FR", {
+  day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+});
+const formatDate = (date: string) => formatter.format(new Date(date));
+const groups = [
+  { title: "Par espèce", entries: species },
+  { title: "Par mode de chasse", entries: methods },
+];
+---
+
+<section class="hunting-calendar" aria-label="Calendrier de la chasse">
+  <h2 class="rule-title rule-title-inset">Saison {label}</h2>
+  <dl class="season-dates">
+    <div>
+      <dt>Ouverture générale</dt>
+      <dd><time datetime={general.opening}>{formatDate(general.opening)}</time></dd>
+    </div>
+    <div>
+      <dt>Fermeture générale</dt>
+      <dd><time datetime={general.closing}>{formatDate(general.closing)}</time></dd>
+    </div>
+  </dl>
+  {general.note && <p class="general-note">{general.note}</p>}
+  <p class="source-note">Ces repères ne couvrent pas toutes les situations. Avant chaque sortie, vérifiez les conditions de l’arrêté et ses éventuelles modifications.</p>
+  <div class="section-links">
+    <SmartLink href={decree}>Lire l’arrêté d’ouverture et de clôture (PDF)</SmartLink>
+    <SmartLink href={officialPage}>Consulter les arrêtés de la saison</SmartLink>
+  </div>
+  {groups.filter(({ entries }) => entries.length).map(({ title, entries }) => (
+    <div class="period-group">
+      <h3>{title}</h3>
+      <dl class="period-list">
+        {entries.map(({ label, periods }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>
+              <ul>
+                {periods.map(({ opening, closing, note }) => (
+                  <li>
+                    <strong>Du <time datetime={opening}>{formatDate(opening)}</time> au <time datetime={closing}>{formatDate(closing)}</time></strong>
+                    {note && <p>{note}</p>}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  ))}
+</section>
+
+<style>
+  .hunting-calendar { max-width: 60rem; }
+  .hunting-calendar h2 { margin-bottom: 1rem; }
+  .season-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; background: var(--sable-clair); }
+  .season-dates div { padding: .8rem clamp(.85rem, 3vw, 1.5rem); }
+  .season-dates div + div { border-inline-start: 1px solid var(--line); }
+  dt { font-weight: 700; color: var(--vert); }
+  dd { margin: 0; }
+  .season-dates dt { color: var(--ocre-fonce); }
+  .season-dates dd { margin-top: .2rem; color: var(--vert); font: 700 clamp(1.1rem, 3vw, 1.5rem)/1.35 var(--serif); }
+  .general-note, .source-note { margin: .65rem 0 0; }
+  .period-group { margin-top: 1.6rem; }
+  .period-group h3 { color: var(--vert); margin-bottom: .5rem; }
+  .period-list { margin: 0; border-bottom: 1px solid var(--line); }
+  .period-list > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: .2rem 1rem; padding: .65rem 0; border-top: 1px solid var(--line); }
+  .period-list ul { list-style: none; margin: 0; padding: 0; }
+  .period-list li + li { margin-top: .55rem; }
+  .period-list p { margin: .1rem 0 0; }
+  @media (max-width: 40rem) {
+    .period-list > div { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 28rem) {
+    .season-dates { grid-template-columns: 1fr; }
+    .season-dates div + div { border-inline-start: 0; border-top: 1px solid var(--line); }
+  }
+</style>
