@@ -52,7 +52,7 @@ La recherche se lance automatiquement à partir de quatre caractères après une
 - Ne pas inventer de dates, tarifs, conditions d'inscription, obligations réglementaires ou disponibilités de formation.
 - L’implémentation conserve Astro en génération statique. La publication Cloudflare Pages se fait à la racine de `https://fdc85.maury.app`, avec une redirection pour les anciennes adresses préfixées. Aucun serveur applicatif ni compte local n’est ajouté.
 - Conserver Umami, YouTube et Facebook derrière un module de consentement. Les liens externes et la consultation du site restent disponibles sans accord ; les choix peuvent être modifiés depuis le pied de page.
-- Permettre l’installation du site comme application web. Sur mobile, proposer l’installation après 20 secondes de consultation, sans répéter l’invitation après un refus ni l’afficher en même temps que les choix de confidentialité.
+- Permettre l’installation du site comme application web. Sur mobile, proposer l’installation au plus tôt 20 secondes après l’acceptation de tous les services, ou dès l’arrivée si cet accord est déjà enregistré depuis au moins 20 secondes. Ne pas répéter l’invitation après un refus ni l’afficher en même temps que les choix de confidentialité.
 
 ## Brand Commitments
 

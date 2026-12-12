@@ -63,7 +63,7 @@ Le site utilise Umami avec le Website ID public de `src/content/site.json > anal
 
 ## Installation sur mobile
 
-Le manifeste rend le site installable depuis un navigateur compatible, sur HTTPS. Après 20 secondes de consultation dans le même onglet, l’invitation utilise la boîte de dialogue du navigateur si elle est disponible ; sur iPhone et iPad, elle indique la marche à suivre dans Safari. Le panneau de confidentialité a la priorité, quel que soit le choix de confidentialité enregistré. L’application utilise le site en ligne : aucun mode hors connexion n’est prévu.
+Le manifeste rend le site installable depuis un navigateur compatible, sur HTTPS. Sur mobile, l’invitation n’apparaît qu’une fois tous les services acceptés et au plus tôt 20 secondes après cet accord. Un accord plus ancien permet l’affichage dès l’arrivée. Le panneau de confidentialité reste prioritaire. Sur Android, le bouton ouvre la boîte de dialogue du navigateur si elle est disponible ; sur iPhone et iPad, le bandeau indique la marche à suivre dans Safari. L’application utilise le site en ligne : aucun mode hors connexion n’est prévu.
 
 Les icônes d’installation reprennent `Avatar_quadri.svg`, recadré sur fond vert. La variante `app-maskable-512.png` garde le logo dans le cercle central de rayon 40 % pour que les masques d’Android ne le coupent pas.
 

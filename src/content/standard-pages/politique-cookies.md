@@ -16,7 +16,7 @@ Vous pouvez tout accepter, tout refuser ou choisir les services à autoriser. Au
 
 Les boutons « Activer le lecteur YouTube » et « Activer le module Facebook » autorisent uniquement le service indiqué, sans modifier vos autres choix.
 
-Sur mobile, le temps avant l’invitation à installer le site est conservé dans l’onglet. Si vous refusez l’installation, le navigateur mémorise ce refus pour ne plus vous la proposer. Ces informations restent sur votre appareil et ne modifient pas vos choix de confidentialité.
+Sur mobile, l’invitation à installer le site apparaît au plus tôt 20 secondes après l’acceptation de tous les services. Si vous refusez l’installation, le navigateur mémorise ce refus pour ne plus vous la proposer. Ce refus reste sur votre appareil et ne modifie pas vos choix de confidentialité.
 
 ## Services facultatifs
 
