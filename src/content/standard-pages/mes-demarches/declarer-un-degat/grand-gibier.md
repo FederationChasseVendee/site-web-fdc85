@@ -2,13 +2,14 @@
 title: Dégâts de grand gibier
 description: Trouver le bon interlocuteur pour une démarche liée aux dégâts de grand gibier.
 intro: Les dégâts agricoles de grand gibier relèvent d’un dispositif spécifique. La procédure et l’éligibilité dépendent de votre situation.
-links:
-  - label: Contacter la Fédération pour connaître la procédure adaptée
+actions:
+  - label: Contacter la Fédération
     url: /contact/
+links:
   - label: Comprendre la prévention et le suivi des dégâts
     url: /chasser-en-vendee/degats-causes-par-la-faune/
-  - label: Autres dégâts — DECLADOM
-    url: /mes-demarches/declarer-un-degat/decladom/
+  - label: Comparer les démarches de déclaration de dégâts
+    url: /mes-demarches/declarer-un-degat/
 ---
 
 ## Déclarer un dommage agricole

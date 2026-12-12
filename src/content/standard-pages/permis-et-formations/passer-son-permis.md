@@ -5,15 +5,12 @@ intro: L’Office français de la biodiversité organise l’examen avec le conc
 navigation:
   show: false
   order: 100
-links:
-  - label: Ouvrir l’inscription officielle au permis de chasser — Office français de la biodiversité
+actions:
+  - label: M’inscrire à l’examen du permis
     url: https://permischasser.ofb.fr/
-  - label: S’entraîner à l’examen
-    url: /permis-et-formations/entrainement-examen/
+links:
   - label: Voir les formations
     url: /permis-et-formations/formations/
-  - label: Valider mon permis après l’examen
-    url: https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85
 cta:
   title: Une question sur votre dossier ?
   action:
@@ -25,7 +22,9 @@ L’examen peut être passé à partir de 15 ans. L’inscription s’effectue s
 
 La Fédération assure une préparation théorique et pratique obligatoire. L’examen unique comporte des exercices pratiques et des questions théoriques ; les comportements dangereux sont éliminatoires.
 
-Après la réussite, le titre délivré doit être validé et accompagné d’une assurance avant de pouvoir chasser.
+Pour réviser les questions théoriques, utilisez [l’entraînement officiel gratuit Chassexam](https://www.chasseurdefrance.com/app-mobile-permis-chasse/). Il ne remplace pas la préparation obligatoire.
+
+Après la réussite, [validez votre permis pour la Vendée](https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85) et assurez-vous avant de chasser.
 
 ## Après un échec ou en cas de situation particulière
 

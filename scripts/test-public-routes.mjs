@@ -10,6 +10,10 @@ test("les huit démarches restent explicites et ont une adresse unique", () => {
     "Valider mon permis", "Se former", "Passer mon permis", "Déclarer une perte",
     "Déclarer mes prélèvements", "Se connecter à mon espace", "Déclarer un dégât", "Déclarer une arme",
   ]);
+  assert.equal(
+    procedures.find(({ group }) => group === "space")?.url,
+    "https://fdc85-2.retriever-ea.fr/html/Connexion.aspx",
+  );
 });
 
 test("les liens migrés respectent la base, les ancres et les paramètres", () => {
@@ -42,7 +46,6 @@ test("les anciennes pages rejoignent une seule destination principale", () => {
     "nature-et-territoires": "nature-et-biodiversite",
     "nature-et-territoires/faune/cerf": "nature-et-biodiversite/faune/cerf",
     "nature-et-territoires/chassadapt": "mes-demarches/declarer-mes-prelevements",
-    "chasser-en-vendee/decladom": "mes-demarches/declarer-un-degat/decladom",
     "chasser-en-vendee/espace-adherent": "mes-demarches/mon-espace",
     "actualites/archives": "actualites/archives",
     "assets/documents/test.pdf": "assets/documents/test.pdf",

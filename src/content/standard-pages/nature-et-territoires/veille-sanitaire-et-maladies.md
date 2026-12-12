@@ -14,8 +14,8 @@ documents:
     url: /assets/documents/veille-sanitaire/guide-iahp-partie-2.pdf
     type: PDF
     size: 2,2 Mo
-links:
-  - label: Signaler une mortalité ou demander conseil
+actions:
+  - label: Contacter la Fédération pour signaler une mortalité
     url: /contact/
 ---
 

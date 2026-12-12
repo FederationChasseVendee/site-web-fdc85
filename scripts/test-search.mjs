@@ -35,9 +35,10 @@ test("la recherche sans accents retrouve les pages en vigueur et identifie l’a
     && meta.section === "Communication & actualités"));
 });
 
-test("la recherche DECLADOM privilégie la démarche et exclut son ancienne adresse", async () => {
+test("la recherche DECLADOM retrouve le carrefour et exclut les anciennes pages", async () => {
   const { results } = await pagefind.search("DECLADOM");
   const urls = await Promise.all(results.map(async (hit) => (await hit.data()).url));
-  assert.equal(urls[0], `${baseUrl}mes-demarches/declarer-un-degat/decladom/`);
+  assert.ok(urls.includes(`${baseUrl}mes-demarches/declarer-un-degat/`));
+  assert.ok(!urls.includes(`${baseUrl}mes-demarches/declarer-un-degat/decladom/`));
   assert.ok(!urls.includes(`${baseUrl}chasser-en-vendee/decladom/`));
 });

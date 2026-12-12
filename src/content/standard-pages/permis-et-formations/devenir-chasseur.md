@@ -5,15 +5,14 @@ intro: La Fédération accompagne les candidats dans leur découverte de la chas
 navigation:
   show: false
   order: 100
-links:
+actions:
   - label: Passer mon permis
     url: /permis-et-formations/passer-son-permis/
   - label: Valider mon permis en Vendée
     url: https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85
+links:
   - label: Chasse accompagnée
     url: /permis-et-formations/chasse-accompagnee/
-  - label: S’entraîner à l’examen
-    url: /permis-et-formations/entrainement-examen/
   - label: Trouver une association de chasse
     url: /chasser-en-vendee/associations-de-chasse/
 ---

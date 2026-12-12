@@ -5,9 +5,10 @@ intro: La réglementation associe des dispositions nationales, préfectorales et
 navigation:
   show: false
   order: 100
-links:
-  - label: Consulter les textes
+actions:
+  - label: Consulter les textes réglementaires
     url: /ressources/reglementation/
+links:
   - label: Dates de chasse
     url: /chasser-en-vendee/dates-de-chasse/
   - label: Schéma départemental

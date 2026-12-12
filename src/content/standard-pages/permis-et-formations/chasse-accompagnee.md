@@ -5,9 +5,10 @@ intro: La chasse accompagnée est accessible dès 15 ans, gratuitement pendant u
 navigation:
   show: false
   order: 100
-links:
-  - label: Contacter la Fédération au sujet de la chasse accompagnée
+actions:
+  - label: Contacter la Fédération
     url: /contact/
+links:
   - label: Voir les formations
     url: /permis-et-formations/formations/
 ---

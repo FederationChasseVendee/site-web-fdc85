@@ -27,10 +27,10 @@ cards:
     url: /nature-et-territoires/animations/
   - title: Ékolien — ressources pédagogiques
     text: Découvrir les ressources d’éducation à la nature.
-    url: /nature-et-biodiversite/ekolien/
+    url: https://www.ekolien.fr/
   - title: Partenariats
     text: Découvrir les coopérations qui soutiennent les projets.
-    url: /nature-et-territoires/partenariats/
+    url: /la-federation/partenaires/
   - title: Vivre la nature ensemble
     text: Partager les espaces naturels dans le respect de tous.
     url: /nature-et-territoires/vivre-la-nature-ensemble/

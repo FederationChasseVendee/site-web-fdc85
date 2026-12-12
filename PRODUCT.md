@@ -74,6 +74,7 @@ La piste 8 `v2-folders` est la direction de travail initiale. Le 19 novembre 202
 3. Expliquer un service externe si le parcours le nécessite. « Valider mon permis » ouvre directement le portail officiel pour la Vendée, sans page intermédiaire.
 4. Classer les documents par besoin plutôt que par format de fichier.
 5. Regrouper les démarches et distinguer leur accès des rubriques d'information et des actualités datées.
+6. Afficher l’action principale d’une page dans un bouton visible dans le contenu, pas dans « Liens utiles ». Si une page intermédiaire n’apporte pas d’information nécessaire, lier directement la destination et conserver l’ancienne adresse en redirection. Depuis « Déclarer un dégât », l’entrée DECLADOM ouvre directement le portail officiel.
 
 ## Accessibility & Inclusion
 

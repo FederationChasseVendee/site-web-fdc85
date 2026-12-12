@@ -8,6 +8,10 @@ const base = configuredBase ? `/${configuredBase}/` : "/";
 const siteUrl = process.env.ASTRO_SITE ?? "https://fdc85.maury.app";
 const adherentPortal = "https://fdc85-2.retriever-ea.fr/html/Connexion.aspx";
 const permitValidationPortal = "https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85";
+const decladomPortal = "https://decladom.fr/";
+const examPractice = "https://www.chasseurdefrance.com/app-mobile-permis-chasse/";
+const ekolien = "https://www.ekolien.fr/";
+const externalRedirects = new Set([permitValidationPortal, decladomPortal, examPractice, ekolien]);
 const retiredAdherentPortalDomain = "fdc85.retriever-ea.fr";
 const publicationWarningPatterns = [
   /à confirmer avant publication/i,
@@ -72,10 +76,10 @@ for (const htmlFile of htmlFiles) {
     throw new Error(`Caractère de remplacement Unicode détecté dans ${displayPath}.`);
   }
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-  const redirectsToValidation = canonical === permitValidationPortal
-    && html.includes(`content="0; url=${permitValidationPortal}"`)
+  const redirectsExternally = externalRedirects.has(canonical)
+    && html.includes(`content="0; url=${canonical}"`)
     && html.includes('<meta name="robots" content="noindex, follow">');
-  if (!canonical?.startsWith(absoluteRoot) && !redirectsToValidation) {
+  if (!canonical?.startsWith(absoluteRoot) && !redirectsExternally) {
     throw new Error(`URL canonique absente ou hors de ${absoluteRoot} dans ${displayPath}.`);
   }
 
@@ -308,7 +312,7 @@ const spacesHtml = readFileSync(join(distDirectory, "mes-demarches", "mon-espace
 if (!spacesHtml.includes(`href="${adherentPortal}"`)) {
   throw new Error("Accès externe RETRIEVER Espace Adhérent perdu.");
 }
-const spaceProcedure = procedures.find(({ url }) => url === "mes-demarches/mon-espace/");
+const spaceProcedure = procedures.find(({ group }) => group === "space");
 if (!spaceProcedure?.text.includes("RETRIEVER") || spaceProcedure.text.includes("Deux espaces")) {
   throw new Error("Le texte de la démarche Espace Adhérent doit refléter l’accès unique RETRIEVER.");
 }
@@ -371,12 +375,40 @@ if (/Espace ma[iî]tre d['’]équipage/i.test(navigationHtml)) {
 }
 for (const url of [
   "mes-demarches/declarer-un-degat/grand-gibier/",
-  "mes-demarches/declarer-un-degat/decladom/",
+  decladomPortal,
   "mes-demarches/declarer-une-perte/permis/",
   "mes-demarches/declarer-une-perte/arme/",
 ]) {
-  if (!proceduresMain?.includes(`href="${base}${url}"`)) {
+  if (!proceduresMain?.includes(`href="${resolvePublicUrl(url, base)}"`)) {
     throw new Error(`Sous-choix absent de Vos démarches : ${url}`);
+  }
+}
+
+for (const [route, destination, formerRoute] of [
+  ["mes-demarches/declarer-un-degat/", decladomPortal, "mes-demarches/declarer-un-degat/decladom/"],
+  ["devenir-chasseur/", examPractice, "devenir-chasseur/entrainement-examen/"],
+  ["nature-et-biodiversite/", ekolien, "nature-et-biodiversite/ekolien/"],
+  ["nature-et-biodiversite/", "/la-federation/partenaires/", "nature-et-biodiversite/partenariats/"],
+]) {
+  const main = readFileSync(targetFor(`${base}${route}`), "utf8").match(mainContentPattern)?.[1];
+  if (!main?.includes(`href="${resolvePublicUrl(destination, base)}"`)
+    || main.includes(`href="${base}${formerRoute}"`)
+    || sitemap.includes(`<loc>${absoluteRoot}${formerRoute}</loc>`)) {
+    throw new Error(`Lien direct absent ou ancienne page encore visible : ${formerRoute}`);
+  }
+}
+
+for (const [route, action] of [
+  ["mes-demarches/declarer-un-degat/grand-gibier/", "/contact/"],
+  ["mes-demarches/passer-mon-permis/", "https://permischasser.ofb.fr/"],
+  ["mes-demarches/declarer-une-perte/permis/", "https://permischasser.ofb.fr/"],
+  ["mes-demarches/mon-espace/", adherentPortal],
+]) {
+  const main = readFileSync(targetFor(`${base}${route}`), "utf8").match(mainContentPattern)?.[1];
+  const primary = `<a class="button button-primary" href="${resolvePublicUrl(action, base)}"`;
+  const article = main?.match(/<article class="prose">([\s\S]*?)<\/article>/)?.[1];
+  if (!article?.includes(primary)) {
+    throw new Error(`Bouton principal absent du corps de la page : ${route}`);
   }
 }
 

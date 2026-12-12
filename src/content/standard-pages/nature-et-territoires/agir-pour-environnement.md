@@ -13,7 +13,7 @@ links:
   - label: Animations nature
     url: /nature-et-territoires/animations/
   - label: Partenariats
-    url: /nature-et-territoires/partenariats/
+    url: /la-federation/partenaires/
 ---
 
 La Fédération intervient avec des propriétaires, agriculteurs, collectivités, associations et partenaires techniques. Elle suit des espèces et des habitats, restaure des continuités écologiques, gère des zones humides et partage les connaissances acquises.

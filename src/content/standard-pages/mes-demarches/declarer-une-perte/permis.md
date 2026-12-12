@@ -6,9 +6,10 @@ documents:
   - label: Attestation préfectorale — permis délivré avant le 1er septembre 2009
     url: /assets/documents/formulaires/attestation-prefectorale-delivrance-permis-original.pdf
     type: PDF
-links:
-  - label: Ouvrir le portail officiel de l’OFB pour demander un duplicata
+actions:
+  - label: Demander un duplicata
     url: https://permischasser.ofb.fr/
+links:
   - label: Contacter la Fédération pour une situation particulière
     url: /contact/
 ---
