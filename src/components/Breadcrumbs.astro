@@ -31,12 +31,17 @@ const paths = segments.map((_, index) => segments.slice(0, index + 1).join("/"))
 const parent = navigationParents[slug];
 const rootParent = navigationParents[segments[0]];
 const trail = parent ? [parent, slug] : rootParent ? [rootParent, ...paths] : paths;
+const sectionRoot = entries.some(({ slug: path, template }) => path === slug && template === "article")
+  || segments[0] === "actualites" ? "communication-et-actualites"
+  : segments[0] === "devenir-chasseur" ? "mes-demarches" : trail[0];
+const section = site.navigation.find(({ url }) => url === `${sectionRoot}/`)?.label;
 const crumbs = trail.map((path) => ({
   path,
   label: path === slug ? title : labels.get(path) ?? path.split("/").at(-1),
 }));
 ---
 
+{section && <span hidden data-pagefind-meta="section[data-section]" data-section={section}></span>}
 <nav class="breadcrumbs container" aria-label="Fil d’Ariane">
   <ol>
     <li><a href={import.meta.env.BASE_URL}>Accueil</a></li>

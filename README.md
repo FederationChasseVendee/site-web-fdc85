@@ -19,6 +19,8 @@ Sous Windows, utiliser `npm.cmd` si la politique PowerShell bloque `npm.ps1`.
 
 Le build exécute le contrôle Astro/TypeScript, génère les pages et vérifie leurs liens, médias, documents PDF, redirections, métadonnées, sitemap, flux et repères d’accessibilité. Chaque article de la collection doit avoir une page et figurer dans le sitemap.
 
+Pagefind génère l’index de recherche dans `dist/pagefind/` après Astro. Le navigateur interroge ces fichiers sans service externe. Les références aux PDF sont recherchables depuis les pages qui les présentent, pas leur contenu intégral. Pour essayer la recherche localement, lancer `npm run build`, puis `npm run preview` : `npm run dev` ne génère pas l’index.
+
 ```sh
 npm run test:agenda
 npm run test:routes

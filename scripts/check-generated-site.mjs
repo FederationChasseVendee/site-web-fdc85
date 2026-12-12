@@ -19,6 +19,7 @@ const siteRoot = new URL(base, `${siteUrl.replace(/\/+$/, "")}/`).href;
 const absoluteRoot = siteRoot.endsWith("/") ? siteRoot : `${siteRoot}/`;
 const basePath = new URL(base, `${siteUrl.replace(/\/+$/, "")}/`).pathname;
 const internalAttributePattern = /\s(?:href|src)="(\/(?!\/)[^"]*)"/g;
+const mainContentPattern = /<main id="contenu"(?:\s[^>]*)?>([\s\S]*?)<\/main>/;
 const distDirectory = "dist";
 const site = JSON.parse(readFileSync("src/content/site.json", "utf8"));
 const umamiWebsiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
@@ -61,7 +62,7 @@ for (const htmlFile of htmlFiles) {
   if (publicationWarningPatterns.some((pattern) => pattern.test(html))) {
     throw new Error(`Avertissement de chantier encore visible dans le site public généré : ${displayPath}.`);
   }
-  if (!html.includes('href="#contenu"') || !html.includes('<main id="contenu">')) {
+  if (!html.includes('href="#contenu"') || !mainContentPattern.test(html)) {
     throw new Error(`Lien d’évitement ou zone principale absent dans ${displayPath}`);
   }
   if (h1Count !== 1) {
@@ -215,7 +216,7 @@ if (!robots.includes(`Allow: ${new URL(base, siteUrl).pathname}`)
 }
 
 const homeHtml = readFileSync(join(distDirectory, "index.html"), "utf8");
-const mainHome = homeHtml.match(/<main id="contenu">([\s\S]*?)<\/main>/)?.[1];
+const mainHome = homeHtml.match(mainContentPattern)?.[1];
 if (!mainHome || /02\s*51\s*47\s*80\s*90|tel:/.test(mainHome)) {
   throw new Error("Les coordonnées ne doivent pas apparaître dans le contenu principal de l’accueil.");
 }
@@ -257,14 +258,14 @@ if (homeHtml.indexOf('class="home-folders') > homeHtml.indexOf('class="section n
   throw new Error("Les démarches doivent précéder les actualités.");
 }
 const proceduresHtml = readFileSync(join(distDirectory, "mes-demarches", "index.html"), "utf8");
-const proceduresMain = proceduresHtml.match(/<main id="contenu">([\s\S]*?)<\/main>/)?.[1];
+const proceduresMain = proceduresHtml.match(mainContentPattern)?.[1];
 for (const procedure of procedures) {
   if (!proceduresMain?.includes(`href="${resolvePublicUrl(procedure.url, base)}"`)) {
     throw new Error(`Démarche absente de Vos démarches : ${procedure.title}`);
   }
 }
 const beginnerHtml = readFileSync(join(distDirectory, "devenir-chasseur", "index.html"), "utf8");
-const beginnerMain = beginnerHtml.match(/<main id="contenu">([\s\S]*?)<\/main>/)?.[1];
+const beginnerMain = beginnerHtml.match(mainContentPattern)?.[1];
 for (const url of ["mes-demarches/passer-mon-permis/", permitValidationPortal]) {
   if (!beginnerMain?.includes(`href="${resolvePublicUrl(url, base)}"`)) {
     throw new Error(`Le parcours Devenir chasseur doit rejoindre la démarche unique : ${url}`);
@@ -297,6 +298,11 @@ for (const route of [
 const headerShortcuts = homeHtml.match(/<nav class="header-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 if (!headerShortcuts?.includes(`href="${permitValidationPortal}"`)) {
   throw new Error("L’en-tête doit proposer un lien direct vers le portail de validation.");
+}
+const header = homeHtml.match(/<header class="site-header"[^>]*>([\s\S]*?)<\/header>/)?.[1];
+if (!header?.includes('role="search"') || !header.includes('placeholder="Recherche"')
+  || !header.includes(`src="${base}scripts/site-search.js"`)) {
+  throw new Error("Le champ de recherche et son script doivent être présents dans l’en-tête.");
 }
 const spacesHtml = readFileSync(join(distDirectory, "mes-demarches", "mon-espace", "index.html"), "utf8");
 if (!spacesHtml.includes(`href="${adherentPortal}"`)) {

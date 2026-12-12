@@ -34,6 +34,8 @@ Le dépôt contient déjà un site Astro statique, du contenu migré de WordPres
 
 Le futur site doit rester statique. L'utilisateur a confirmé que les inscriptions, validations et autres services externes sont conservés : le site explique puis oriente ; il ne remplace pas les services authentifiés.
 
+Le 12 décembre 2026, l’utilisateur valide une recherche statique dans la barre de navigation, sous la forme d’un champ discret « Recherche » avec une loupe. Elle porte sur les pages publiques et les références aux documents, sans indexer le texte intégral des PDF ni les anciennes adresses de redirection.
+
 ## Capabilities and Constraints
 
 - Repartir d'un code propre lors de l'implémentation de la refonte.

@@ -5,12 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && npm run check:generated",
+    "build": "astro check && astro build && pagefind --site dist && npm run check:generated && npm run test:search",
     "check:generated": "node scripts/check-generated-site.mjs",
     "test:agenda": "node --test scripts/test-home-agenda.mjs",
     "test:routes": "node --test scripts/test-public-routes.mjs",
+    "test:search": "node --test scripts/test-search.mjs",
     "test:social": "node --test scripts/test-social-preview.mjs",
     "preview": "astro preview"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",

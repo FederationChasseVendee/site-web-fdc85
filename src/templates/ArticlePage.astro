@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from "astro:content";
 import PageHeader from "../components/PageHeader.astro";
 import ResourceLinks from "../components/ResourceLinks.astro";
+import { isArchivedArticle } from "../lib/news";
 
 interface Props {
   entry: CollectionEntry<"articles">;
@@ -10,10 +11,10 @@ interface Props {
 
 const { entry, slug } = Astro.props;
 const { Content } = await render(entry);
-const { title, summary, date, category, image, documents, expiresAt, archived } = entry.data;
+const { title, summary, date, category, image, documents } = entry.data;
 const formatDate = (value: Date) => new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(value);
 const imageUrl = image ? `${import.meta.env.BASE_URL}${image.src.replace(/^\/+/, "")}`.replace(/\/{2,}/g, "/") : "";
-const expired = expiresAt && expiresAt < new Date();
+const archived = isArchivedArticle(entry);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const structuredData = {
   "@context": "https://schema.org",
@@ -36,7 +37,7 @@ const structuredData = {
   <header class="article-header container">
     <p class="meta">{category} · Publié le <time datetime={date.toISOString()}>{formatDate(date)}</time></p>
     <p class="page-lead">{summary}</p>
-    {(archived || expired) && <p class="status-message" role="status">Cette information est archivée. Vérifiez qu’elle est encore applicable.</p>}
+    {archived && <p class="status-message" role="status" data-pagefind-meta="status[data-status]" data-pagefind-filter="status[data-status]" data-status="Archive" data-pagefind-ignore>Cette information est archivée. Vérifiez qu’elle est encore applicable.</p>}
   </header>
   <div class="container content-layout">
     <div class="prose"><Content /></div>

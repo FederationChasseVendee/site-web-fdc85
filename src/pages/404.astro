@@ -5,7 +5,7 @@ import PageHeader from "../components/PageHeader.astro";
 const homeUrl = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Page introuvable" description="Cette page n'existe pas ou a été déplacée.">
+<BaseLayout title="Page introuvable" description="Cette page n'existe pas ou a été déplacée." searchable={false}>
   <PageHeader title="Page introuvable" />
   <section class="not-found">
     <div class="container">

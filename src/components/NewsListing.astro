@@ -30,7 +30,7 @@ const pageUrl = (number: number) => number === 1 ? root : `${root}page/${number}
   </SmartLink>
 </div>
 
-<div class="container news-listing">
+<div class="container news-listing" data-pagefind-ignore>
   {articles.length > 0 ? (
     <div class="news-grid">
       {articles.map((article) => <NewsCard {article} />)}

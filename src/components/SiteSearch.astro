@@ -1,0 +1,104 @@
+---
+import { permitValidationUrl } from "../lib/routes.mjs";
+import { resolveUrl } from "../lib/urls";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="site-search" data-site-search data-base={base} hidden>
+  <form role="search">
+    <label class="sr-only" for="site-query">Recherche sur le site</label>
+    <input id="site-query" type="search" placeholder="Recherche" required autocomplete="off" />
+    <button aria-label="Rechercher" aria-controls="site-search-panel" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m16 16 4 4" />
+      </svg>
+    </button>
+  </form>
+  <div id="site-search-panel" hidden>
+    <p class="search-status" role="status"></p>
+    <ul class="search-results" aria-label="Résultats de recherche" hidden></ul>
+    <button class="more-link" id="more-results" hidden>Afficher plus de résultats</button>
+  </div>
+  <template id="validation-result">
+    <li>
+      <p class="meta">Vos démarches · Site externe</p>
+      <a href={permitValidationUrl}>Valider mon permis</a>
+      <p>Accéder au portail officiel de validation du permis pour la Vendée.</p>
+    </li>
+  </template>
+</div>
+<script is:inline type="module" src={resolveUrl("scripts/site-search.js", base)}></script>
+
+<style>
+  .site-search { position: relative; flex: 0 1 11rem; width: 11rem; min-width: 0; }
+  form {
+    display: flex;
+    align-items: center;
+  }
+  input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--ink);
+    background: transparent;
+    font: inherit;
+  }
+  input:focus { border-bottom-color: var(--vert); outline: none; }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  input::-webkit-search-cancel-button { display: none; }
+  button { color: var(--vert); cursor: pointer; }
+  form button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: .25rem;
+    background: transparent;
+  }
+  form button:focus-visible { outline-width: 2px; outline-offset: -4px; }
+  form button:hover { background: var(--sable-clair); }
+  form svg { width: 1.25rem; height: 1.25rem; }
+  #site-search-panel {
+    position: absolute;
+    z-index: 22;
+    top: calc(100% + .5rem);
+    right: 0;
+    width: min(28rem, calc(100vw - 2rem));
+    max-height: min(65dvh, 30rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .85rem 1rem;
+    border: 1px solid var(--sable);
+    border-radius: .75rem;
+    background: var(--white);
+    box-shadow: var(--shadow);
+  }
+  .search-status { margin: 0; }
+  .search-results { padding: 0; margin: .5rem 0 0; }
+  .search-results :global(li) {
+    padding-block: .65rem;
+    border-top: 1px solid var(--sable);
+    list-style: none;
+  }
+  .search-results :global(p) { margin: 0; }
+  .search-results :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .search-results :global(mark) { background: var(--sable-clair); color: var(--ink); }
+  #more-results { padding: 0; border: 0; background: transparent; font: inherit; text-decoration: underline; }
+  [hidden] { display: none; }
+  @media (max-width: 44rem) {
+    #site-search-panel { position: fixed; top: calc(var(--topbar) + .5rem); right: 1rem; }
+  }
+</style>
