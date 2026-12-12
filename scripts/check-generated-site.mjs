@@ -206,6 +206,13 @@ const mainHome = homeHtml.match(/<main id="contenu">([\s\S]*?)<\/main>/)?.[1];
 if (!mainHome || /02\s*51\s*47\s*80\s*90|tel:/.test(mainHome)) {
   throw new Error("Les coordonnées ne doivent pas apparaître dans le contenu principal de l’accueil.");
 }
+const socialPreviews = mainHome.match(/<section\b[^>]*aria-labelledby="social-title"[^>]*>[\s\S]*?<\/section>/)?.[0];
+if (!socialPreviews ||
+  /<(?:iframe|script|embed|object)\b|\s(?:src|srcset)="(?:https?:)?\/\//i.test(socialPreviews) ||
+  !socialPreviews.includes('href="https://www.facebook.com/chasse85"') ||
+  !/href="https:\/\/www\.youtube\.com\/(?:watch\?v=|channel\/)/.test(socialPreviews)) {
+  throw new Error("Le bloc social doit proposer des liens YouTube et Facebook sans intégration externe.");
+}
 if (homeHtml.indexOf('class="home-folders') > homeHtml.indexOf('class="section news-section')) {
   throw new Error("Les démarches doivent précéder les actualités.");
 }

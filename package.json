@@ -10,12 +10,14 @@
     "test:analytics": "node scripts/test-umami.mjs",
     "test:visual": "node --test scripts/test-visual-workshop.mjs",
     "test:routes": "node --test scripts/test-public-routes.mjs",
+    "test:social": "node --test scripts/test-social-preview.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
     "@astrojs/markdown-remark": "^7.3.5",
     "astro": "^7.3.3",
+    "saxes": "^6.0.0",
     "typescript": "^5.9.2"
   }
 }
