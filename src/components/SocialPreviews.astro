@@ -1,5 +1,5 @@
 ---
-import SmartLink from "./SmartLink.astro";
+import SocialLinks from "./SocialLinks.astro";
 import site from "../content/site.json";
 import { getYouTubePreview } from "../lib/youtube-preview.mjs";
 
@@ -8,7 +8,18 @@ const facebook = site.socialLinks.find((link) => link.label === "Facebook");
 if (!youtube || !facebook) throw new Error("Liens YouTube ou Facebook manquants.");
 
 const video = await getYouTubePreview(youtube.url);
-const dateFormatter = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "Europe/Paris" });
+const facebookHeight = 400;
+const facebookPlugin = new URL("https://www.facebook.com/plugins/page.php");
+facebookPlugin.search = new URLSearchParams({
+  href: facebook.url,
+  tabs: "timeline",
+  height: String(facebookHeight),
+  small_header: "true",
+  hide_cover: "true",
+  adapt_container_width: "true",
+  show_facepile: "false",
+  locale: "fr_FR",
+}).toString();
 ---
 
 <section class="container social-previews" aria-labelledby="social-title">
@@ -17,56 +28,76 @@ const dateFormatter = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", time
     <article aria-labelledby="youtube-title">
       <h3 id="youtube-title">{video ? "Notre dernière vidéo" : "Sur YouTube"}</h3>
       {video ? (
-        <>
+        <div class="video-player" data-social-embed="youtube">
           {video.thumbnail && (
-            <div class="video-thumbnail">
-              <img src={video.thumbnail} alt="" width="480" height="360" loading="lazy" decoding="async" />
-            </div>
+            <img src={video.thumbnail} alt="" width="480" height="360" loading="lazy" decoding="async" />
           )}
-          <p class="video-title">{video.title}</p>
-          <p class="video-date">Publiée le <time datetime={video.published}>{dateFormatter.format(new Date(video.published))}</time></p>
-          <SmartLink class="social-link" href={video.href}>Voir la vidéo sur YouTube</SmartLink>
-        </>
+          <template>
+            <iframe
+              src={video.embedUrl}
+              title={`Vidéo YouTube : ${video.title}`}
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+            ></iframe>
+          </template>
+        </div>
       ) : (
-        <>
-          <p>L’aperçu de la dernière vidéo est indisponible.</p>
-          <SmartLink class="social-link" href={youtube.url}>Voir la chaîne YouTube</SmartLink>
-        </>
+        <p>L’aperçu de la dernière vidéo est indisponible.</p>
       )}
     </article>
-    <div class="social-network-links">
-      <h3>Sur Facebook</h3>
-      <p>Retrouvez les publications de la Fédération sur sa page Facebook.</p>
-      <SmartLink class="social-facebook" href={facebook.url}>Voir la page Facebook</SmartLink>
-      <div class="social-other-networks">
-        <p>Retrouvez-nous aussi sur</p>
-        <ul>
-          {site.socialLinks.filter((link) => link !== facebook && (video || link !== youtube)).map((link) => (
-            <li><SmartLink href={link.url}>{link.label === "YouTube" ? "Toutes nos vidéos YouTube" : link.label}</SmartLink></li>
-          ))}
-        </ul>
+    <article aria-labelledby="facebook-title">
+      <h3 id="facebook-title">Sur Facebook</h3>
+      <div class="facebook-preview" data-social-embed="facebook" style={`--facebook-height: ${facebookHeight}px`}>
+        <template>
+          <iframe
+            src={facebookPlugin.href}
+            title="Publications Facebook de la Fédération"
+            height={facebookHeight}
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </template>
       </div>
-    </div>
+    </article>
   </div>
+  <SocialLinks showLabels />
 </section>
+
+<script>
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting, intersectionRatio } of entries) {
+        if (!isIntersecting || intersectionRatio < 0.01) continue;
+        observer.unobserve(target);
+        const source = target.querySelector("template")?.content.querySelector("iframe");
+        if (!source) continue;
+        const frame = document.importNode(source, true);
+        if (target.matches('[data-social-embed="facebook"]')) {
+          const url = new URL(frame.src);
+          url.searchParams.set("width", String(Math.max(180, Math.floor(target.clientWidth))));
+          frame.src = url.href;
+        }
+        target.append(frame);
+      }
+    }, { threshold: 0.01 });
+    for (const target of document.querySelectorAll("[data-social-embed]")) {
+      target.setAttribute("data-embed-enabled", "");
+      observer.observe(target);
+    }
+  }
+</script>
 
 <style>
   .social-previews { padding-block: clamp(2.5rem, 5vw, 4rem); }
   .social-previews h3 { margin: 0 0 1rem; color: var(--ocre-fonce); font: 700 1rem/1.3 var(--sans); letter-spacing: .02em; text-transform: uppercase; }
   .social-previews-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
-  .video-thumbnail { overflow: hidden; border-radius: .75rem; box-shadow: var(--shadow); }
-  .video-thumbnail img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-  .video-title { margin: 1rem 0 .25rem; overflow-wrap: anywhere; font-weight: 700; }
-  .video-date { margin: 0; color: var(--muted); font-size: .875rem; }
-  :global(.social-link) { display: inline-flex; align-items: center; min-height: 44px; color: var(--ocre-fonce); font-weight: 700; }
-  .social-network-links { align-self: start; padding: clamp(1.25rem, 3vw, 1.75rem); border: 1px solid var(--ocre); border-radius: .75rem; background: var(--white); box-shadow: var(--shadow); }
-  .social-network-links p { margin: 0 0 1rem; }
-  .social-network-links :global(.social-facebook) { display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.2rem; border-radius: .5rem; background: var(--ocre); color: var(--white); font-weight: 700; text-decoration: none; }
-  .social-network-links :global(.social-facebook:hover) { text-decoration: underline; }
-  .social-other-networks { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-  .social-other-networks p { margin-bottom: .25rem; }
-  .social-other-networks ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; }
-  .social-other-networks :global(a) { display: inline-flex; align-items: center; min-height: 44px; color: var(--vert); font-weight: 700; }
+  .social-previews-layout > article { display: grid; grid-template-rows: auto 1fr; }
+  .video-player { position: relative; align-self: center; width: 100%; aspect-ratio: 16 / 9; border-radius: .75rem; background: var(--sable-clair); box-shadow: var(--shadow); }
+  .video-player img, .video-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: inherit; }
+  .video-player img { object-fit: cover; }
+  .facebook-preview { max-width: 500px; align-self: center; }
+  .facebook-preview[data-embed-enabled] { min-height: var(--facebook-height); }
+  .facebook-preview iframe { display: block; width: 100%; border: 0; }
   @media (max-width: 44rem) {
     .social-previews-layout { grid-template-columns: 1fr; }
   }

@@ -1,32 +1,19 @@
 ---
 import site from "../content/site.json";
 import SmartLink from "./SmartLink.astro";
+import SocialLinks from "./SocialLinks.astro";
 import { resolveUrl } from "../lib/urls";
 
 const base = import.meta.env.BASE_URL;
 const year = new Date().getFullYear();
 const [street, ...city] = site.contact.address.split(", ");
-const socialIcons: Record<string, string> = {
-  Facebook: "Facebook.svg",
-  Instagram: "Instagram.svg",
-  YouTube: "Youtube.svg",
-};
 ---
 
 <footer class="site-footer">
   <div class="container footer-main">
     <div class="footer-brand">
       <img src={resolveUrl("/assets/identite/logos/Avatar_quadri.svg", base)} width="567" height="567" alt="" />
-      <ul class="footer-social" aria-label="Réseaux sociaux">
-        {site.socialLinks.map((item) => (
-          <li>
-            <SmartLink href={item.url}>
-              <span class="sr-only">{item.label}</span>
-              <span class="footer-social-icon" aria-hidden="true" style={`--icon: url("${resolveUrl(`/assets/identite/logos/ICONES/${socialIcons[item.label]}`, base)}")`}></span>
-            </SmartLink>
-          </li>
-        ))}
-      </ul>
+      <SocialLinks />
     </div>
     <address class="footer-contact">
       <h2>Fédération des Chasseurs de la Vendée</h2>

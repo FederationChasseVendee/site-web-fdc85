@@ -215,11 +215,38 @@ if (!mainHome || /02\s*51\s*47\s*80\s*90|tel:/.test(mainHome)) {
   throw new Error("Les coordonnées ne doivent pas apparaître dans le contenu principal de l’accueil.");
 }
 const socialPreviews = mainHome.match(/<section\b[^>]*aria-labelledby="social-title"[^>]*>[\s\S]*?<\/section>/)?.[0];
+const hasPlayer = socialPreviews?.includes('data-social-embed="youtube"');
+const templatePattern = /<template\b[^>]*>([\s\S]*?)<\/template>/g;
+const templates = [...(socialPreviews ?? "").matchAll(templatePattern)].map(([, content]) => content);
+const activeSocialHtml = socialPreviews?.replace(templatePattern, "");
 if (!socialPreviews ||
-  /<(?:iframe|script|embed|object)\b|\s(?:src|srcset)="(?:https?:)?\/\//i.test(socialPreviews) ||
-  !socialPreviews.includes('href="https://www.facebook.com/chasse85"') ||
-  !/href="https:\/\/www\.youtube\.com\/(?:watch\?v=|channel\/)/.test(socialPreviews)) {
-  throw new Error("Le bloc social doit proposer des liens YouTube et Facebook sans intégration externe.");
+  /<(?:iframe|script|embed|object)\b|\s(?:src|srcset)="(?:https?:)?\/\//i.test(activeSocialHtml) ||
+  /<time\b|href="https:\/\/www\.youtube\.com\/watch\?/.test(socialPreviews)) {
+  throw new Error("Le bloc social ne doit contenir ni lecteur actif ni date de publication dans le HTML initial.");
+}
+const socialLinks = activeSocialHtml.match(/<ul\b[^>]*aria-label="Réseaux sociaux"[^>]*>[\s\S]*?<\/ul>/)?.[0];
+const socialDestinations = [...activeSocialHtml.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href);
+if (!socialLinks ||
+  socialDestinations.length !== 3 ||
+  !socialLinks.includes('href="https://www.facebook.com/chasse85"') ||
+  !socialLinks.includes('href="https://www.instagram.com/fdcvendee/"') ||
+  !/href="https:\/\/www\.youtube\.com\/channel\/UC[A-Za-z0-9_-]{22}"/.test(socialLinks)) {
+  throw new Error("Les trois réseaux sociaux doivent être regroupés dans une seule liste de liens.");
+}
+const youtubeTemplates = templates.filter((content) =>
+  /src="https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}"/.test(content));
+if (youtubeTemplates.length !== (hasPlayer ? 1 : 0)) {
+  throw new Error("Le lecteur YouTube différé doit cibler une vidéo sans lecture automatique.");
+}
+const facebookSrc = templates
+  .map((content) => content.match(/\bsrc="(https:\/\/www\.facebook\.com\/plugins\/page\.php\?[^"]+)"/)?.[1])
+  .find(Boolean);
+const facebookPlugin = facebookSrc ? new URL(facebookSrc.replaceAll("&amp;", "&")) : null;
+if (templates.length !== youtubeTemplates.length + 1 ||
+  !socialPreviews.includes('data-social-embed="facebook"') ||
+  facebookPlugin?.searchParams.get("href") !== "https://www.facebook.com/chasse85" ||
+  facebookPlugin.searchParams.get("tabs") !== "timeline") {
+  throw new Error("Le bloc Facebook doit différer le chargement du fil officiel de la Fédération.");
 }
 if (homeHtml.indexOf('class="home-folders') > homeHtml.indexOf('class="section news-section')) {
   throw new Error("Les démarches doivent précéder les actualités.");

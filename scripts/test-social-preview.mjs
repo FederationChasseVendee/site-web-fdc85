@@ -27,8 +27,7 @@ test("sélectionne la dernière publication et sert sa vignette sans URL tierce"
   assert.deepEqual(calls, [feedUrl, thumbnailUrl]);
   assert.deepEqual(preview, {
     title: "Forêt & biodiversité",
-    published: "2026-10-02T14:30:00Z",
-    href: "https://www.youtube.com/watch?v=newest00001",
+    embedUrl: "https://www.youtube-nocookie.com/embed/newest00001",
     thumbnail: `data:image/jpeg;base64,${Buffer.from(jpeg).toString("base64")}`,
   });
 });
@@ -47,12 +46,12 @@ test("ne présente pas une publication plus ancienne si le flux n’est pas fiab
   assert.equal(warn.mock.callCount(), 2);
 });
 
-test("garde le lien de la vidéo vérifiée si la vignette ne peut pas être servie", async (t) => {
+test("garde le lecteur de la vidéo vérifiée si la vignette ne peut pas être servie", async (t) => {
   const warn = t.mock.method(console, "warn", () => {});
   const preview = await getYouTubePreview(channel, async (url) =>
     url === feedUrl ? new Response(feed) : new Response("<html>Indisponible</html>"),
   );
-  assert.equal(preview.href, "https://www.youtube.com/watch?v=newest00001");
+  assert.equal(preview.embedUrl, "https://www.youtube-nocookie.com/embed/newest00001");
   assert.equal(preview.thumbnail, null);
   assert.equal(warn.mock.callCount(), 1);
 });

@@ -264,10 +264,6 @@ p { max-width: 70ch; }
 .footer-main { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 2.5rem; align-items: start; padding-bottom: 2.5rem; }
 .footer-brand { display: grid; justify-items: center; gap: 1.5rem; }
 .footer-brand img { width: 9.5rem; }
-.footer-social { display: flex; gap: .75rem; margin: 0; padding: 0; list-style: none; }
-.footer-social a { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--sable); }
-.footer-social-icon { width: 100%; height: 100%; background: var(--ocre-fonce); -webkit-mask: var(--icon) center / 175% no-repeat; mask: var(--icon) center / 175% no-repeat; }
-.footer-social a:hover { background: var(--white); }
 .site-footer h2 { margin: 0 0 .5rem; font: 700 1rem/1.4 var(--sans); letter-spacing: .02em; text-transform: uppercase; }
 .site-footer address, .site-footer p { margin: 0 0 .75rem; font-style: normal; }
 .site-footer address strong { display: block; }
