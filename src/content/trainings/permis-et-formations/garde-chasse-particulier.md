@@ -1,4 +1,7 @@
 ---
+image:
+  src: /assets/photos/commons/foret-de-mervent.webp
+  decorative: true
 title: Formation de garde-chasse particulier
 description: Formation aux aptitudes juridiques et cynégétiques nécessaires à l’agrément préfectoral de garde-chasse particulier.
 summary: Acquérir les connaissances des modules 1 et 2 pour surveiller un territoire, informer les chasseurs et constater les infractions.

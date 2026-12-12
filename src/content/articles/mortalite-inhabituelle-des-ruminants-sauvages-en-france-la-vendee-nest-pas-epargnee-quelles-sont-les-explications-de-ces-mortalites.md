@@ -5,11 +5,11 @@ date: 2025-02-03
 category: "Alertes"
 summary: "L’automne et la fin d’année 2024 a été marqué par une augmentation des signalements de mortalité touchant les ruminants sauvages."
 image:
-  src: "/assets/articles/mortalite-inhabituelle-des-ruminants-sauvages-en-france-la-v-4658f77b9b/principale-fce9b8d2.webp"
-  alt: "Mortalité inhabituelle des ruminants sauvages en France"
+  src: "/assets/photos/commons/chevreuil.webp"
+  alt: "Chevreuil dans un sous-bois fleuri."
   decorative: false
-  width: 750
-  height: 541
+  width: 1600
+  height: 963
 documents: []
 expiresAt: 2025-06-03
 archived: true

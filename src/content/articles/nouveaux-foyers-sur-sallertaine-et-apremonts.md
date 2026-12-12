@@ -8,8 +8,9 @@ image:
   src: "/assets/articles/nouveaux-foyers-sur-sallertaine-et-apremonts/principale-79fb3ad5.webp"
   alt: "Nouveaux foyers sur SALLERTAINE et APREMONTS"
   decorative: false
-  width: 1024
-  height: 724
+  width: 1600
+  height: 1130
+imagePlacement: inline
 documents: []
 expiresAt: 2026-03-24
 archived: true

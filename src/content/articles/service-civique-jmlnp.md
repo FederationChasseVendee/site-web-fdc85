@@ -8,8 +8,8 @@ image:
   src: "/assets/articles/service-civique-jmlnp/principale-1d693494.webp"
   alt: "Votre FDC recrute un service civique \"J'aime la Nature Propre\""
   decorative: false
-  width: 1024
-  height: 576
+  width: 1600
+  height: 900
 documents: []
 expiresAt: 2025-03-04
 archived: true

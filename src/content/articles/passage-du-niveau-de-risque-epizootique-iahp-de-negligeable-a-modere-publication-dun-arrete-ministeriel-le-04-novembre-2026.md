@@ -4,6 +4,12 @@ description: "Le niveau de risque d’influenza aviaire hautement pathogène est
 date: 2026-11-06
 category: "Alertes"
 summary: "Le niveau de risque d’influenza aviaire hautement pathogène est passé à modéré le 5 novembre 2026 en France métropolitaine."
+image:
+  src: "/assets/photos/commons/colverts-en-vol.webp"
+  alt: "Photo d’illustration : canards colverts en vol au-dessus d’arbres givrés."
+  decorative: false
+  width: 1600
+  height: 1355
 expiresAt: 2026-11-20
 archived: true
 ---

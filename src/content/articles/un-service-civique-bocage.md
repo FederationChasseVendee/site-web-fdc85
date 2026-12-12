@@ -8,8 +8,8 @@ image:
   src: "/assets/articles/un-service-civique-bocage/principale-1d693494.webp"
   alt: "Votre FDC recrute un service civique restauration bocagère"
   decorative: false
-  width: 1024
-  height: 576
+  width: 1600
+  height: 900
 documents: []
 expiresAt: 2025-03-04
 archived: true

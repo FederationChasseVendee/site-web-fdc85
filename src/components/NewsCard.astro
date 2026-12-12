@@ -9,12 +9,12 @@ interface Props {
 }
 
 const { article } = Astro.props;
-const { title, summary, date, category, image } = article.data;
+const { title, summary, date, category, image, imagePlacement } = article.data;
 const articleUrl = resolveUrl(`${normalizeSlug(article.id)}/`, import.meta.env.BASE_URL);
 const imageUrl = image ? resolveUrl(image.src, import.meta.env.BASE_URL) : "";
 ---
 
-<article class="news-card">
+<article class:list={["news-card", { "news-card-uncropped": imagePlacement === "inline" }]}>
   {image && (
     <img
       src={imageUrl}

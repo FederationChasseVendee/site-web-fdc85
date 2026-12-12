@@ -8,8 +8,9 @@ image:
   src: "/assets/articles/sia/principale-c23c3adf.webp"
   alt: "Ouverture des comptes SIA pour les chasseurs"
   decorative: false
-  width: 724
-  height: 1024
+  width: 1131
+  height: 1600
+imagePlacement: inline
 documents: []
 archived: true
 ---

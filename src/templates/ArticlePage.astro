@@ -11,7 +11,7 @@ interface Props {
 
 const { entry, slug } = Astro.props;
 const { Content } = await render(entry);
-const { title, summary, date, category, image, documents } = entry.data;
+const { title, summary, date, category, image, imagePlacement, documents } = entry.data;
 const formatDate = (value: Date) => new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(value);
 const imageUrl = image ? `${import.meta.env.BASE_URL}${image.src.replace(/^\/+/, "")}`.replace(/\/{2,}/g, "/") : "";
 const archived = isArchivedArticle(entry);
@@ -32,7 +32,7 @@ const structuredData = {
 };
 ---
 
-<PageHeader {slug} {title} image={image} />
+<PageHeader {slug} {title} image={imagePlacement === "banner" ? image : undefined} />
 <article>
   <header class="article-header container">
     <p class="meta">{category} · Publié le <time datetime={date.toISOString()}>{formatDate(date)}</time></p>
@@ -40,8 +40,17 @@ const structuredData = {
     {archived && <p class="status-message" role="status" data-pagefind-meta="status[data-status]" data-pagefind-filter="status[data-status]" data-status="Archive" data-pagefind-ignore>Cette information est archivée. Vérifiez qu’elle est encore applicable.</p>}
   </header>
   <div class="container content-layout">
-    <div class="prose"><Content /></div>
+    <div class="prose">
+      {image && imagePlacement === "inline" && (
+        <img class="article-illustration" src={imageUrl} alt={image.decorative ? "" : image.alt} width={image.width} height={image.height} decoding="async" />
+      )}
+      <Content />
+    </div>
     <ResourceLinks title="Documents associés" items={documents} />
   </div>
 </article>
 <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+<style>
+  .article-illustration { display: block; max-width: 100%; max-height: 52rem; width: auto; height: auto; margin: 0 auto 1.5rem; }
+</style>

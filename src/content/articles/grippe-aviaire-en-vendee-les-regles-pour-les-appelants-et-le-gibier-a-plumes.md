@@ -4,6 +4,12 @@ description: "La Fédération fait le point sur les mesures annoncées lors du p
 date: 2026-11-20T10:01:00+01:00
 category: "Alertes"
 summary: "La Fédération fait le point sur les mesures annoncées lors du passage au niveau de risque élevé le 20 novembre 2026."
+image:
+  src: "/assets/articles/grippe-aviaire-en-vendee-les-regles-pour-les-appelants-et-le-gibier-a-plumes/couverture.webp"
+  alt: "Canard appelant tenu sur les genoux d’une personne."
+  decorative: false
+  width: 1600
+  height: 900
 expiresAt: 2027-03-20
 ---
 

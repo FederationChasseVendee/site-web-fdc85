@@ -5,11 +5,11 @@ date: 2025-04-04
 category: "Chasse"
 summary: "Découvrez le bilan provisoire des plans de chasse en Vendée : tendances des prélèvements pour le lièvre, le chevreuil, le sanglier et le cerf."
 image:
-  src: "/assets/articles/bilans-de-plan-de-chasse/principale-104ab694.webp"
-  alt: "Bilans de plan de chasse"
+  src: "/assets/photos/commons/cerf-elaphe.webp"
+  alt: "Cerf élaphe portant ses bois dans une prairie."
   decorative: false
-  width: 515
-  height: 304
+  width: 1600
+  height: 848
 documents: []
 archived: false
 ---

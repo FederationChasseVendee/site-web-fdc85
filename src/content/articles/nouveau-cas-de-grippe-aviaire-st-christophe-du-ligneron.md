@@ -8,8 +8,9 @@ image:
   src: "/assets/articles/nouveau-cas-de-grippe-aviaire-st-christophe-du-ligneron/principale-51f6b0e9.webp"
   alt: "Nouveau Cas de Grippe Aviaire - St Christophe du Ligneron"
   decorative: false
-  width: 989
-  height: 1400
+  width: 1130
+  height: 1600
+imagePlacement: inline
 documents: []
 expiresAt: 2026-05-16
 archived: true

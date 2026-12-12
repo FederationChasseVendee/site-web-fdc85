@@ -8,8 +8,9 @@ image:
   src: "/assets/articles/matinee-danimation-et-de-ramassage-de-dechets/principale-3c2327c7.webp"
   alt: "Matinée d'animation et de ramassage de déchets"
   decorative: false
-  width: 990
-  height: 1400
+  width: 1131
+  height: 1600
+imagePlacement: inline
 documents: []
 archived: true
 ---

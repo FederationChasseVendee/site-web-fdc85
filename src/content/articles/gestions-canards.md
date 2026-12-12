@@ -8,8 +8,8 @@ image:
   src: "/assets/articles/gestions-canards/principale-bebfa5a7.webp"
   alt: "Recommandations sur la gestion de cinq espèces de canards"
   decorative: false
-  width: 1024
-  height: 717
+  width: 1600
+  height: 1120
 documents: []
 archived: true
 ---

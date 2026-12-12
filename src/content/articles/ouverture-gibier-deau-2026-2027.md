@@ -4,6 +4,12 @@ description: "Pour rappel, veuillez trouver ci-dessous les éléments réglement
 date: 2026-08-20
 category: "Alertes"
 summary: "Pour rappel, veuillez trouver ci-dessous les éléments réglementaires sur la chasse du Gibier d’Eau et la Caille des Blés pour la saison 2026-2027 :"
+image:
+  src: "/assets/photos/commons/couple-de-colverts.webp"
+  alt: "Deux canards colverts, un mâle et une femelle, au bord de l’eau."
+  decorative: false
+  width: 1600
+  height: 987
 documents:
   - label: "Carnet de prélèvement du gibier d’eau — saison 2026–2027"
     url: "/assets/documents/actualites/ouverture-gibier-deau-2026-2027/62026.png"

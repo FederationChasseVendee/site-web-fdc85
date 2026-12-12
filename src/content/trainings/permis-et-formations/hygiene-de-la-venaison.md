@@ -1,6 +1,6 @@
 ---
 image:
-  src: /assets/species/chevreuil.webp
+  src: /assets/photos/commons/chevreuil.webp
   decorative: true
 title: Formation à l’hygiène de la venaison
 description: Formation à l’examen initial du gibier sauvage destiné à un repas associatif ou à la commercialisation.

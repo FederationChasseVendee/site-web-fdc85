@@ -8,8 +8,9 @@ image:
   src: "/assets/articles/grande-etude-chasse-2023/principale-fee419a6.webp"
   alt: "Grande étude chasse 2023"
   decorative: false
-  width: 778
-  height: 1400
+  width: 886
+  height: 1594
+imagePlacement: inline
 documents: []
 archived: true
 ---

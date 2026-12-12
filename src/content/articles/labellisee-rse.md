@@ -8,8 +8,8 @@ image:
   src: "/assets/articles/labellisee-rse/principale-f547ccc3.webp"
   alt: "Labellisée RSE"
   decorative: false
-  width: 1024
-  height: 576
+  width: 1600
+  height: 900
 documents: []
 expiresAt: 2024-01-30
 archived: true

@@ -81,6 +81,7 @@ const articles = defineCollection({
     category: z.enum(["Chasse", "Environnement", "Fédération", "Alertes"]),
     summary: z.string().min(1),
     image: imageSchema.optional(),
+    imagePlacement: z.enum(["banner", "inline"]).default("banner"),
     documents: z.array(documentSchema).default([]),
     expiresAt: z.coerce.date().optional(),
     archived: z.boolean().default(false),
@@ -124,7 +125,7 @@ const trainings = defineCollection({
     })).default([]),
     documents: z.array(documentSchema).default([]),
     registrationUrl: z.string().min(1),
-    image: imageSchema.optional(),
+    image: imageSchema,
   }),
 });
 

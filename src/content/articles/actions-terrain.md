@@ -5,11 +5,11 @@ date: 2023-10-16
 category: "Environnement"
 summary: "Nos actions sur le terrain sont nombreuses. L’engagement des fédérations en faveur de la biodiversité ne faiblit pas."
 image:
-  src: "/assets/articles/actions-terrain/principale-5dcec20d.webp"
-  alt: "Les actions sur le terrain"
+  src: "/assets/photos/commons/cerf-elaphe.webp"
+  alt: "Cerf élaphe portant ses bois dans une prairie."
   decorative: false
-  width: 750
-  height: 541
+  width: 1600
+  height: 848
 documents: []
 archived: true
 ---

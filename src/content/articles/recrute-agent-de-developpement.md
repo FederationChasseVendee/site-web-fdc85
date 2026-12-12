@@ -8,8 +8,8 @@ image:
   src: "/assets/articles/recrute-agent-de-developpement/principale-1d693494.webp"
   alt: "Votre FDC recrute un·e agent de développement"
   decorative: false
-  width: 1024
-  height: 576
+  width: 1600
+  height: 900
 documents: []
 archived: true
 ---

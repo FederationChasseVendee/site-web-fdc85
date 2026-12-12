@@ -3,8 +3,8 @@ name: Pigeon ramier
 description: Le plus grand colombidé d’Europe, familier des forêts, du bocage et désormais des villes.
 category: Oiseau
 image:
-  src: /assets/species/pigeon-ramier.webp
-  alt: Pigeon ramier posé, reconnaissable à sa tache blanche au cou
+  src: /assets/photos/commons/pigeon-ramier.webp
+  alt: Tête d’un pigeon ramier adulte, avec la tache blanche caractéristique sur le cou
   decorative: false
 identification: >-
   Le pigeon ramier, ou palombe, est le plus grand colombidé d’Europe : il mesure 40 à 42 cm, présente une envergure de 73 à 80 cm et pèse de 300 à 580 g. L’adulte porte une tache blanche de chaque côté du cou et une bande blanche bien visible sur le dessus de l’aile. Les jeunes, encore dépourvus des taches du cou, se distinguent du pigeon colombin grâce à cette bande alaire.
@@ -17,6 +17,6 @@ reproduction: >-
 distribution: >-
   L’espèce occupe toute l’Europe, le nord du Maghreb, le Moyen-Orient et l’Asie centrale. Elle niche presque partout en France, jusque vers 2 350 m d’altitude. En Vendée, elle est présente dans tout le département, en reproduction comme en hivernage ; les populations locales sont rejointes par des migrateurs venus du nord et de l’est de l’Europe.
 statusAndThreats: >-
-  Son statut de conservation est favorable et ses populations nicheuses et hivernantes progressent. Le maintien du bocage, des arbres, des haies et d’une mosaïque de milieux reste toutefois essentiel ; les interventions sur ces éléments doivent éviter au minimum la période du 1er avril au 1er août. Source et photographie : fiche « Le pigeon ramier », Fédération départementale des chasseurs de la Vendée, chasseur-vendeen.fr.
+  Son statut de conservation est favorable et ses populations nicheuses et hivernantes progressent. Le maintien du bocage, des arbres, des haies et d’une mosaïque de milieux reste toutefois essentiel ; les interventions sur ces éléments doivent éviter au minimum la période du 1er avril au 1er août. Source : fiche « Le pigeon ramier », Fédération départementale des chasseurs de la Vendée, chasseur-vendeen.fr.
 gallery: []
 ---

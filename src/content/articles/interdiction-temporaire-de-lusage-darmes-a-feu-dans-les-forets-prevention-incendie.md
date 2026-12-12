@@ -4,6 +4,12 @@ description: "Nous souhaitons porter à votre connaissance la publication d'un n
 date: 2025-07-11
 category: "Alertes"
 summary: "Nous souhaitons porter à votre connaissance la publication d'un nouvel arrêté préfectoral en date du 9 juillet 2025 relatif aux mesures temporaires de prévention des incendies et de protection des forêts en Vendée."
+image:
+  src: "/assets/photos/commons/foret-de-mervent.webp"
+  alt: "Photo d’illustration : la forêt de Mervent–Vouvant, au bord de la Mère."
+  decorative: false
+  width: 1280
+  height: 947
 documents:
   - label: "Lire l’arrêté"
     url: "/assets/documents/actualites/interdiction-temporaire-de-lusage-darmes-a-feu-dans-les-forets-prevention-incendie/recueil-85-2025-121.pdf"
