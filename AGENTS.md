@@ -46,6 +46,14 @@ La moyenne d'âge élevée appelle une lecture confortable, pas une police surdi
 
 Cette référence interne ne vaut pas validation globale par la cliente. Ne pas créer de `DESIGN.md` concurrent avant validation de la direction visuelle.
 
+## Architecture du code
+
+- Les routes `src/pages/` assemblent les écrans ; les gabarits `src/templates/` rendent les collections ; `src/components/` porte les blocs d'interface. Garder les textes et liens éditoriaux dans `src/content/` lorsqu'un schéma les prévoit. Pour une composition propre à une page, isoler le bloc dédié plutôt que d'étendre le gabarit commun avec des tests sur l'URL.
+- Placer dans `src/lib/` les règles métier utilisées à plusieurs endroits ou testables sans DOM. Une même règle ne doit pas diverger entre le build et le navigateur : pour une échéance calendaire en Vendée, fixer explicitement le fuseau `Europe/Paris` et couvrir le passage à minuit. Pour une donnée calculée au build qui doit rester à jour, préciser ce qui la rafraîchit après le déploiement.
+- Chaque composant possède ses styles et ses points d'accroche DOM. Garder dans `global.css` les styles de base et les motifs réellement partagés ; conserver les styles propres à un bloc dans son `<style>` Astro. Si une adaptation est nécessaire, exposer une variante explicite plutôt que cibler les classes internes d'un enfant via `:global()`. Ne pas ajouter de `!important` pour résoudre un conflit local de spécificité. Supprimer les styles qui n'ont plus d'usage en même temps que leur balisage.
+- Si plusieurs composants doivent réagir au même état navigateur, définir le contrat (lecture et événement de changement) dans un module partagé. Ne pas lire les sélecteurs, attributs de visibilité ou clés d'état internes d'un autre composant.
+- Tester les règles par leur interface et les interactions par leurs effets observables. Utiliser les contrôles du HTML généré pour vérifier les liens, la sémantique et les invariants de publication, pas l'ordre des attributs ni les classes de présentation. Réserver les commentaires aux contraintes que le code n'explique pas : source d'un calcul, règle métier non évidente ou particularité du navigateur.
+
 ## Travail dans le dépôt
 
 Respecter `.github/copilot-instructions.md` : branche dédiée, commit et pull request pour chaque modification ; aucune fusion sans accord explicite.
