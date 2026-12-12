@@ -130,6 +130,7 @@ Les pages conservées gardent leur adresse. La rubrique Recettes et ses document
 Le menu compact sépare les sept rubriques des accès rapides. Chaque rubrique s’ouvre par son seul intitulé. Les autres liens et les huit démarches restent disponibles sur leurs pages de rubrique.
 
 **Confirmé par l’utilisateur le 12 décembre 2026 :** placer le logo à gauche de la barre de navigation et, à droite, les raccourcis, le champ « Recherche » avec sa loupe, puis le bouton « Menu ». Le champ reste sans fond et la recherche n’a pas de page dédiée. Les résultats renvoient vers les pages publiques existantes et permettent de trouver les références aux documents.
+La saisie déclenche la recherche à partir de quatre caractères après une courte pause ; Entrée et la loupe restent utilisables sans attendre.
 
 ### Proposition initiale — remplacée pour le menu
 

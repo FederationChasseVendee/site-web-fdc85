@@ -9,9 +9,11 @@ const more = panel.querySelector("#more-results");
 const validation = root.querySelector("#validation-result");
 const base = `${root.dataset.base.replace(/\/+$/, "")}/`;
 const pageSize = 5;
+const searchDelay = 300;
 
 let engine;
 let activeSearch = 0;
+let searchTimer;
 let hits = [];
 let shown = 0;
 
@@ -46,7 +48,13 @@ function setOpen(open) {
   toggle.setAttribute("aria-expanded", String(open));
 }
 
+function cancelScheduledSearch() {
+  window.clearTimeout(searchTimer);
+  searchTimer = undefined;
+}
+
 function close() {
+  cancelScheduledSearch();
   if (panel.hidden) return;
   activeSearch += 1;
   setOpen(false);
@@ -63,9 +71,8 @@ async function showNext(search, focus) {
   if (focus) items[0]?.querySelector("a")?.focus();
 }
 
-root.hidden = false;
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
+async function runSearch() {
+  cancelScheduledSearch();
   const search = ++activeSearch;
   const query = input.value.trim();
   results.replaceChildren();
@@ -106,6 +113,12 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     if (search === activeSearch) showFailure(error);
   }
+}
+
+root.hidden = false;
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  void runSearch();
 });
 
 more.addEventListener("click", async () => {
@@ -120,15 +133,23 @@ more.addEventListener("click", async () => {
   }
 });
 
-input.addEventListener("input", close);
+function scheduleSearch(event) {
+  close();
+  if (!event.isComposing && input.value.trim().length > 3) {
+    searchTimer = window.setTimeout(runSearch, searchDelay);
+  }
+}
+
+input.addEventListener("input", scheduleSearch);
+input.addEventListener("compositionend", scheduleSearch);
 root.addEventListener("focusout", (event) => {
-  if (event.relatedTarget instanceof Node && !root.contains(event.relatedTarget)) close();
+  if (!(event.relatedTarget instanceof Node) || !root.contains(event.relatedTarget)) close();
 });
 document.addEventListener("pointerdown", (event) => {
   if (!root.contains(event.target)) close();
 });
 root.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !panel.hidden) {
+  if (event.key === "Escape" && (!panel.hidden || searchTimer !== undefined)) {
     event.preventDefault();
     close();
     input.focus();
