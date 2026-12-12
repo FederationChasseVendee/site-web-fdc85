@@ -1,5 +1,5 @@
 ---
-import SmartLink from "./SmartLink.astro";
+import SocialLinks from "./SocialLinks.astro";
 import site from "../content/site.json";
 import { getYouTubePreview } from "../lib/youtube-preview.mjs";
 
@@ -24,9 +24,9 @@ facebookPlugin.search = new URLSearchParams({
 
 <section class="container social-previews" aria-labelledby="social-title">
   <h2 id="social-title" class="script-title">Suivez la Fédération</h2>
-  <h3 id="youtube-title">{video ? "Notre dernière vidéo" : "Sur YouTube"}</h3>
   <div class="social-previews-layout">
     <article aria-labelledby="youtube-title">
+      <h3 id="youtube-title">{video ? "Notre dernière vidéo" : "Sur YouTube"}</h3>
       {video ? (
         <div class="video-player" data-social-embed="youtube">
           {video.thumbnail && (
@@ -45,10 +45,9 @@ facebookPlugin.search = new URLSearchParams({
       ) : (
         <p>L’aperçu de la dernière vidéo est indisponible.</p>
       )}
-      <SmartLink class="social-link" href={youtube.url}>Voir la chaîne YouTube de la Fédération</SmartLink>
     </article>
-    <div class="social-network-links">
-      <h3>Sur Facebook</h3>
+    <article aria-labelledby="facebook-title">
+      <h3 id="facebook-title">Sur Facebook</h3>
       <div class="facebook-preview" data-social-embed="facebook" style={`--facebook-height: ${facebookHeight}px`}>
         <template>
           <iframe
@@ -59,17 +58,9 @@ facebookPlugin.search = new URLSearchParams({
           ></iframe>
         </template>
       </div>
-      <SmartLink class="social-link" href={facebook.url}>Voir la page Facebook</SmartLink>
-      <div class="social-other-networks">
-        <p>Retrouvez-nous aussi sur</p>
-        <ul>
-          {site.socialLinks.filter((link) => link !== facebook && link !== youtube).map((link) => (
-            <li><SmartLink href={link.url}>{link.label}</SmartLink></li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    </article>
   </div>
+  <SocialLinks showLabels />
 </section>
 
 <script>
@@ -100,19 +91,13 @@ facebookPlugin.search = new URLSearchParams({
   .social-previews { padding-block: clamp(2.5rem, 5vw, 4rem); }
   .social-previews h3 { margin: 0 0 1rem; color: var(--ocre-fonce); font: 700 1rem/1.3 var(--sans); letter-spacing: .02em; text-transform: uppercase; }
   .social-previews-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
-  .video-player { position: relative; aspect-ratio: 16 / 9; border-radius: .75rem; background: var(--sable-clair); box-shadow: var(--shadow); }
+  .social-previews-layout > article { display: grid; grid-template-rows: auto 1fr; }
+  .video-player { position: relative; align-self: center; width: 100%; aspect-ratio: 16 / 9; border-radius: .75rem; background: var(--sable-clair); box-shadow: var(--shadow); }
   .video-player img, .video-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: inherit; }
   .video-player img { object-fit: cover; }
-  :global(.social-link) { display: inline-flex; align-items: center; min-height: 44px; color: var(--ocre-fonce); font-weight: 700; }
-  .social-network-links { align-self: start; padding: clamp(1.25rem, 3vw, 1.75rem); border: 1px solid var(--ocre); border-radius: .75rem; background: var(--white); box-shadow: var(--shadow); }
-  .facebook-preview { max-width: 500px; }
+  .facebook-preview { max-width: 500px; align-self: center; }
   .facebook-preview[data-embed-enabled] { min-height: var(--facebook-height); }
   .facebook-preview iframe { display: block; width: 100%; border: 0; }
-  .social-network-links p { margin: 0 0 1rem; }
-  .social-other-networks { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-  .social-other-networks p { margin-bottom: .25rem; }
-  .social-other-networks ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; }
-  .social-other-networks :global(a) { display: inline-flex; align-items: center; min-height: 44px; color: var(--vert); font-weight: 700; }
   @media (max-width: 44rem) {
     .social-previews-layout { grid-template-columns: 1fr; }
   }

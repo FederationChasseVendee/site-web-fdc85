@@ -217,11 +217,17 @@ const templates = [...(socialPreviews ?? "").matchAll(templatePattern)].map(([, 
 const activeSocialHtml = socialPreviews?.replace(templatePattern, "");
 if (!socialPreviews ||
   /<(?:iframe|script|embed|object)\b|\s(?:src|srcset)="(?:https?:)?\/\//i.test(activeSocialHtml) ||
-  !socialPreviews.includes('href="https://www.facebook.com/chasse85"') ||
-  (socialPreviews.match(/href="https:\/\/www\.youtube\.com\/channel\/UC[A-Za-z0-9_-]{22}"/g)?.length !== 1) ||
-  !socialPreviews.includes("Voir la chaîne YouTube de la Fédération") ||
   /<time\b|href="https:\/\/www\.youtube\.com\/watch\?/.test(socialPreviews)) {
-  throw new Error("Le bloc social doit proposer un seul lien vers la chaîne YouTube, un lien Facebook et aucun lecteur actif ni date de publication dans le HTML initial.");
+  throw new Error("Le bloc social ne doit contenir ni lecteur actif ni date de publication dans le HTML initial.");
+}
+const socialLinks = activeSocialHtml.match(/<ul\b[^>]*aria-label="Réseaux sociaux"[^>]*>[\s\S]*?<\/ul>/)?.[0];
+const socialDestinations = [...activeSocialHtml.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href);
+if (!socialLinks ||
+  socialDestinations.length !== 3 ||
+  !socialLinks.includes('href="https://www.facebook.com/chasse85"') ||
+  !socialLinks.includes('href="https://www.instagram.com/fdcvendee/"') ||
+  !/href="https:\/\/www\.youtube\.com\/channel\/UC[A-Za-z0-9_-]{22}"/.test(socialLinks)) {
+  throw new Error("Les trois réseaux sociaux doivent être regroupés dans une seule liste de liens.");
 }
 const youtubeTemplates = templates.filter((content) =>
   /src="https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}"/.test(content));

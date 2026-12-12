@@ -49,6 +49,7 @@ Les jetons et composants sont dans `src/styles/global.css`. Prendre les pages pu
 - Pour le calendrier de chasse, réutiliser `HuntingCalendar` (`huntingCalendar: true` sur une page standard) : ouverture et fermeture en tête, puis liste des périodes et conditions visibles sans clic. La saison et les sources officielles sont communes avec l’agenda d’accueil.
 - Fiche formation : résumé dans un bloc sable, carte blanche bordée de sable pour objectifs et programme, informations pratiques avec pictogrammes ocre.
 - Pied de page ocre à bord ondulé, texte blanc (le noir de la maquette n'atteint pas 4,5:1), logo rond, réseaux sociaux en cercles sable.
+- Liens sociaux : réutiliser `SocialLinks` pour les logos et les destinations du pied de page et de l’accueil. Sur l’accueil, activer `showLabels` pour accompagner les logos de libellés visibles dans une seule rangée sous les modules.
 
 ## Gabarits du site public
 
