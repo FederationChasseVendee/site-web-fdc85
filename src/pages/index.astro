@@ -34,10 +34,10 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
 
 <BaseLayout title="Accueil" description="Les démarches, les formations et les informations de la Fédération Départementale des Chasseurs de la Vendée.">
   <!-- THESIS: Une entrée par les actions, suivie de la vie et des engagements de la Fédération.
-  OWN-WORLD: Verts, bleu et brun inspirés du logo, photographie et accès ronds du croquis.
+  OWN-WORLD: Palette et typographies de la charte fournie, photographie et accès ronds du croquis.
   STORY: Trouver une démarche, lire les nouvelles, découvrir les actions et les partenaires.
   FIRST VIEWPORT: Photographie pleine largeur, nom de la Fédération et cinq accès directs.
-  FORM: Composition demandée sur le croquis, inspirée du hero FDC 41 ; identité à valider. -->
+  FORM: Composition demandée sur le croquis, inspirée du hero FDC 41 ; maquettes de pages à valider. -->
   <section class="home-hero" aria-labelledby="home-title">
     <img class="home-hero-image" src={imageUrl("/assets/hero-faune.jpg")} alt="" width="750" height="541" fetchpriority="high" />
     <div class="container home-hero-content">
@@ -186,9 +186,9 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
   .home-hero p { margin: 1rem 0 2.5rem; font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
   .home-shortcuts { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; padding: 0; list-style: none; }
   .home-shortcuts :global(a) { display: flex; flex-direction: column; justify-content: center; align-items: center; width: clamp(8.5rem, 12vw, 10.5rem); aspect-ratio: 1; padding: 1rem; border: 2px solid white; border-radius: 50%; background: #dcebee; color: #203c36; font-weight: 750; line-height: 1.25; text-align: center; text-decoration: none; }
-  .home-shortcuts li:nth-child(2) :global(a) { background: #e7e2d4; }
-  .home-shortcuts li:nth-child(3) :global(a) { background: #dce5dc; }
-  .home-shortcuts li:nth-child(4) :global(a) { background: #e9e1d3; }
+  .home-shortcuts li:nth-child(2) :global(a) { background: #f1e7d4; }
+  .home-shortcuts li:nth-child(3) :global(a) { background: #dce9df; }
+  .home-shortcuts li:nth-child(4) :global(a) { background: #f1e7d4; }
   .home-shortcuts li:nth-child(5) :global(a) { background: #dcebee; }
   .home-shortcuts :global(a:hover) { background: white; text-decoration: underline; }
   .home-hero :global(:focus-visible) { outline-color: #ffe4aa; }

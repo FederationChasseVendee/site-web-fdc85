@@ -1,11 +1,19 @@
+@font-face {
+  font-family: "Merriweather FDC";
+  src: url("../assets/identite/merriweather/Merriweather-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   --ink: #233b31;
-  --prune: #315746;
+  --prune: #0f573e;
   --muted: #4e6258;
   --line: #b7c8bb;
-  --paper: #f3f6f1;
+  --paper: #f8f6f0;
   --white: #fff;
-  --permit: #ece9dc;
+  --permit: #f1e7d4;
   --report: #e0ebe0;
   --space: #dae9eb;
   --container: min(80rem, calc(100% - 4rem));
@@ -13,7 +21,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.65 "Segoe UI", Arial, sans-serif; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.65 "Century Gothic", "Segoe UI", Arial, sans-serif; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: .15em; }
@@ -25,6 +33,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .skip-link { position: fixed; z-index: 100; top: 1rem; left: 1rem; padding: .8rem 1rem; background: var(--white); color: var(--ink); font-weight: 700; transform: translateY(-200%); }
 .skip-link:focus { transform: translateY(0); }
 h1, h2, h3 { font-weight: 700; letter-spacing: -.025em; line-height: 1.15; text-wrap: balance; }
+h1, h2 { font-family: "Merriweather FDC", Georgia, serif; }
 h1 { font-size: clamp(2rem, 3vw, 2.75rem); }
 h2 { font-size: clamp(1.6rem, 2.3vw, 2.2rem); }
 h3 { font-size: 1.4rem; }
@@ -32,7 +41,7 @@ p { max-width: 70ch; }
 .site-header { position: relative; z-index: 20; background: var(--white); border-bottom: 1px solid var(--line); }
 .header-inner { min-height: 5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .5rem; }
 .brand { display: flex; flex: none; align-items: center; min-height: 44px; text-decoration: none; }
-.brand img { width: 9rem; }
+.brand img { width: 11rem; }
 .header-controls { display: flex; align-items: center; justify-content: end; gap: 1rem; }
 .header-shortcuts { display: none; align-items: center; gap: .75rem; }
 .header-shortcuts a { display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 48px; padding: .75rem 1rem; border: 1px solid #b7cdd0; border-radius: .25rem; background: #dcebee; color: #203c36; font-size: 1rem; font-weight: 750; line-height: 1.25; text-decoration: none; }
@@ -89,10 +98,10 @@ p { max-width: 70ch; }
 .home-intro a { display: inline-flex; min-height: 44px; align-items: center; gap: 1rem; justify-self: start; font-weight: 700; }
 .home-folders { position: relative; margin-top: -1.5rem; padding-bottom: 2rem; }
 .folders-layout { display: grid; grid-template-columns: 1fr 1.15fr .8fr; align-items: start; gap: .75rem; }
-.folder { min-width: 0; position: relative; padding: 1.25rem; background: var(--permit); border-top: 5px solid #648e70; }
+.folder { min-width: 0; position: relative; padding: 1.25rem; background: var(--permit); border-top: 5px solid #638f6d; }
 .folder-report { background: var(--report); margin-top: .5rem; }
 .folder-space { background: var(--space); margin-top: 1rem; }
-.folder h2 { font-size: 1.35rem; margin: 0 0 .35rem; padding-bottom: .6rem; border-bottom: 2px solid #648e70; }
+.folder h2 { font-size: 1.35rem; margin: 0 0 .35rem; padding-bottom: .6rem; border-bottom: 2px solid #638f6d; }
 .folder-links, .discovery-links { padding: 0; margin: 0; list-style: none; }
 .folder-links li { border-bottom: 1px solid #b3c2b5; }
 .folder-action { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 52px; padding: .6rem 0; text-decoration: none; }
@@ -148,7 +157,7 @@ p { max-width: 70ch; }
 .prose li + li { margin-top: .5rem; }
 .prose blockquote { margin: 2rem 0; padding: 1rem 1.5rem; background: var(--report); }
 .card-grid, .news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-.link-card, .index-item { min-width: 0; padding: 1.5rem 0; border-top: 3px solid #648e70; }
+.link-card, .index-item { min-width: 0; padding: 1.5rem 0; border-top: 3px solid #638f6d; }
 .link-card h2, .index-item h2, .index-item h3 { margin: 0 0 .75rem; font-size: 1.45rem; }
 .link-card h2 a, .index-item h2 a { display: inline-flex; min-height: 44px; align-items: center; }
 .link-card p, .index-item p { margin: 0; color: var(--muted); }
@@ -172,7 +181,7 @@ p { max-width: 70ch; }
 .listing-header h1 { margin: 0 0 1rem; }
 .listing-header p { max-width: 60ch; }
 .news-listing { padding-block: 3rem 5rem; }
-.news-card { min-width: 0; border-top: 3px solid #648e70; }
+.news-card { min-width: 0; border-top: 3px solid #638f6d; }
 .news-card > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .news-card-content { padding-block: 1.25rem; }
 .news-card-content h2 { margin: .5rem 0 .75rem; font-size: 1.45rem; }
@@ -184,7 +193,7 @@ p { max-width: 70ch; }
 .pagination a, .pagination span { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; border: 1px solid var(--line); padding: .5rem .75rem; }
 .pagination span[aria-current] { background: var(--prune); color: var(--white); }
 .species-details, .key-facts dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; }
-.species-details div, .key-facts dl div, .date-list li { padding: 1.25rem; background: var(--report); border-top: 2px solid #648e70; }
+.species-details div, .key-facts dl div, .date-list li { padding: 1.25rem; background: var(--report); border-top: 2px solid #638f6d; }
 .species-details dt, .key-facts dt { font-weight: 700; }
 .species-details dd, .key-facts dd { margin: .5rem 0 0; color: var(--muted); }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -215,7 +224,7 @@ p { max-width: 70ch; }
   :root { --container: calc(100% - 2rem); }
   body { font-size: 1.0625rem; }
   .header-inner { flex-wrap: wrap; gap: .5rem; min-height: 5rem; }
-  .brand img { width: 7.5rem; }
+  .brand img { width: 8rem; }
   .header-controls { flex: 1 1 auto; gap: .5rem; }
   .desktop-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; }
   .site-menu-panel { right: 1rem; width: calc(100vw - 2rem); max-height: 75vh; padding: .9rem; }
