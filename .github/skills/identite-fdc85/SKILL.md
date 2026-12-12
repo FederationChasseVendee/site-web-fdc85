@@ -49,6 +49,24 @@ Les jetons et composants sont dans `src/styles/global.css`. Prendre les pages pu
 - Fiche formation : résumé dans un bloc sable, carte blanche bordée de sable pour objectifs et programme, informations pratiques avec pictogrammes ocre.
 - Pied de page ocre à bord ondulé, texte blanc (le noir de la maquette n'atteint pas 4,5:1), logo rond, réseaux sociaux en cercles sable.
 
+## Gabarits du site public
+
+La route `src/pages/[...slug].astro` choisit un gabarit dans `src/templates/` selon la collection de contenu.
+
+| Gabarit | Rôle et contenu | Exemple |
+| --- | --- | --- |
+| `StandardPage` | Présenter un sujet ou expliquer une démarche : texte éditorial, documents, liens utiles et action si nécessaire. | « Qui sommes-nous ? » |
+| `CrossroadsPage` | Orienter vers les destinations d'une rubrique : introduction et tuiles vers les sous-pages ou démarches existantes. | « Devenir chasseur » |
+| `IndexPage` | Permettre de parcourir une liste issue d'une collection, éventuellement filtrée par catégorie : documents, formations, espèces ou autres entrées. | « Tutoriels », qui liste les documents de cette catégorie. |
+| `ArticlePage` | Publier une actualité ou un communiqué daté : texte, catégorie et, selon l'article, image ou documents. | « J'aime la Nature Propre revient en 2026 ! » |
+| `SpeciesPage` | Décrire une espèce dans une fiche structurée : identification, habitat et autres données naturalistes. | « Chevreuil » |
+| `TrainingPage` | Détailler une formation : objectifs, programme, informations pratiques et accès à l'inscription ou au contact. | « Formation à l’hygiène de la venaison » |
+| `RedirectPage` | Conserver une ancienne adresse sans dupliquer le contenu : l'entrée de redirection indique la destination et le gabarit fournit un lien de secours. | `/contactez-nous/` → `/contact/` |
+
+Réutiliser le gabarit existant en paramétrant l'entrée de contenu plutôt qu'en créant une variante pour une seule page. Un carrefour aide à **choisir une destination** ; un index permet de **parcourir une collection**, même s'il propose aussi des tuiles. Conserver les anciennes URL : si une page change d'adresse, vérifier que l'ancienne redirige vers la destination principale équivalente, sans copie de la page.
+
+**Écrans dédiés** : l'Accueil, « Vos démarches », la page 404 et les listes d'actualités (liste courante, archives et pagination) ont leurs propres routes dans `src/pages/` ; ils ne font pas partie des sept gabarits. `BaseLayout` fournit le cadre commun (en-tête, navigation, pied de page et métadonnées), pas la structure éditoriale de la page.
+
 ## Accessibilité et décisions
 
 Utiliser des contrastes suffisants plutôt que reproduire les superpositions peu lisibles : ocre sur blanc 5,1:1 ; sur sable clair, employer l'ocre foncé ; la sauge est réservée aux grands titres sur blanc. Conserver les liens visibles, y compris sans survol.
