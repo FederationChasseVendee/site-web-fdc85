@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from "astro:content";
 import PageHeader from "../components/PageHeader.astro";
 import SmartLink from "../components/SmartLink.astro";
 import { normalizeSlug } from "../lib/content";
+import { resolveUrl } from "../lib/urls";
 
 interface Props {
   entry: CollectionEntry<"indexes">;
@@ -17,6 +18,7 @@ interface IndexItem {
   address?: string;
   phone?: string;
   email?: string;
+  image?: { src: string };
 }
 
 const { entry, slug } = Astro.props;
@@ -33,7 +35,9 @@ if (data.source === "articles") {
   const entries = await getCollection("species", ({ data: species }) => !data.category || species.category === data.category);
   items.push(...entries.map((item) => ({ title: item.data.name, text: item.data.identification, meta: item.data.category, url: `${normalizeSlug(item.id)}/` })));
 } else if (data.source === "trainings") {
-  items.push(...(await getCollection("trainings")).map((item) => ({ title: item.data.title, text: item.data.summary, meta: item.data.duration, url: `${normalizeSlug(item.id)}/` })));
+  items.push(...(await getCollection("trainings"))
+    .sort((a, b) => a.data.title.localeCompare(b.data.title, "fr"))
+    .map((item) => ({ title: item.data.title, text: item.data.summary, meta: item.data.duration, url: `${normalizeSlug(item.id)}/`, image: item.data.image })));
 } else if (data.source === "documents") {
   const entries = await getCollection("documents", ({ data: document }) => !data.category || document.category === data.category);
   items.push(...entries.map((item) => ({
@@ -71,20 +75,41 @@ if (data.source === "articles") {
 ---
 
 <PageHeader {slug} title={data.title} intro={data.intro} image={data.hero} feature={data.source === "trainings"} />
+{data.source === "trainings" ? (
+  <div class="container section">
+    <h2 class="script-title">Nos formations</h2>
+    <div class="card-grid training-grid">
+      {items.map((item) => (
+        <article class:list={["tile", item.image && "tile-photo"]}>
+          {item.image && <img src={resolveUrl(item.image.src, import.meta.env.BASE_URL)} alt="" width="640" height="480" loading="lazy" decoding="async" />}
+          <SmartLink href={item.url ?? ""}>
+            <span class="tile-label">{item.title.replace(/^Formation (à la |à l’|au |aux |de |d’)?/i, "").replace(/^./, (letter) => letter.toLocaleUpperCase("fr"))}</span>
+            <span class="tile-more" aria-hidden="true">Plus d’informations</span>
+          </SmartLink>
+        </article>
+      ))}
+    </div>
+    {data.links.length > 0 && (
+      <nav class="section-links training-links" aria-label="Autres ressources">
+        {data.links.map((link) => <SmartLink href={link.url}>{link.label}</SmartLink>)}
+      </nav>
+    )}
+  </div>
+) : (
 <div class="container content-layout">
   <article class="prose"><Content /></article>
   {data.links.length > 0 && (
     <nav class="section-links" aria-label="Autres ressources">
-      {data.links.map((link) => <SmartLink class="button button-outline" href={link.url}>{link.label}</SmartLink>)}
+      {data.links.map((link) => <SmartLink href={link.url}>{link.label}</SmartLink>)}
     </nav>
   )}
   {items.length > 0 ? (
     <div class:list={["index-items", data.display === "cards" && "card-grid"]}>
       {items.map((item) => (
-        <article class:list={["index-item", data.source === "trainings" && "training-card"]}>
-          {item.meta && data.source !== "trainings" && <p class="eyebrow">{item.meta}</p>}
+        <article class="index-item">
+          {item.meta && <p class="eyebrow">{item.meta}</p>}
           <h2>{item.url ? <SmartLink href={item.url}>{item.title}</SmartLink> : item.title}</h2>
-          {data.source !== "trainings" && <p>{item.text}</p>}
+          <p>{item.text}</p>
           {item.address && <p>{item.address}</p>}
           {(item.phone || item.email) && (
             <p class="directory-contacts">
@@ -96,14 +121,11 @@ if (data.source === "articles") {
         </article>
       ))}
     </div>
-
-    <style>
-      .training-card { display: flex; padding: 0; border: 0; border-radius: .5rem; background: #eee3cd; overflow: hidden; }
-      .training-card h2 { display: flex; flex: 1; margin: 0; font: 700 1.2rem/1.3 "Century Gothic FDC", sans-serif; }
-      .training-card h2 a { display: flex; flex: 1; align-items: center; min-height: 6rem; padding: 1.25rem; color: #0f573e; text-decoration: none; }
-      .training-card h2 a::after { content: "→"; margin-left: auto; padding-left: 1rem; }
-      .training-card h2 a:hover { background: #e2d0ad; text-decoration: underline; }
-      .training-card h2 a:focus-visible { outline-offset: -5px; }
-    </style>
   ) : <p class="empty-message">{data.emptyMessage}</p>}
 </div>
+)}
+
+<style>
+  .training-grid .tile { min-height: clamp(10rem, 16vw, 13rem); }
+  .training-links { margin-top: 2rem; }
+</style>

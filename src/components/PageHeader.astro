@@ -1,26 +1,28 @@
 ---
 import Breadcrumbs from "./Breadcrumbs.astro";
+import { resolveUrl } from "../lib/urls";
 
 interface Props {
-  slug: string;
+  slug?: string;
   title: string;
-  intro: string;
+  intro?: string;
   image?: { src: string; alt: string; decorative: boolean };
   feature?: boolean;
 }
 
 const { slug, title, intro, image, feature = false } = Astro.props;
-const imageUrl = image ? `${import.meta.env.BASE_URL}${image.src.replace(/^\/+/, "")}`.replace(/\/{2,}/g, "/") : "";
+const base = import.meta.env.BASE_URL;
+const imageUrl = image ? resolveUrl(image.src, base) : "";
 ---
 
-<Breadcrumbs slug={slug} title={title} />
-<header class:list={["page-hero", image && "page-hero-with-image", image && feature && "page-hero-feature"]}>
+<header class:list={["page-hero", image ? "page-hero-photo" : "page-hero-plain"]}>
   {image && (image.decorative
-    ? <img src={imageUrl} alt="" width="1600" height="700" />
-    : <img src={imageUrl} alt={image.alt} width="1600" height="700" />)}
-  <div class="page-hero-shade" aria-hidden="true"></div>
-  <div class="container page-hero-content">
+    ? <img src={imageUrl} alt="" width="1600" height="888" />
+    : <img src={imageUrl} alt={image.alt} width="1600" height="888" />)}
+  {!image && <img class="page-hero-silhouette" src={resolveUrl("/assets/identite/silhouette-animaux.svg", base)} alt="" width="567" height="567" />}
+  <div class="page-hero-band">
     <h1>{title}</h1>
-    <p>{intro}</p>
   </div>
 </header>
+{slug && <Breadcrumbs slug={slug} title={title} />}
+{intro && !feature && <div class="container"><p class="page-lead">{intro}</p></div>}

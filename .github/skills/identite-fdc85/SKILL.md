@@ -25,12 +25,29 @@ Merriweather est conservée avec sa licence OFL dans `src/assets/identite/merriw
 
 ## Logos et images
 
-Les variantes et icônes fournies sont dans `public/assets/identite/logos/`. `logo-horizontal.svg` est un recadrage du logo rectangulaire fourni, sans modification de son dessin. Le livre de marque réserve le logo fixe aux fonds sans photographie ; préserver ses proportions et sa lisibilité.
+Les variantes et icônes fournies sont dans `public/assets/identite/logos/`. `logo-horizontal.svg` (vert) et `logo-horizontal-blanc.svg` sont des recadrages du logo rectangulaire fourni, sans modification de son dessin. Comme sur les maquettes, l'en-tête pose le logo blanc sur la photo du bandeau, avec un léger dégradé sombre pour sa lisibilité ; le livre de marque réservant le logo fixe aux fonds sans photographie, ce choix reste à confirmer par la cliente. Le pied de page utilise le logo rond `Avatar_quadri.svg`.
 
-Privilégier la nature, la faune, la flore et les actions de la Fédération ; le livre de marque exclut les photographies de tableaux de chasse. Les droits des images des maquettes doivent être vérifiés avant publication.
+Les pictogrammes `ICONES/*.svg` sont dessinés en sable : les employer en masque CSS (`mask: var(--icon)`) pour les teinter en ocre. Les photos de `public/assets/photos/` sont recadrées depuis les maquettes ; leurs droits doivent être vérifiés avant publication.
+
+Privilégier la nature, la faune, la flore et les actions de la Fédération ; le livre de marque exclut les photographies de tableaux de chasse. Ne pas utiliser de photo d'agence pour illustrer les équipes.
+
+## Système visuel issu des maquettes
+
+Les jetons et composants sont dans `src/styles/global.css`. Reproduire les maquettes « La Fédération », « Nos formations » et « Chasse école » plutôt qu'inventer une mise en page.
+
+- Couleurs d'usage : vert `#0F573E` (titres à filet, liens), sauge `#638F6C` (titres manuscrits, forme du menu), sable `#D9C394` (barre supérieure, bordures), sable clair `#ECE0CA` (zones et cartes), ocre `#866A20` (bandes de titre, tuiles, boutons, pied de page), ocre foncé `#6B5418` (petit texte ocre sur sable).
+- En-tête : barre sable fine avec lever et coucher du soleil calculés pour La Roche-sur-Yon, météo et accès Espace Adhérent / Valider mon permis ; logo blanc sur la photo ; bouton « Menu » dans une forme verte organique en haut à droite.
+- Bandeau de page : photo pleine largeur (environ 40 % de la largeur d'écran) ou fond vert avec silhouette animale ; titre Merriweather en capitales blanches sur une bande ocre partant du bord gauche. Fil d'Ariane sous le bandeau.
+- Titres de section : soit manuscrits Playlist Script en sauge (« En quelques mots… », « Nos formations »), soit Century Gothic en capitales vertes précédées d'un filet partant du bord (`.rule-title`).
+- Liens de suite : « » Retrouvez… » en ocre foncé souligné (`.more-link`).
+- Chiffres clés : Merriweather Black, légende Century Gothic, séparateurs ocre (`.figures`).
+- Zones sable à bords ondulés (`.band-sand`) ; pastilles blanches arrondies avec ombre ocre pour les contenus dépliables (`.pill`).
+- Tuiles (`.tile`) : ocre unie avec titre blanc centré, ou photo avec bande ocre en bas ; « Plus d'informations » apparaît au survol et au focus.
+- Fiche formation : résumé dans un bloc sable, carte blanche bordée de sable pour objectifs et programme, informations pratiques avec pictogrammes ocre.
+- Pied de page ocre à bord ondulé, texte blanc (le noir de la maquette n'atteint pas 4,5:1), logo rond, réseaux sociaux en cercles sable.
 
 ## Accessibilité et décisions
 
-Le site s'inspire des maquettes : fonds blancs et sable, vert profond et ocre, grandes photographies, titres sur bandeaux et cartes sobres. Utiliser des contrastes suffisants plutôt que reproduire les superpositions peu lisibles. Conserver les liens visibles, y compris sans survol.
+Utiliser des contrastes suffisants plutôt que reproduire les superpositions peu lisibles : ocre sur blanc 5,1:1 ; sur sable clair, employer l'ocre foncé ; la sauge est réservée aux grands titres sur blanc. Conserver les liens visibles, y compris sans survol.
 
 Le texte courant est à une taille normale et confortable (base 1rem), avec des titres hiérarchisés sans surdimensionnement. Écrire court et supprimer les explications redondantes. Conserver des cibles faciles à activer, un focus visible et un usage complet au clavier, au toucher et au zoom ; ne pas remplacer les libellés par des icônes seules. L'utilisateur a retenu le principe des maquettes « La Fédération » et « Nos formations » ; leurs chiffres et photographies restent à vérifier séparément.

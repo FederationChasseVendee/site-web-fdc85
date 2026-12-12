@@ -3,40 +3,53 @@ import site from "../content/site.json";
 import SmartLink from "./SmartLink.astro";
 import { resolveUrl } from "../lib/urls";
 
+const base = import.meta.env.BASE_URL;
 const year = new Date().getFullYear();
+const [street, ...city] = site.contact.address.split(", ");
+const socialIcons: Record<string, string> = {
+  Facebook: "Facebook.svg",
+  Instagram: "Instagram.svg",
+  YouTube: "Youtube.svg",
+};
 ---
 
 <footer class="site-footer">
   <div class="container footer-main">
     <div class="footer-brand">
-      <img src={resolveUrl(site.logo, import.meta.env.BASE_URL)} width="368" height="209" alt="" />
-      <p>{site.tagline}</p>
+      <img src={resolveUrl("/assets/identite/logos/Avatar_quadri.svg", base)} width="567" height="567" alt="" />
+      <ul class="footer-social" aria-label="Réseaux sociaux">
+        {site.socialLinks.map((item) => (
+          <li>
+            <SmartLink href={item.url}>
+              <span class="sr-only">{item.label}</span>
+              <span class="footer-social-icon" aria-hidden="true" style={`--icon: url("${resolveUrl(`/assets/identite/logos/ICONES/${socialIcons[item.label]}`, base)}")`}></span>
+            </SmartLink>
+          </li>
+        ))}
+      </ul>
     </div>
-    <div>
-      <h2>Rubriques</h2>
-      <ul>{site.navigation.map((item) => <li><SmartLink href={item.url}>{item.label}</SmartLink></li>)}</ul>
-    </div>
-    <div>
-      <h2>Nous contacter</h2>
-      <address>
+    <address class="footer-contact">
+      <h2>Fédération des Chasseurs de la Vendée</h2>
+      <strong>{street}</strong>
+      <strong>{city.join(", ")}</strong>
+      <p>
         <SmartLink href={site.contact.phoneUrl}>{site.contact.phoneLabel}</SmartLink><br />
-        <SmartLink href={`mailto:${site.contact.email}`}>{site.contact.email}</SmartLink><br />
-        {site.contact.address}
-      </address>
-    </div>
+        <SmartLink href={`mailto:${site.contact.email}`}>{site.contact.email}</SmartLink>
+      </p>
+    </address>
     <div>
-      <h2>Réseaux sociaux</h2>
-      <ul>{site.socialLinks.map((item) => <li><SmartLink href={item.url}>{item.label}</SmartLink></li>)}</ul>
+      <h2>Horaires d’ouverture</h2>
+      <p>Lundi, mardi, jeudi et vendredi<br />8h30 – 12h30 / 13h30 – 16h30</p>
+      <p>Mercredi : 8h30 – 12h30</p>
+      <SmartLink class="footer-cta" href="contact/">Nous contacter</SmartLink>
     </div>
   </div>
   <div class="container footer-bottom">
-    <p>© {year} {site.footerText}</p>
-    <p>Données météo : <SmartLink href="https://open-meteo.com/">Open-Meteo</SmartLink>, <SmartLink href="https://creativecommons.org/licenses/by/4.0/">licence CC BY 4.0</SmartLink>. Températures arrondies et conditions regroupées.</p>
-    <SmartLink href="contact/">Contact</SmartLink>
     <SmartLink href="actualites/">Actualités</SmartLink>
     <SmartLink href="ressources/">Index des ressources</SmartLink>
     <SmartLink href="mentions-legales/">Mentions légales</SmartLink>
     <SmartLink href="rgpd/">Données personnelles</SmartLink>
     <SmartLink href="politique-cookies/">Cookies</SmartLink>
+    <p>© {year} {site.footerText} · Météo : <SmartLink href="https://open-meteo.com/">Open-Meteo</SmartLink> (<SmartLink href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</SmartLink>)</p>
   </div>
 </footer>

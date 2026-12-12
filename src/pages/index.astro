@@ -23,128 +23,105 @@ const formatEventDate = (date: Date) => new Intl.DateTimeFormat("fr-FR", {
   day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
 }).format(date);
 const shortcuts = [
-  { title: "Calendrier de la chasse", href: "chasser-en-vendee/dates-de-chasse/" },
-  { title: "Passer son permis", href: "mes-demarches/passer-mon-permis/" },
-  { title: "Découvrir nos actions", href: "nature-et-biodiversite/agir-pour-environnement/" },
-  { title: "Gérer son territoire", href: "chasser-en-vendee/gestion-cynegetique/" },
-  { title: "Formations", href: "mes-demarches/se-former/" },
+  { title: "Calendrier de la chasse", href: "chasser-en-vendee/dates-de-chasse/", icon: "Calendrier" },
+  { title: "Passer son permis", href: "mes-demarches/passer-mon-permis/", icon: "Chapeau diplome" },
+  { title: "Découvrir nos actions", href: "nature-et-biodiversite/agir-pour-environnement/", icon: "Feuille" },
+  { title: "Gérer son territoire", href: "chasser-en-vendee/gestion-cynegetique/", icon: "Localisation" },
+  { title: "Formations", href: "mes-demarches/se-former/", icon: "Ampoule" },
 ];
 const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
 ---
 
 <BaseLayout title="Accueil" description="Les démarches, les formations et les informations de la Fédération Départementale des Chasseurs de la Vendée.">
-  <!-- THESIS: Une entrée par les actions, suivie de la vie et des engagements de la Fédération.
-  OWN-WORLD: Palette et typographies de la charte fournie, photographie et accès ronds du croquis.
-  STORY: Trouver une démarche, lire les nouvelles, découvrir les actions et les partenaires.
-  FIRST VIEWPORT: Photographie pleine largeur, nom de la Fédération et cinq accès directs.
-  FORM: Composition demandée sur le croquis, inspirée du hero FDC 41 ; maquettes de pages à valider. -->
-  <section class="home-hero" aria-labelledby="home-title">
-    <img class="home-hero-image" src={imageUrl("/assets/hero-faune.jpg")} alt="" width="750" height="541" fetchpriority="high" />
-    <div class="container home-hero-content">
-      <h1 id="home-title">Fédération Départementale des Chasseurs <span>de la Vendée</span></h1>
-      <p>Chasser, connaître et préserver la nature vendéenne.</p>
-      <nav aria-label="Accès rapides">
-        <ul class="home-shortcuts">
-          {shortcuts.map((shortcut) => (
-            <li><SmartLink href={shortcut.href}>{shortcut.title}</SmartLink></li>
-          ))}
-        </ul>
-      </nav>
-      <SmartLink class="home-all-actions" href="mes-demarches/">Toutes mes démarches</SmartLink>
+  <section class="page-hero page-hero-photo home-hero" aria-labelledby="home-title">
+    <img src={imageUrl("/assets/photos/chasse-ecole.jpg")} alt="" width="1600" height="890" fetchpriority="high" />
+    <div class="page-hero-band">
+      <h1 id="home-title">Fédération Départementale des Chasseurs de la Vendée</h1>
     </div>
   </section>
 
-  <section class="home-latest" aria-labelledby="news-title">
-    <div class="container home-latest-layout">
-      <div>
-        <div class="home-heading">
-          <h2 id="news-title">À la une en Vendée</h2>
-          <SmartLink href="https://chasseur-vendeen.fr/actualites/">Toutes les actualités</SmartLink>
-        </div>
-        {latestNews.length > 0 ? (
-          <div class="home-news-grid" id="home-news" tabindex="0" aria-label="Actualités, faites défiler pour en découvrir davantage">
-            {latestNews.map((article) => (
-              <article class="home-news-card">
-                {article.image && <img src={imageUrl(article.image)} alt="" loading="lazy" decoding="async" />}
-                <div>
-                  <p class="news-date"><time datetime={article.date}>{formatFrenchDate(new Date(article.date))}</time></p>
-                  <h3><SmartLink href={article.url}>{article.title}</SmartLink></h3>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : <p>Les publications précédentes restent accessibles dans <SmartLink href="actualites/archives/">les archives des actualités</SmartLink>.</p>}
-        {latestNews.length > 1 && (
-          <div class="home-news-controls">
-            <button type="button" data-news-direction="-1" aria-controls="home-news" hidden>← Actualités précédentes</button>
-            <button type="button" data-news-direction="1" aria-controls="home-news" hidden>Actualités suivantes →</button>
-          </div>
-        )}
-      </div>
-      <aside class="home-agenda" aria-labelledby="agenda-title">
-        <h2 id="agenda-title">L’agenda</h2>
-        <p>Les prochaines dates de chasse et de formation.</p>
-        <ul class="home-events">
-          {upcomingEvents.map((event) => (
-            <li data-event-end={(event.endDate ?? event.date).toISOString().slice(0, 10)}>
-              <time datetime={event.date.toISOString().slice(0, 10)}>{formatEventDate(event.date)}</time>
-              {event.endDate && <> – <time datetime={event.endDate.toISOString().slice(0, 10)}>{formatEventDate(event.endDate)}</time></>}
-              <strong>{event.title}</strong>
-              {event.location && <span>{event.location}</span>}
-              {event.note && <span>{event.note}</span>}
-              {event.href && <SmartLink href={event.href}>Consulter les dates et exceptions</SmartLink>}
-            </li>
-          ))}
-        </ul>
-        <p class="home-events-empty" hidden={upcomingEvents.length > 0}>Aucun événement à venir n’est actuellement annoncé.</p>
-        <SmartLink href="mes-demarches/se-former/">Voir les formations</SmartLink>
-      </aside>
-    </div>
-  </section>
+  <nav class="container home-shortcuts" aria-label="Accès rapides">
+    <ul>
+      {shortcuts.map((shortcut) => (
+        <li>
+          <SmartLink href={shortcut.href}>
+            <span class="home-shortcut-icon" aria-hidden="true" style={`--icon: url("${imageUrl(`/assets/identite/logos/ICONES/${shortcut.icon}.svg`)}")`}></span>
+            {shortcut.title}
+          </SmartLink>
+        </li>
+      ))}
+    </ul>
+    <SmartLink class="more-link" href="mes-demarches/">Toutes mes démarches</SmartLink>
+  </nav>
 
-  <section class="home-figures" aria-labelledby="figures-title">
-    <div class="container home-figures-layout">
-      <div>
-        <h2 id="figures-title">La Fédération en action</h2>
-        <p>Chiffres publiés sur le site actuel de la Fédération, année non précisée.</p>
-        <SmartLink href="la-federation/chiffres-cles/">Découvrir les chiffres</SmartLink>
-      </div>
-      <div class="home-figures-values">
-        <div class="home-figure"><strong>12 314</strong><p>adhérentes et adhérents</p></div>
-        <div class="home-figure"><strong>24</strong><p>collaborateurs</p></div>
-        <div class="home-figure"><strong>16</strong><p>membres élus</p></div>
-        <div class="home-figure"><strong>102</strong><p>ans d’existence</p></div>
-        <div class="home-figure"><strong>5</strong><p>territoires en gestion</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="container home-feature" aria-labelledby="nature-title">
-    <img src={imageUrl("/assets/articles/actions-terrain/federation-chasseurs-vendee-37-477055ed.webp")} alt="" loading="lazy" decoding="async" />
+  <section class="container section home-latest" aria-labelledby="news-title">
     <div>
-      <h2 id="nature-title">Agir pour la nature en Vendée</h2>
-      <p>Suivi des espèces, restauration des habitats, gestion de sites et sensibilisation : découvrez les actions de terrain de la Fédération.</p>
-      <SmartLink class="home-text-link" href="nature-et-biodiversite/agir-pour-environnement/">Découvrir nos actions</SmartLink>
+      <div class="section-heading-row">
+        <h2 id="news-title" class="script-title">À la une…</h2>
+        <SmartLink class="more-link" href="https://chasseur-vendeen.fr/actualites/">Toutes les actualités</SmartLink>
+      </div>
+      {latestNews.length > 0 ? (
+        <div class="home-news-grid" id="home-news" tabindex="0" aria-label="Actualités, faites défiler pour en découvrir davantage">
+          {latestNews.map((article) => (
+            <article class="news-card home-news-card">
+              {article.image && <img src={imageUrl(article.image)} alt="" loading="lazy" decoding="async" />}
+              <div class="news-card-content">
+                <p class="news-date"><time datetime={article.date}>{formatFrenchDate(new Date(article.date))}</time></p>
+                <h3><SmartLink href={article.url}>{article.title}</SmartLink></h3>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : <p>Les publications précédentes restent accessibles dans <SmartLink href="actualites/archives/">les archives des actualités</SmartLink>.</p>}
+      {latestNews.length > 1 && (
+        <div class="home-news-controls">
+          <button type="button" data-news-direction="-1" aria-controls="home-news" hidden><span aria-hidden="true">‹</span> Précédentes</button>
+          <button type="button" data-news-direction="1" aria-controls="home-news" hidden>Suivantes <span aria-hidden="true">›</span></button>
+        </div>
+      )}
+    </div>
+    <aside class="home-agenda" aria-labelledby="agenda-title">
+      <h2 id="agenda-title" class="rule-title rule-title-inset">L’agenda</h2>
+      <ul class="home-events">
+        {upcomingEvents.map((event) => (
+          <li data-event-end={(event.endDate ?? event.date).toISOString().slice(0, 10)}>
+            <time datetime={event.date.toISOString().slice(0, 10)}>{formatEventDate(event.date)}</time>
+            {event.endDate && <> – <time datetime={event.endDate.toISOString().slice(0, 10)}>{formatEventDate(event.endDate)}</time></>}
+            <strong>{event.title}</strong>
+            {event.location && <span>{event.location}</span>}
+            {event.note && <span>{event.note}</span>}
+            {event.href && <SmartLink href={event.href}>Dates et exceptions</SmartLink>}
+          </li>
+        ))}
+      </ul>
+      <p class="home-events-empty" hidden={upcomingEvents.length > 0}>Aucun événement à venir n’est actuellement annoncé.</p>
+      <SmartLink class="more-link" href="mes-demarches/se-former/">Voir les formations</SmartLink>
+    </aside>
+  </section>
+
+  <section class="band-sand" aria-labelledby="figures-title">
+    <div class="container">
+      <h2 id="figures-title" class="script-title">En quelques chiffres…</h2>
+      <dl class="figures home-figures">
+        <div><dt>adhérentes et adhérents</dt><dd>12 314</dd></div>
+        <div><dt>collaborateurs</dt><dd>24</dd></div>
+        <div><dt>membres élus</dt><dd>16</dd></div>
+        <div><dt>ans d’existence</dt><dd>102</dd></div>
+        <div><dt>territoires en gestion</dt><dd>5</dd></div>
+      </dl>
+      <p class="home-figures-note">Chiffres publiés sur le site actuel, année non précisée. <SmartLink href="la-federation/chiffres-cles/">Voir les chiffres clés</SmartLink></p>
     </div>
   </section>
 
-  <section class="home-magazine" aria-labelledby="magazine-title">
-    <div class="container home-magazine-layout">
-      <div>
-        <h2 id="magazine-title">Le Chasseur Vendéen</h2>
-        <p>La revue fédérale partage la vie de la Fédération, ses actions de terrain et les informations utiles aux chasseurs.</p>
-        <p>Le dernier numéro et les archives seront ajoutés dès qu’ils seront disponibles.</p>
-        <div class="home-magazine-actions">
-          <button type="button" disabled>Consulter le dernier numéro</button>
-          <button type="button" disabled>Voir les archives</button>
-        </div>
-      </div>
-      <div class="home-magazine-panel">
-        <span>La revue fédérale</span>
-        <strong>Le Chasseur<br />Vendéen</strong>
-        <SmartLink href="la-federation/revue/">À propos de la revue</SmartLink>
-      </div>
-    </div>
+  <section class="container section home-feature" aria-labelledby="nature-title">
+    <article class="tile tile-photo">
+      <img src={imageUrl("/assets/photos/espaces-naturels.jpg")} alt="" width="908" height="418" loading="lazy" decoding="async" />
+      <SmartLink href="nature-et-biodiversite/agir-pour-environnement/"><span class="tile-label">Agir pour la nature</span></SmartLink>
+    </article>
+    <article class="tile tile-photo">
+      <img src={imageUrl("/assets/photos/centre-de-formation.jpg")} alt="" width="908" height="418" loading="lazy" decoding="async" />
+      <SmartLink href="la-federation/revue/"><span class="tile-label">Le Chasseur Vendéen</span></SmartLink>
+    </article>
   </section>
 
   <SocialPreviews />
@@ -177,83 +154,54 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
 </script>
 
 <style>
-  .home-hero { position: relative; isolation: isolate; overflow: hidden; background: #263d33; color: white; }
-  .home-hero-image { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
-  .home-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(25 46 37 / 94%) 0%, rgb(25 46 37 / 80%) 48%, rgb(25 46 37 / 46%) 100%); }
-  .home-hero-content { padding-block: clamp(3rem, 5vw, 5rem) 2.5rem; }
-  .home-hero h1 { max-width: 24ch; margin: 0; font-size: clamp(2rem, 3.2vw, 3.25rem); line-height: 1.12; }
-  .home-hero h1 span { display: block; }
-  .home-hero p { margin: 1rem 0 2.5rem; font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
-  .home-shortcuts { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; padding: 0; list-style: none; }
-  .home-shortcuts :global(a) { display: flex; flex-direction: column; justify-content: center; align-items: center; width: clamp(8.5rem, 12vw, 10.5rem); aspect-ratio: 1; padding: 1rem; border: 2px solid white; border-radius: 50%; background: #dcebee; color: #203c36; font-weight: 750; line-height: 1.25; text-align: center; text-decoration: none; }
-  .home-shortcuts li:nth-child(2) :global(a) { background: #f1e7d4; }
-  .home-shortcuts li:nth-child(3) :global(a) { background: #dce9df; }
-  .home-shortcuts li:nth-child(4) :global(a) { background: #f1e7d4; }
-  .home-shortcuts li:nth-child(5) :global(a) { background: #dcebee; }
-  .home-shortcuts :global(a:hover) { background: white; text-decoration: underline; }
-  .home-hero :global(:focus-visible) { outline-color: #ffe4aa; }
-  :global(.home-all-actions) { display: inline-flex; gap: .7rem; align-items: center; min-height: 44px; margin-top: 1.25rem; font-weight: 700; }
-  .home-latest { padding-block: clamp(3rem, 6vw, 5rem); }
-  .home-latest { background: white; }
-  .home-latest-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(16rem, .8fr); gap: 2.5rem; }
-  .home-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
-  .home-heading h2, .home-agenda h2, .home-figures h2, .home-feature h2, .home-magazine h2 { margin: 0; }
-  .home-heading > :global(a), .home-agenda :global(a), .home-figures :global(a), :global(.home-text-link) { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 700; }
-  .home-news-grid { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 1.25rem) / 2); gap: 1.25rem; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
-  .home-news-controls { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
-  .home-news-controls button, .home-magazine-actions button { min-height: 48px; padding: .6rem 1rem; border: 1px solid var(--prune); background: white; color: var(--prune); font: inherit; font-weight: 700; }
-  .home-news-controls button { cursor: pointer; }
-  .home-news-controls button:hover { background: var(--report); }
-  .home-magazine-actions button:disabled { border-color: #9aa59f; color: #4b5c53; background: #edf1ec; }
-  .home-magazine-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-  .home-news-card { position: relative; overflow: hidden; background: var(--paper); scroll-snap-align: start; }
-  .home-news-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-  .home-news-card div { padding: 1.25rem; }
-  .home-news-card p { margin: 0 0 .5rem; }
-  .home-news-card h3 { margin: 0; font-size: 1.3rem; }
-  .home-agenda { padding: 2rem; background: var(--report); }
-  .home-agenda p { margin-block: 1rem 2rem; }
-  .home-events { list-style: none; margin: 0; padding: 0; }
-  .home-events li { padding: 1rem 0; border-top: 1px solid var(--line); }
-  .home-events strong, .home-events span { display: block; }
-  .home-events time { color: #315d50; font-weight: 700; }
+  .home-hero { min-height: clamp(24rem, 46vw, 40rem); padding-bottom: clamp(3.5rem, 5.5vw, 5.5rem); }
+  .home-hero > img { object-position: 30% 30%; }
+  .home-shortcuts { position: relative; z-index: 3; display: grid; justify-items: center; gap: .5rem; margin-top: clamp(-4.5rem, -5vw, -3rem); }
+  .home-shortcuts ul { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(.75rem, 2.5vw, 2.25rem); margin: 0; padding: 0; list-style: none; }
+  .home-shortcuts ul :global(a) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; width: clamp(8.25rem, 11vw, 9.75rem); aspect-ratio: 1; padding: 1rem; border-radius: 50%; background: var(--white); box-shadow: var(--shadow); color: var(--ocre-fonce); font-weight: 700; font-size: .9375rem; line-height: 1.2; text-align: center; text-decoration: none; }
+  .home-shortcuts ul :global(a:hover) { background: var(--sable-clair); text-decoration: underline; }
+  .home-shortcut-icon { display: block; width: 3rem; height: 3rem; background: var(--ocre); -webkit-mask: var(--icon) center / 160% no-repeat; mask: var(--icon) center / 160% no-repeat; }
+  .home-latest { display: grid; grid-template-columns: minmax(0, 2fr) minmax(16rem, .85fr); gap: clamp(2rem, 4vw, 3.5rem); }
+  .home-latest > * { min-width: 0; }
+  .home-latest .script-title { margin-bottom: 0; }
+  .home-latest .section-heading-row { margin-bottom: 1.5rem; }
+  .home-news-grid { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 1.5rem) / 2); gap: 1.5rem; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; padding: .25rem .5rem 1.25rem .25rem; }
+  .home-news-card { scroll-snap-align: start; }
+  .home-news-card h3 { margin: 0; font: 700 1.1rem/1.3 var(--serif); }
+  .home-news-card h3 :global(a) { text-decoration: none; }
+  .home-news-card h3 :global(a:hover) { text-decoration: underline; }
+  .home-news-card .news-date { margin: 0 0 .4rem; }
+  .home-news-controls { display: flex; gap: .75rem; }
+  .home-news-controls button { min-height: 44px; padding: .5rem 1rem; border: 2px solid var(--ocre); border-radius: .5rem; background: var(--white); color: var(--ocre-fonce); cursor: pointer; font: inherit; font-weight: 700; }
+  .home-news-controls button:hover { background: var(--sable-clair); }
+  .home-agenda { align-self: start; padding: 1.75rem 1.5rem 1.25rem; border-radius: .75rem; background: var(--sable-clair); box-shadow: var(--shadow); overflow: hidden; }
+  .home-agenda .rule-title { font-size: 1.35rem; margin-left: 0; }
+  .home-events { margin: 0; padding: 0; list-style: none; }
+  .home-events li { padding: .85rem 0; border-top: 1px solid rgb(107 84 24 / 30%); font-size: .9375rem; }
+  .home-events strong, .home-events span, .home-events :global(a) { display: block; }
+  .home-events time { color: var(--ocre-fonce); font-weight: 700; }
+  .home-events :global(a) { min-height: 32px; padding-top: .25rem; color: var(--vert); font-weight: 700; }
   .home-events-empty[hidden] { display: none; }
-  .home-figures { padding-block: clamp(3rem, 6vw, 5rem); background: var(--prune); color: white; }
-  .home-figures :global(:focus-visible), .home-magazine-panel :global(:focus-visible) { outline-color: #ffe4aa; }
-  .home-figures-layout { display: grid; gap: 2rem; }
-  .home-figures-values { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
-  .home-figure { padding-top: 1rem; border-top: 1px solid #aac6b4; }
-  .home-figure strong { display: block; font-size: clamp(2rem, 3.5vw, 3.5rem); line-height: 1; }
-  .home-figure p { margin: .5rem 0; font-size: 1.1rem; }
-  .home-figure :global(a) { font-size: .95rem; }
-  .home-feature, .home-magazine-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .home-feature { padding-block: clamp(3rem, 6vw, 5rem); }
-  .home-feature img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .home-feature p, .home-magazine p { margin-block: 1.25rem; }
-  .home-magazine { padding-block: clamp(3rem, 6vw, 5rem); background: #e7eee7; }
-  .home-magazine-layout { grid-template-columns: 1fr 1.2fr; }
-  .home-magazine-panel { display: flex; flex-direction: column; align-items: start; justify-content: space-between; min-height: 20rem; padding: clamp(2rem, 4vw, 3.5rem); background: #365b4a; color: white; }
-  .home-magazine-panel strong { font-family: Georgia, serif; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05; }
-  .home-magazine-panel :global(a) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
-  .home-partners { text-align: center; }
-  .home-partners p { margin-inline: auto; }
+  .home-figures { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .home-figures dd { font-size: clamp(2.2rem, 4.5vw, 3.6rem); }
+  .home-figures dt { font-size: 1rem; }
+  .home-figures-note { margin: 1.5rem auto 0; color: var(--muted); font-size: .875rem; text-align: center; }
+  .home-figures-note :global(a) { color: var(--vert); font-weight: 700; }
+  .home-feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
+  .home-feature .tile { min-height: clamp(12rem, 20vw, 17rem); }
   @media (max-width: 64rem) {
-    .home-latest-layout { grid-template-columns: 1fr; }
-    .home-figures-values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .home-agenda { padding: 1.5rem; }
-    .home-agenda p { margin-block: .75rem; }
+    .home-latest { grid-template-columns: 1fr; }
+    .home-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 44rem) {
-    .home-hero-content { padding-block: 3rem 2rem; }
-    .home-hero h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); }
-    .home-hero p { margin-bottom: 1.75rem; }
-    .home-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .home-shortcuts :global(a) { width: 100%; min-height: 4rem; aspect-ratio: auto; padding: .75rem; border-radius: .25rem; flex-direction: row; justify-content: space-between; gap: .5rem; text-align: left; }
-    .home-heading { align-items: start; flex-direction: column; }
+    .home-hero { padding-bottom: 0; }
+    .home-shortcuts { margin-top: 1.5rem; }
+    .home-shortcuts ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+    .home-shortcuts ul :global(a) { flex-direction: row; justify-content: flex-start; width: 100%; min-height: 4rem; aspect-ratio: auto; padding: .6rem .8rem; border-radius: .75rem; text-align: left; }
+    .home-shortcut-icon { flex: none; width: 2.25rem; height: 2.25rem; }
     .home-news-grid { grid-auto-columns: 88%; }
-    .home-figures-layout, .home-feature, .home-magazine-layout { grid-template-columns: 1fr; }
-    .home-figures-layout, .home-feature, .home-magazine-layout { gap: 2rem; }
-    .home-figures-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .home-magazine-panel { min-height: 16rem; }
+    .home-figures { grid-template-columns: 1fr 1fr; }
+    .home-figures div + div { border-top: 0; }
+    .home-feature { grid-template-columns: 1fr; }
   }
 </style>
