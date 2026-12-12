@@ -5,11 +5,11 @@ date: 2021-01-25
 category: "Chasse"
 summary: "Notre arrêté préfectoral du 27 novembre 2020 n'étant pas abrogé, les chasseurs peuvent pratiquer cette régulation pendant le couvre-feu."
 image:
-  src: "/assets/articles/precisions-sur-la-pratique-de-la-chasse-apres-le-couvre-feu/principale-1a0239b4.webp"
-  alt: "Précisions sur la pratique de la chasse après le couvre-feu"
+  src: "/assets/photos/commons/chevreuil.webp"
+  alt: "Chevreuil dans un sous-bois fleuri."
   decorative: false
-  width: 750
-  height: 541
+  width: 1600
+  height: 963
 documents: []
 archived: true
 ---

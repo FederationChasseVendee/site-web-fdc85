@@ -4,6 +4,12 @@ description: "Afin de protéger les semis de printemps, une période complément
 date: 2026-04-02
 category: "Alertes"
 summary: "Afin de protéger les semis de printemps, une période complémentaire de chasse du sanglier est mise en place du 1er avril au 31 mai (cadre national). ✔️ Les modalités de chasse Pendant cette période, la chasse du sanglier peut être…"
+image:
+  src: "/assets/photos/commons/sanglier.webp"
+  alt: "Sanglier dans une mare forestière."
+  decorative: false
+  width: 1600
+  height: 960
 documents: []
 expiresAt: 2026-07-31
 archived: true

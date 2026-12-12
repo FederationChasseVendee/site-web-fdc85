@@ -20,3 +20,8 @@ La Fédération conseille ses adhérents territoriaux et participe à des progra
 Les exploitants agricoles doivent également vérifier les règles applicables, notamment celles qui concernent le maintien des particularités topographiques.
 
 Les aides et conditions évoluent selon le territoire et le porteur de projet.
+
+<figure>
+  <img src="/assets/photos/commons/bocage-pleumeleuc.webp" alt="Parcelles agricoles bordées de haies, vues du ciel" width="1280" height="853" loading="lazy" decoding="async">
+  <figcaption>Le bocage de Pleumeleuc, en Ille-et-Vilaine.</figcaption>
+</figure>

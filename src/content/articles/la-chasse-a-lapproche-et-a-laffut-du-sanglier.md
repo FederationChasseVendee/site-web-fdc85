@@ -5,11 +5,11 @@ date: 2025-04-14
 category: "Chasse"
 summary: "Tout savoir sur la chasse à l’affût et à l’approche : dates, espèces concernées, règles de sécurité et conditions pour la saison 2024-2025."
 image:
-  src: "/assets/articles/la-chasse-a-lapproche-et-a-laffut-du-sanglier/principale-110c3c3a.webp"
-  alt: "La chasse à l'approche et à l'affût du sanglier"
+  src: "/assets/photos/commons/sanglier.webp"
+  alt: "Sanglier dans une mare forestière."
   decorative: false
-  width: 515
-  height: 304
+  width: 1600
+  height: 960
 documents: []
 archived: false
 ---

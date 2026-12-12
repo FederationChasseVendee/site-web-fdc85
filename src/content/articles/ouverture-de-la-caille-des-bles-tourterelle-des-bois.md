@@ -4,6 +4,12 @@ description: "🌾 Caille des blés L’ouverture de la chasse de la caille des 
 date: 2026-08-28
 category: "Alertes"
 summary: "🌾 Caille des blés L’ouverture de la chasse de la caille des blés aura lieu ce samedi 29 août 2026 à 8h00 👉 Pour cette saison, un prélèvement maximal de 15 cailles par chasseur et par jour est fixé. 📱 Chaque prélèvement doit…"
+image:
+  src: "/assets/photos/commons/caille-des-bles.webp"
+  alt: "Caille des blés debout dans les herbes."
+  decorative: false
+  width: 1280
+  height: 964
 documents: []
 expiresAt: 2026-08-30
 archived: true

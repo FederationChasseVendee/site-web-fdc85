@@ -4,6 +4,12 @@ description: "Un arrêté préfectoral relatif aux risques d’incendie est entr
 date: 2026-06-18
 category: "Alertes"
 summary: "Un arrêté préfectoral relatif aux risques d’incendie est entré en vigueur jusqu’au mardi 23 juin 08h00 Un courriel d’information détaillé sera adressé ce matin à l’ensemble des chasseurs vendéens afin de présenter les mesures…"
+image:
+  src: "/assets/photos/commons/foret-de-mervent.webp"
+  alt: "Photo d’illustration : la forêt de Mervent–Vouvant, au bord de la Mère."
+  decorative: false
+  width: 1280
+  height: 947
 documents: []
 expiresAt: 2026-10-16
 archived: false

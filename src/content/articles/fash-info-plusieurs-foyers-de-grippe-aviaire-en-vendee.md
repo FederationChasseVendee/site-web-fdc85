@@ -5,11 +5,11 @@ date: 2025-10-22
 category: "Alertes"
 summary: "La Direction Départementale de la Protection des Population nous informe que le Laboratoire de l’Environnement et de l’Alimentation de la Vendée a confirmé l’infection par un virus IA H5 Hautement Pathogène d’un élevage de canards…"
 image:
-  src: "/assets/articles/fash-info-plusieurs-foyers-de-grippe-aviaire-en-vendee/principale-e2392ffb.webp"
-  alt: "Fash Info - plusieurs foyers de grippe aviaire en Vendée !"
+  src: "/assets/photos/commons/colverts-en-vol.webp"
+  alt: "Photo d’illustration : canards colverts en vol au-dessus d’arbres givrés."
   decorative: false
-  width: 720
-  height: 503
+  width: 1600
+  height: 1355
 documents: []
 expiresAt: 2026-02-19
 archived: true
