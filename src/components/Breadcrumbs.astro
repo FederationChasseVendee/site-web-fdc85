@@ -1,6 +1,7 @@
 ---
 import { getTemplateEntries, titleForEntry } from "../lib/content";
 import { resolveUrl } from "../lib/urls";
+import site from "../content/site.json";
 
 interface Props {
   slug: string;
@@ -8,18 +9,32 @@ interface Props {
 }
 
 const { slug, title } = Astro.props;
-const segments = slug.split("/");
 const entries = await getTemplateEntries();
 const labels = new Map(entries.map((item) => [item.slug, titleForEntry(item)]));
+for (const { url, label } of site.navigation) labels.set(url.slice(0, -1), label);
 labels.set("actualites", "Actualités");
 labels.set("actualites/archives", "Archives");
-labels.set("mes-demarches", "Mes démarches");
 labels.set("mes-demarches/declarer-un-degat", "Déclarer un dégât");
 labels.set("mes-demarches/declarer-une-perte", "Déclarer une perte");
-const crumbs = segments.map((_, index) => {
-  const path = segments.slice(0, index + 1).join("/");
-  return { path, label: index === segments.length - 1 ? title : labels.get(path) ?? segments[index] };
-});
+const navigationParents: Record<string, string> = {
+  formations: "mes-demarches",
+  actualites: "communication-et-actualites",
+  "la-federation/revue": "communication-et-actualites",
+  "chasser-en-vendee/gestion-cynegetique": "gestion-des-territoires",
+  "chasser-en-vendee/recherche-animaux-blesses": "gestion-des-territoires",
+  "chasser-en-vendee/degats-causes-par-la-faune": "gestion-des-territoires",
+  "nature-et-biodiversite/plantations-bocageres": "gestion-des-territoires",
+  "nature-et-biodiversite/veille-sanitaire-et-maladies": "gestion-des-territoires",
+};
+const segments = slug.split("/");
+const paths = segments.map((_, index) => segments.slice(0, index + 1).join("/"));
+const parent = navigationParents[slug];
+const rootParent = navigationParents[segments[0]];
+const trail = parent ? [parent, slug] : rootParent ? [rootParent, ...paths] : paths;
+const crumbs = trail.map((path) => ({
+  path,
+  label: path === slug ? title : labels.get(path) ?? path.split("/").at(-1),
+}));
 ---
 
 <nav class="breadcrumbs container" aria-label="Fil d’Ariane">

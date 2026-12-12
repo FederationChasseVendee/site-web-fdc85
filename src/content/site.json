@@ -2,31 +2,35 @@
   "name": "Fédération Départementale des Chasseurs de la Vendée",
   "shortName": "FDC 85",
   "tagline": "Chasser, connaître et préserver la nature vendéenne",
-  "logo": "/assets/logo-fdc85.png",
+  "logo": "/assets/identite/logo-horizontal.svg",
   "navigation": [
-    {
-      "label": "Mes démarches",
-      "url": "mes-demarches/"
-    },
-    {
-      "label": "Devenir chasseur",
-      "url": "devenir-chasseur/"
-    },
-    {
-      "label": "Formations",
-      "url": "formations/"
-    },
-    {
-      "label": "Chasser en Vendée",
-      "url": "chasser-en-vendee/"
-    },
-    {
-      "label": "Nature et biodiversité",
-      "url": "nature-et-biodiversite/"
-    },
     {
       "label": "La Fédération",
       "url": "la-federation/"
+    },
+    {
+      "label": "Vos démarches",
+      "url": "mes-demarches/"
+    },
+    {
+      "label": "Toute la documentation",
+      "url": "ressources/"
+    },
+    {
+      "label": "La chasse en Vendée",
+      "url": "chasser-en-vendee/"
+    },
+    {
+      "label": "Communication & actualités",
+      "url": "communication-et-actualites/"
+    },
+    {
+      "label": "Vos territoires et leur gestion",
+      "url": "gestion-des-territoires/"
+    },
+    {
+      "label": "Biodiversité et environnement",
+      "url": "nature-et-biodiversite/"
     }
   ],
   "primaryActions": [

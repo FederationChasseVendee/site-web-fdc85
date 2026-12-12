@@ -3,6 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import PageHeader from "../components/PageHeader.astro";
 import ResourceLinks from "../components/ResourceLinks.astro";
 import SmartLink from "../components/SmartLink.astro";
+import { resolveUrl } from "../lib/urls";
 
 interface Props {
   entry: CollectionEntry<"trainings">;
@@ -11,41 +12,78 @@ interface Props {
 
 const { entry, slug } = Astro.props;
 const data = entry.data;
+const base = import.meta.env.BASE_URL;
 const formatDate = (value: Date) => new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(value);
+const icon = (name: string) => `--icon: url("${resolveUrl(`/assets/identite/logos/ICONES/${name}.svg`, base)}")`;
+const contactOnly = data.registrationUrl === "/contact/";
 ---
 
-<PageHeader {slug} title={data.title} intro={data.summary} />
-<div class="container content-layout training-layout">
-  <p class="status-message">Les tarifs, sessions et modalités pratiques peuvent évoluer. Consultez les informations de la Fédération indiquées ci-dessous avant votre inscription.</p>
-  <section class="key-facts" aria-label="Informations pratiques">
-    <dl>
-      <div><dt>Public</dt><dd>{data.audience}</dd></div>
-      <div><dt>Prérequis</dt><dd>{data.prerequisites}</dd></div>
-      <div><dt>Durée</dt><dd>{data.duration}</dd></div>
-      <div><dt>Lieu</dt><dd>{data.location}</dd></div>
-      <div><dt>Tarif</dt><dd>{data.price}</dd></div>
-    </dl>
-  </section>
-  <section class="prose">
-    <h2>Objectifs</h2>
-    <ul>{data.objectives.map((objective) => <li>{objective}</li>)}</ul>
-    <h2>Programme</h2>
-    <ol>{data.program.map((item) => <li>{item}</li>)}</ol>
-  </section>
-  <section id="inscription" aria-labelledby="training-dates">
-    <h2 id="training-dates">Prochaines dates</h2>
-    {data.dates.length > 0 ? (
-      <ul class="date-list">
-        {data.dates.map((item) => (
-          <li>
-            <time datetime={item.date.toISOString()}>{formatDate(item.date)}</time>
-            {item.endDate && <> au <time datetime={item.endDate.toISOString()}>{formatDate(item.endDate)}</time></>}
-            {item.note && <span>{item.note}</span>}
-          </li>
-        ))}
-      </ul>
-    ) : <p>{data.registrationUrl === "/contact/" ? "Aucune prochaine date n’est publiée ici. Contactez la Fédération pour connaître les prochaines sessions." : "Consultez la page officielle de la Fédération pour connaître les prochaines sessions et les modalités d’inscription."}</p>}
-    <SmartLink class="button button-dark" href={data.registrationUrl}>{data.registrationUrl === "/contact/" ? "Demander les modalités d’inscription" : "Consulter les modalités et les sessions"}</SmartLink>
-  </section>
+<PageHeader {slug} title={data.title} image={data.image} />
+<div class="container training">
+  <p class="training-summary">{data.summary}</p>
+
+  <div class="training-columns">
+    <section class="training-card" aria-labelledby="training-objectives">
+      <h2 id="training-objectives" class="rule-title rule-title-inset">Objectifs</h2>
+      <ul class="training-bullets">{data.objectives.map((objective) => <li>{objective}</li>)}</ul>
+      <h2 class="rule-title rule-title-inset">Programme</h2>
+      <ol class="training-program">{data.program.map((item) => <li>{item}</li>)}</ol>
+    </section>
+
+    <section id="inscription" class="training-facts" aria-labelledby="training-practical">
+      <h2 id="training-practical" class="script-title">Infos pratiques</h2>
+      <dl>
+        <div><dt><span class="fact-icon" style={icon("Calendrier")} aria-hidden="true"></span>Dates</dt>
+          <dd>
+            {data.dates.length > 0
+              ? data.dates.map((item) => (
+                <span class="fact-line">
+                  <time datetime={item.date.toISOString()}>{formatDate(item.date)}</time>
+                  {item.endDate && <> au <time datetime={item.endDate.toISOString()}>{formatDate(item.endDate)}</time></>}
+                  {item.note && <> — {item.note}</>}
+                </span>
+              ))
+              : contactOnly ? "Sur demande auprès de la Fédération" : "Voir les sessions sur la page d’inscription"}
+          </dd>
+        </div>
+        <div><dt><span class="fact-icon" style={icon("Localisation")} aria-hidden="true"></span>Lieu</dt><dd>{data.location}</dd></div>
+        <div><dt><span class="fact-icon" style={icon("Pendule")} aria-hidden="true"></span>Durée</dt><dd>{data.duration}</dd></div>
+        <div><dt><span class="fact-icon" style={icon("Avatar")} aria-hidden="true"></span>Public</dt><dd>{data.audience}</dd></div>
+        <div><dt><span class="fact-icon" style={icon("Coche")} aria-hidden="true"></span>Prérequis</dt><dd>{data.prerequisites}</dd></div>
+        <div><dt><span class="fact-icon" style={icon("Page")} aria-hidden="true"></span>Tarif</dt><dd>{data.price}</dd></div>
+      </dl>
+      <p class="training-note">Sessions et tarifs à confirmer avant l’inscription.</p>
+      <SmartLink class="button button-ocre" href={data.registrationUrl}>{contactOnly ? "Nous contacter" : "S’inscrire"}</SmartLink>
+    </section>
+  </div>
+
   <ResourceLinks title="Documents de la formation" items={data.documents} />
 </div>
+
+<style>
+  .training { display: grid; gap: 3rem; padding-block: 2.5rem 1rem; }
+  .training-summary { max-width: 62rem; margin: 0 auto; padding: 1.75rem 2rem; border-radius: .75rem; background: var(--sable-clair); box-shadow: var(--shadow); font-size: 1.0625rem; text-align: center; }
+  .training-columns { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .training-card { padding: 2rem 2rem 1.5rem; border: 2px solid var(--sable); border-radius: .75rem; overflow: hidden; }
+  .training-card .rule-title { font-size: 1.25rem; }
+  .training-card .rule-title + * { margin-top: 0; }
+  .training-bullets { display: grid; gap: .75rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+  .training-bullets li { position: relative; padding-left: 1.5rem; color: var(--ocre-fonce); font-weight: 700; text-transform: uppercase; font-size: .9375rem; line-height: 1.4; }
+  .training-bullets li::before { content: ""; position: absolute; top: .4em; left: 0; width: .6rem; height: .6rem; border-radius: 50%; background: var(--ocre); }
+  .training-program { display: grid; gap: .5rem; margin: 0; padding-left: 1.4rem; }
+  .training-program li::marker { color: var(--ocre-fonce); font-weight: 700; }
+  .training-facts .script-title { margin-bottom: 1rem; }
+  .training-facts dl { display: grid; gap: 1rem; margin: 0 0 1.25rem; }
+  .training-facts dl div { display: grid; grid-template-columns: 2.75rem 1fr; column-gap: .75rem; }
+  .training-facts dt { display: contents; color: var(--ocre-fonce); font-weight: 700; }
+  .training-facts dt .fact-icon { grid-row: span 2; }
+  .training-facts dd { grid-column: 2; margin: 0; }
+  .fact-icon { display: block; width: 2.75rem; height: 2.75rem; background: var(--ocre); -webkit-mask: var(--icon) center / 170% no-repeat; mask: var(--icon) center / 170% no-repeat; }
+  .fact-line { display: block; }
+  .training-note { color: var(--muted); font-size: .875rem; }
+  @media (max-width: 52rem) {
+    .training-columns { grid-template-columns: 1fr; }
+    .training-summary { padding: 1.25rem; text-align: left; }
+    .training-card { padding: 1.5rem 1.25rem 1rem; }
+  }
+</style>

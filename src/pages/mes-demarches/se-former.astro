@@ -19,7 +19,7 @@ const trainings = await getCollection("trainings");
         <li><SmartLink href={`${normalizeSlug(training.id)}/#inscription`}>{training.data.title}<span>Informations et inscription</span></SmartLink></li>
       ))}
     </ul>
-    <section class="prose">
+    <section class="prose" id="securite-decennale" tabindex="-1">
       <h2>Sécurité décennale</h2>
       <p>L’accès d’inscription conservé dans le site existant mène à un espace externe. Il ne permet pas de déduire les sessions actuellement disponibles.</p>
       <SmartLink class="button button-dark" href="https://fdc85-2.retriever-ea.fr/html/Connexion.aspx">Ouvrir l’accès d’inscription à la sécurité décennale</SmartLink>

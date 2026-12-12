@@ -19,7 +19,6 @@ const basePath = new URL(base, `${siteUrl.replace(/\/+$/, "")}/`).pathname;
 const legacyCanonicalRoot = "https://federationchassevendee.github.io/site-web/";
 const basePathPattern = base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const internalAttributePattern = new RegExp(`(?:href|src)="(${basePathPattern}[^"]*)"`, "g");
-const navigationLinkPattern = new RegExp(`href="(${basePathPattern}[^"#?]*)"`, "g");
 const distDirectory = "dist";
 const site = JSON.parse(readFileSync("src/content/site.json", "utf8"));
 const newsMigration = JSON.parse(readFileSync("docs/migration-actualites.json", "utf8"));
@@ -206,21 +205,28 @@ const mainHome = homeHtml.match(/<main id="contenu">([\s\S]*?)<\/main>/)?.[1];
 if (!mainHome || /02\s*51\s*47\s*80\s*90|tel:/.test(mainHome)) {
   throw new Error("Les coordonnées ne doivent pas apparaître dans le contenu principal de l’accueil.");
 }
+const socialPreviews = mainHome.match(/<section\b[^>]*aria-labelledby="social-title"[^>]*>[\s\S]*?<\/section>/)?.[0];
+if (!socialPreviews ||
+  /<(?:iframe|script|embed|object)\b|\s(?:src|srcset)="(?:https?:)?\/\//i.test(socialPreviews) ||
+  !socialPreviews.includes('href="https://www.facebook.com/chasse85"') ||
+  !/href="https:\/\/www\.youtube\.com\/(?:watch\?v=|channel\/)/.test(socialPreviews)) {
+  throw new Error("Le bloc social doit proposer des liens YouTube et Facebook sans intégration externe.");
+}
 if (homeHtml.indexOf('class="home-folders') > homeHtml.indexOf('class="section news-section')) {
   throw new Error("Les démarches doivent précéder les actualités.");
 }
+const proceduresHtml = readFileSync(join(distDirectory, "mes-demarches", "index.html"), "utf8");
+const proceduresMain = proceduresHtml.match(/<main id="contenu">([\s\S]*?)<\/main>/)?.[1];
 for (const procedure of procedures) {
-  for (const route of ["index.html", join("mes-demarches", "index.html")]) {
-    const html = readFileSync(join(distDirectory, route), "utf8");
-    if (!html.includes(`href="${base}${procedure.url}"`)) {
-      throw new Error(`Démarche absente de ${route} : ${procedure.title}`);
-    }
+  if (!proceduresMain?.includes(`href="${base}${procedure.url}"`)) {
+    throw new Error(`Démarche absente de Vos démarches : ${procedure.title}`);
   }
 }
 const beginnerHtml = readFileSync(join(distDirectory, "devenir-chasseur", "index.html"), "utf8");
-for (const procedure of procedures.slice(0, 2)) {
-  if (!beginnerHtml.includes(`href="${base}${procedure.url}"`)) {
-    throw new Error(`Le parcours Devenir chasseur doit rejoindre la démarche unique : ${procedure.title}`);
+const beginnerMain = beginnerHtml.match(/<main id="contenu">([\s\S]*?)<\/main>/)?.[1];
+for (const url of ["mes-demarches/passer-mon-permis/", "mes-demarches/valider-mon-permis/"]) {
+  if (!beginnerMain?.includes(`href="${base}${url}"`)) {
+    throw new Error(`Le parcours Devenir chasseur doit rejoindre la démarche unique : ${url}`);
   }
 }
 for (const route of ["mes-demarches/", "mes-demarches/se-former/", ...procedures.map(({ url }) => url)]) {
@@ -250,16 +256,39 @@ if (
   throw new Error("Le bouton Menu doit être présent et annoncer son état initial fermé.");
 }
 
-const expectedNavigation = site.navigation.map(({ url }) => `${base}${url}`);
 const navigationHtml = navigationBlocks[0][1];
-const links = [...navigationHtml.matchAll(navigationLinkPattern)].map((match) => match[1]);
-if (expectedNavigation.some((href) => !links.includes(href))) {
-  throw new Error("La navigation principale doit conserver toutes les rubriques configurées.");
+const menuLinks = [...navigationHtml.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
+const expectedNavigation = [
+  "la-federation/",
+  "mes-demarches/",
+  "ressources/",
+  "chasser-en-vendee/",
+  "communication-et-actualites/",
+  "gestion-des-territoires/",
+  "nature-et-biodiversite/",
+].map((url) => `${base}${url}`);
+const sections = navigationHtml.match(/<div class="menu-sections">([\s\S]*?)<\/div>/)?.[1] ?? "";
+const sectionLinks = [...sections.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
+if (sectionLinks.join() !== expectedNavigation.join()) {
+  throw new Error("Le menu doit suivre les sept rubriques du PDF Arborescence - 111226, dans l’ordre.");
 }
-for (const procedure of procedures) {
-  if (procedure.url === "mes-demarches/mon-espace/") continue;
-  if (!links.includes(`${base}${procedure.url}`)) {
-    throw new Error(`Démarche absente du menu complet : ${procedure.title}`);
+if (menuLinks.length > 18 || menuLinks.length !== new Set(menuLinks).size) {
+  throw new Error("Le menu doit rester limité aux rubriques et aux raccourcis prioritaires, sans doublons.");
+}
+for (const url of [
+  "mes-demarches/valider-mon-permis/",
+  "mes-demarches/passer-mon-permis/",
+  "formations/",
+  "mes-demarches/declarer-un-degat/",
+  "chasser-en-vendee/dates-de-chasse/",
+  "chasser-en-vendee/prevention-et-securite/",
+  "chasser-en-vendee/gestion-cynegetique/",
+  "actualites/",
+  "devenir-chasseur/",
+  "contact/",
+]) {
+  if (!menuLinks.includes(`${base}${url}`)) {
+    throw new Error(`Raccourci prioritaire absent du menu : ${url}`);
   }
 }
 const adherentLinkCount = navigationHtml.split(`href="${adherentPortal}"`).length - 1;
@@ -276,8 +305,8 @@ for (const url of [
   "mes-demarches/declarer-une-perte/permis/",
   "mes-demarches/declarer-une-perte/arme/",
 ]) {
-  if (!navigationHtml.includes(`href="${base}${url}"`)) {
-    throw new Error(`Sous-menu absent de la navigation complète : ${url}`);
+  if (!proceduresMain?.includes(`href="${base}${url}"`)) {
+    throw new Error(`Sous-choix absent de Vos démarches : ${url}`);
   }
 }
 

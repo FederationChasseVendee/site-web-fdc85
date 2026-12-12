@@ -4,7 +4,7 @@
 
 Cette première étape décide de ce que les visiteurs doivent pouvoir trouver et de la façon de les y conduire. Elle ne décide pas encore du graphisme ni du framework de la copie propre.
 
-**Recommandation : conserver les six entrées principales et regrouper toutes les actions dans « Mes démarches ».** Les autres rubriques servent à comprendre, découvrir et consulter ; elles renvoient aux démarches quand le visiteur est prêt à agir. L'accueil garde les accès rapides avant les actualités. Les personas servent à concevoir et tester les parcours ; le visiteur n'a pas à sélectionner un profil pour entrer.
+**Le menu provisoire reprend les sept rubriques du PDF « Arborescence - 111226 ».** Les actions restent dans « Vos démarches » ; les autres rubriques peuvent y renvoyer sans dupliquer les pages. L'accueil garde les accès rapides avant les actualités. Les personas servent à concevoir et tester les parcours ; le visiteur n'a pas à sélectionner un profil pour entrer.
 
 Pour comparer les directions visuelles, un [atelier interactif](propositions-visuelles.html) accompagne ce cadrage. Il présente douze nouvelles compositions, dont deux bandeaux d'accès rapides en grands ronds, et conserve la première série de dix pistes avec ses éventuels avis. Les retours des deux séries sont enregistrés séparément dans le navigateur et réunis dans l'export Markdown ; ils ne sont pas envoyés à un serveur. Il s'agit de maquettes de discussion, pas d'une identité validée.
 
@@ -24,12 +24,17 @@ Ouvrir l'atelier depuis la copie complète du dépôt : il charge ses fichiers C
 | Confirmé par la révision utilisateur | Regrouper toutes les démarches, y compris passer le permis et se former, et les séparer des rubriques de prise d'information. Conserver les huit entrées demandées, avec les sous-entrées dégâts et pertes. |
 | Confirmé par l'utilisateur | Conserver l'entrée « Se connecter à mon espace » avec un seul accès « Espace Adhérent ». Proposer aussi « Passer mon permis » et « Valider mon permis en Vendée » dans Devenir chasseur ; les liens peuvent apparaître à plusieurs endroits. |
 | Confirmé par l'utilisateur | Placer les coordonnées dans le pied de page et sur une page « Nous contacter », sans afficher le numéro de téléphone dans l'en-tête ou le contenu principal de l'accueil. |
+| Confirmé par l'utilisateur le 12 décembre 2026 | Appliquer la charte graphique fournie en privilégiant la simplicité et l'accessibilité ; présenter le rendu des changements de pages proposés par les nouvelles maquettes avant de les appliquer. |
+| Confirmé par l'utilisateur le 12 décembre 2026 | Retenir les propositions de structure des pages « La Fédération » et « Nos formations » ; les chiffres et les photographies des maquettes restent à vérifier. Les droits d'utilisation et de redistribution web de Century Gothic et Playlist Script sont confirmés. |
+| Confirmé par l'utilisateur le 12 décembre 2026 | Prendre le PDF « Arborescence - 111226 » comme référence du menu plutôt que la carte mentale ou le menu de la maquette d’accueil. Cette décision remplace la proposition initiale de six rubriques. |
+| À vérifier avant publication | Les droits des photographies figurant dans les maquettes et l'exactitude de la carte des secteurs. |
 | Confirmé par l'utilisateur le 19 novembre 2026 | Reprendre la structure du croquis fourni pour l'accueil, avec un hero inspiré de la FDC 41 et cinq accès : calendrier de la chasse, passer son permis, découvrir nos actions, gérer son territoire et formations. Les démarches restent accessibles depuis leur rubrique commune. |
 | Confirmé par l'utilisateur le 19 novembre 2026 | Rapprocher les couleurs du logo fourni ; afficher un carrousel d'actualités, un agenda en liste et les effectifs de salariés et de chasseurs, sans bloc d'alertes séparé. Prévoir l'accès au dernier numéro de la revue et à ses archives. |
 | Confirmé par l'utilisateur le 19 novembre 2026 | Reprendre les actualités de l'accueil du site actuel plutôt que la sélection d'anciennes alertes migrées. Le carrousel reprend les six publications visibles sur <https://chasseur-vendeen.fr/> lors de la consultation, avec leurs titres, dates et images disponibles, et renvoie vers les publications officielles. |
 | À maintenir | La sélection de l'accueil est un instantané statique du 19 novembre 2026, enregistré dans `src/content/home-news.json`, sans synchronisation automatique. Les articles migrés et leurs règles d'archivage restent conservés ; la présence d'une publication datée ne confirme pas que ses modalités réglementaires sont encore en vigueur. Les droits des images restent à vérifier avant publication. |
 | Confirmé par l'utilisateur le 19 novembre 2026 | Avant les partenaires, afficher un aperçu de la dernière vidéo de la chaîne <https://www.youtube.com/channel/UCC6nzlcPK5KrdXBN8A2vgpw>. Après vérification du code Facebook fourni, l'utilisateur choisit un simple lien vers la page Facebook, la publication étant signalée indisponible sans connexion. |
-| Vérifié le 19 novembre 2026 | Le [flux public de la chaîne YouTube](https://www.youtube.com/feeds/videos.xml?channel_id=UCC6nzlcPK5KrdXBN8A2vgpw) donne « Rapport d’activités 2025–2026 – Fédération des Chasseurs de la Vendée », publiée le 13 avril 2026, comme dernière vidéo. L'aperçu utilise une vignette locale ; le lecteur sans lecture automatique est chargé uniquement au clic, sans mémoriser le choix. Il s'agit d'une sélection statique à actualiser lors d'une nouvelle publication, pas d'une synchronisation automatique. |
+| Mise en œuvre le 12 décembre 2026 | Le [flux public de la chaîne YouTube](https://www.youtube.com/feeds/videos.xml?channel_id=UCC6nzlcPK5KrdXBN8A2vgpw) fournit l’aperçu à chaque génération du site. L’accueil affiche cet aperçu sans clic, sans lecteur intégré ni appel du navigateur à YouTube. La lecture se fait sur YouTube. |
+| À vérifier | L’affichage de la dernière publication Facebook dépend d’un accès officiel permettant de lire les publications de la page. En attendant, seul le lien vers la page est affiché. |
 | Confirmé par l'utilisateur le 19 novembre 2026 | Reprendre sur l'accueil la même liste de partenaires que sur l'accueil actuel, avec un lien « Tous nos partenaires » vers la page existante. |
 | Vérifié le 19 novembre 2026 | L'accueil officiel présente les logos de la Fédération nationale des chasseurs, de la Fédération régionale des chasseurs des Pays de la Loire, de l'Office français de la biodiversité, puis un visuel commun Union européenne / Région Pays de la Loire. La barre tricolore qui suit est un séparateur et non un partenaire supplémentaire. Les logos sont servis localement. |
 | Confirmé par l'utilisateur le 19 novembre 2026 | Sur ordinateur, ajouter « Espace Adhérent » et « Valider mon permis » à l'en-tête ; retirer le lien Open-Meteo de cet emplacement. |
@@ -110,7 +115,23 @@ Le PDF est une image d'arborescence à huit entrées : **La Fédération**, **To
 
 Les détails du PDF ne prouvent pas qu'une prestation ou une formation est actuellement disponible. Les éléments absents du dépôt doivent être confirmés avant intégration.
 
-## 5. Navigation recommandée
+## 5. Navigation provisoire
+
+| Rubrique du PDF | Contenu et parcours repris | À vérifier ou compléter |
+| --- | --- | --- |
+| La Fédération | Présentation, élus, équipe, espaces naturels, publications officielles et partenaires. « Nous contacter » reste un lien commun. | Présentation du siège et du centre de formation ; éventuelles offres de recrutement. |
+| Vos démarches | Les huit entrées et leurs sous-choix ; catalogue et fiches de formation, accès à la sécurité décennale ; un seul Espace Adhérent. « Devenir chasseur » reste un raccourci vers le carrefour qui renvoie aux deux démarches du permis. | Correspondance de tous les intitulés de formation du PDF avec le catalogue et l’offre en cours. |
+| Toute la documentation | Arrêtés, réglementation, schéma de gestion, formulaires, tutoriels, recettes, foire aux questions, glossaire et annuaire. | Vérifier les guides et modèles documentaires à compléter. |
+| La chasse en Vendée | Calendrier, réglementation, sécurité, modes de chasse, recherche d’un territoire et associations. | Bilan de saison dédié et carte ou bourse aux territoires à vérifier. |
+| Communication & actualités | Actualités, communiqués déjà publiés, agenda, chaîne YouTube et revue. | Newsletter et couverture des archives de presse à vérifier. |
+| Vos territoires et leur gestion | Schéma et plans de gestion, plantations bocagères, suivi sanitaire, recherche du gibier blessé et informations sur les dégâts. | Vérifier les services et documents de gestion ou d’aménagement encore à rapprocher du PDF. |
+| Biodiversité et environnement | Actions, projets, sites gérés, fiches faune et milieux, animations et partenaires. | Vérifier les fiches de sites non reprises et les projets nommés dans le PDF, dont Life Palustris. |
+
+Les pages existantes gardent leur adresse et les redirections sont conservées. Le menu reprend les destinations documentées, sans lien fictif pour les sujets à compléter.
+
+Le menu compact sépare les sept rubriques des accès rapides. Chaque rubrique s’ouvre par son seul intitulé. Les autres liens et les huit démarches restent disponibles sur leurs pages de rubrique.
+
+### Proposition initiale — remplacée pour le menu
 
 ### Menu principal
 

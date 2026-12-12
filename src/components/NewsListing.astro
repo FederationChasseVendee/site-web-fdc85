@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import Breadcrumbs from "./Breadcrumbs.astro";
+import PageHeader from "./PageHeader.astro";
 import NewsCard from "./NewsCard.astro";
 import SmartLink from "./SmartLink.astro";
 
@@ -22,16 +22,13 @@ const root = archived ? "actualites/archives/" : "actualites/";
 const pageUrl = (number: number) => number === 1 ? root : `${root}page/${number}/`;
 ---
 
-<Breadcrumbs slug={archived ? "actualites/archives" : "actualites"} {title} />
-<header class="listing-header">
-  <div class="container">
-    <h1>{title}</h1>
-    <p>{intro}</p>
-    <SmartLink class="button button-outline" href={archived ? "actualites/" : "actualites/archives/"}>
-      {archived ? "Voir les actualités" : "Consulter les archives"}
-    </SmartLink>
-  </div>
-</header>
+<PageHeader slug={archived ? "actualites/archives" : "actualites"} {title} />
+<div class="container listing-header">
+  <p class="page-lead">{intro}</p>
+  <SmartLink class="more-link" href={archived ? "actualites/" : "actualites/archives/"}>
+    {archived ? "Voir les actualités" : "Consulter les archives"}
+  </SmartLink>
+</div>
 
 <div class="container news-listing">
   {articles.length > 0 ? (

@@ -1,68 +1,58 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import test from "node:test";
-import vm from "node:vm";
-import ts from "typescript";
+import { getYouTubePreview } from "../src/lib/youtube-preview.mjs";
 
-const source = readFileSync(new URL("../src/components/SocialPreviews.astro", import.meta.url), "utf8");
-const script = source.match(/<script>([\s\S]*?)<\/script>/)[1];
-const javascript = ts.transpile(script, { target: ts.ScriptTarget.ES2022 });
+const channel = "https://www.youtube.com/channel/UCC6nzlcPK5KrdXBN8A2vgpw";
+const feedUrl = "https://www.youtube.com/feeds/videos.xml?channel_id=UCC6nzlcPK5KrdXBN8A2vgpw";
+const thumbnailUrl = "https://i.ytimg.com/vi/newest00001/hqdefault.jpg";
+const feed = `<?xml version="1.0"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+  <entry>
+    <yt:videoId>older000001</yt:videoId><title>Ancienne vidéo</title>
+    <published>2026-01-01T09:00:00Z</published><updated>2026-11-02T09:00:00Z</updated>
+  </entry>
+  <entry>
+    <yt:videoId>newest00001</yt:videoId><title>Forêt &amp; biodiversité</title>
+    <published>2026-10-02T14:30:00Z</published>
+  </entry>
+</feed>`;
 
-function setup() {
-  const button = () => ({
-    hidden: true,
-    focused: false,
-    handlers: {},
-    addEventListener(event, handler) { this.handlers[event] = handler; },
-    focus() { this.focused = true; },
+test("sélectionne la dernière publication et sert sa vignette sans URL tierce", async () => {
+  const jpeg = Uint8Array.of(0xff, 0xd8, 0xff, 0xd9);
+  const calls = [];
+  const preview = await getYouTubePreview(channel, async (url) => {
+    calls.push(url);
+    return url === feedUrl ? new Response(feed) : new Response(jpeg, { headers: { "content-type": "image/jpeg" } });
   });
-  const load = button();
-  const close = button();
-  const thumbnail = { hidden: false };
-  const iframe = { focused: false, focus() { this.focused = true; } };
-  const player = {
-    hidden: true,
-    children: [],
-    replaceChildren(...children) { this.children = children; },
-    querySelector() { return this.children[0] ?? null; },
-  };
-  const template = { content: { cloneNode() { return iframe; } } };
-  const elements = {
-    "[data-video-thumbnail]": thumbnail,
-    "[data-video-load]": load,
-    "[data-video-close]": close,
-    "[data-video-player]": player,
-    "[data-video-template]": template,
-  };
-  const preview = { querySelector(selector) { return elements[selector] ?? null; } };
-  vm.runInNewContext(javascript, { document: { querySelector() { return preview; } } });
-  return { load, close, thumbnail, player, iframe };
-}
-
-test("le lecteur externe reste absent tant que le visiteur ne l'active pas", () => {
-  const { load, close, thumbnail, player } = setup();
-  assert.equal(load.hidden, false);
-  assert.equal(close.hidden, true);
-  assert.equal(thumbnail.hidden, false);
-  assert.equal(player.hidden, true);
-  assert.equal(player.children.length, 0);
+  assert.deepEqual(calls, [feedUrl, thumbnailUrl]);
+  assert.deepEqual(preview, {
+    title: "Forêt & biodiversité",
+    published: "2026-10-02T14:30:00Z",
+    href: "https://www.youtube.com/watch?v=newest00001",
+    thumbnail: `data:image/jpeg;base64,${Buffer.from(jpeg).toString("base64")}`,
+  });
 });
 
-test("ouvrir puis fermer le lecteur retire la vidéo et restaure le focus", () => {
-  const { load, close, thumbnail, player, iframe } = setup();
-  load.handlers.click();
-  assert.equal(player.children.length, 1);
-  assert.equal(player.hidden, false);
-  assert.equal(thumbnail.hidden, true);
-  assert.equal(close.hidden, false);
-  assert.equal(iframe.focused, true);
+test("ne présente pas une publication plus ancienne si le flux n’est pas fiable", async (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const invalidFeed = feed.replace("2026-10-02T14:30:00Z", "unknown");
+  for (const response of [new Response(invalidFeed), new Response(null, { status: 503 })]) {
+    const calls = [];
+    assert.equal(await getYouTubePreview(channel, async (url) => {
+      calls.push(url);
+      return response;
+    }), null);
+    assert.deepEqual(calls, [feedUrl]);
+  }
+  assert.equal(warn.mock.callCount(), 2);
+});
 
-  close.handlers.click();
-  assert.equal(player.children.length, 0);
-  assert.equal(player.hidden, true);
-  assert.equal(thumbnail.hidden, false);
-  assert.equal(close.hidden, true);
-  assert.equal(load.focused, true);
-  load.handlers.click();
-  assert.equal(player.children.length, 1);
+test("garde le lien de la vidéo vérifiée si la vignette ne peut pas être servie", async (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const preview = await getYouTubePreview(channel, async (url) =>
+    url === feedUrl ? new Response(feed) : new Response("<html>Indisponible</html>"),
+  );
+  assert.equal(preview.href, "https://www.youtube.com/watch?v=newest00001");
+  assert.equal(preview.thumbnail, null);
+  assert.equal(warn.mock.callCount(), 1);
 });

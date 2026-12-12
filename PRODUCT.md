@@ -26,6 +26,8 @@ La refonte doit partir des besoins des visiteurs, et non de l'organisation inter
 
 L'utilisateur demande de regrouper toutes les démarches dans « Mes démarches », pour les distinguer du reste du site consacré à la prise d'information. Les mêmes liens peuvent aussi être proposés dans les rubriques d'information, sans dupliquer les pages : « Devenir chasseur » doit notamment donner accès à « Passer mon permis » et « Valider mon permis en Vendée ».
 
+Le 12 décembre 2026, l’utilisateur choisit le PDF fourni « Arborescence - 111226 » comme référence du menu, plutôt que la carte mentale ou le menu de la maquette d’accueil. Le menu provisoire reprend ses sept rubriques, regroupe les formations dans « Vos démarches » et conserve les parcours et adresses existants. Les sujets sans contenu vérifié restent à compléter avant publication.
+
 ## Operating Context
 
 Le dépôt contient déjà un site Astro statique, du contenu migré de WordPress, des ressources documentaires, des annuaires et des liens vers des services externes.
@@ -52,12 +54,13 @@ Conserver l'identité de l'organisme : Fédération Départementale des Chasseur
 
 La cliente apprécie l'accueil de <https://fdc41.com/>, en particulier la succession accès rapides puis actualités. Cette référence porte sur la hiérarchie de l'accueil ; elle ne constitue pas une demande de copie graphique.
 
-La piste 8 `v2-folders` est la direction de travail initiale. Le 19 novembre 2026, l’utilisateur demande une palette rapprochée du logo fourni (verts, bleu et brun), ainsi que la composition d’accueil issue de son croquis. Cette direction reste provisoire : la cliente n’a pas validé l’identité visuelle et `DESIGN.md` ne doit pas encore être créé.
+La piste 8 `v2-folders` est la direction de travail initiale. Le 19 novembre 2026, l’utilisateur demande une palette rapprochée du logo fourni (verts, bleu et brun), ainsi que la composition d’accueil issue de son croquis. Le 12 décembre 2026, il fournit la charte graphique et demande de l'appliquer avec une lecture confortable et une navigation simple. Après présentation des maquettes, il retient les changements de structure des pages « La Fédération » et « Nos formations » ; leurs chiffres et photographies restent à vérifier. Ne pas en déduire une validation globale par la cliente.
 
 ## Evidence on Hand
 
 - Brief utilisateur et confirmation de la conservation des services externes.
 - PDF fourni « Mon premier tableau » : proposition d'arborescence, pas décision validée.
+- PDF fourni « Arborescence - 111226 » : référence du menu choisie par l’utilisateur le 12 décembre 2026.
 - `src/content/` : contenu existant à auditer avant réutilisation.
 - `src/content/site.json` : identité et paramètres actuels, à revérifier avant publication.
 - `docs/migration-wordpress.md` et `docs/migration-actualites.md` : inventaires historiques, pas arborescence cible.
@@ -77,4 +80,4 @@ Prévoir une navigation explicite, un vocabulaire courant, une lecture confortab
 
 Le socle actuel vise WCAG 2.2 AA. La refonte doit préserver cette ambition ; les contrôles automatiques ne constituent pas une certification.
 
-La demande du 1 novembre 2026 confirme pour l’implémentation provisoire un bouton « Menu » avec symbole burger qui ouvre la navigation complète, y compris ses sous-rubriques, sur ordinateur comme sur mobile. L’ouverture et la fermeture doivent être explicites, utilisables au clavier (dont Échap), au toucher et au zoom ; cette décision de comportement ne vaut pas validation de la direction visuelle par la cliente.
+Le bouton « Menu » ouvre les sept rubriques et les raccourcis prioritaires sur ordinateur et mobile. Le 12 décembre 2026, l’utilisateur demande que le menu tienne sans défilement sur un écran d’ordinateur courant ; les sous-rubriques restent accessibles depuis leur page de rubrique. L’ouverture et la fermeture doivent être explicites et utilisables au clavier (dont Échap), au toucher et au zoom.

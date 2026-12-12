@@ -37,12 +37,12 @@ export function resolvePublicUrl(url, base) {
 }
 
 export const procedures = [
-  { title: "Passer mon permis", url: "mes-demarches/passer-mon-permis/", text: "Préparer l’examen et accéder à l’inscription.", group: "permit" },
   { title: "Valider mon permis", url: "mes-demarches/valider-mon-permis/", text: "Accéder au service de validation.", group: "permit" },
   { title: "Se former", url: "mes-demarches/se-former/", text: "Choisir une formation et trouver son inscription.", group: "permit" },
-  { title: "Déclarer mes prélèvements", url: "mes-demarches/declarer-mes-prelevements/", text: "Carnet numérique et documents de suivi.", group: "report" },
-  { title: "Déclarer une arme", url: "mes-demarches/declarer-une-arme/", text: "Système d’information sur les armes (SIA).", group: "report" },
-  { title: "Déclarer un dégât", url: "mes-demarches/declarer-un-degat/", text: "Grand gibier ou autres dégâts — DECLADOM.", group: "report" },
+  { title: "Passer mon permis", url: "mes-demarches/passer-mon-permis/", text: "Préparer l’examen et accéder à l’inscription.", group: "permit" },
   { title: "Déclarer une perte", url: "mes-demarches/declarer-une-perte/", text: "Perte de mon permis ou perte d’une arme.", group: "report" },
+  { title: "Déclarer mes prélèvements", url: "mes-demarches/declarer-mes-prelevements/", text: "Carnet numérique et documents de suivi.", group: "report" },
   { title: "Se connecter à mon espace", url: "mes-demarches/mon-espace/", text: "Accès unique au portail RETRIEVER.", group: "space" },
+  { title: "Déclarer un dégât", url: "mes-demarches/declarer-un-degat/", text: "Grand gibier ou autres dégâts — DECLADOM.", group: "report" },
+  { title: "Déclarer une arme", url: "mes-demarches/declarer-une-arme/", text: "Système d’information sur les armes (SIA).", group: "report" },
 ];

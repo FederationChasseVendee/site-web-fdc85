@@ -18,7 +18,7 @@ Retirer l’édition et l’administration du site, mais préserver les contenus
 
 - Partir d'une action ou d'une question réelle du visiteur.
 - Distinguer « Passer mon permis », « Valider mon permis » et les formations des chasseurs déjà titulaires.
-- Regrouper toutes les démarches dans « Mes démarches », y compris passer le permis et se former. Les autres rubriques informent et renvoient aux mêmes pages de démarche, sans deuxième parcours d'inscription.
+- Suivre les sept rubriques du PDF « Arborescence - 111226 », pas le menu de la maquette d'accueil. Regrouper toutes les démarches dans « Vos démarches », y compris passer le permis et se former. Les autres rubriques informent et renvoient aux mêmes pages de démarche, sans deuxième parcours d'inscription.
 - Dans « Devenir chasseur », donner directement accès à « Passer mon permis » et « Valider mon permis en Vendée » : ce sont des liens vers les démarches existantes, pas des copies.
 - Proposer un seul accès « Espace Adhérent » pour les chasseurs, responsables de territoire et maîtres d’équipage, vers le portail RETRIEVER actuel ; ne pas proposer d’accès distinct maître d’équipage.
 - Conserver les huit entrées demandées et les distinctions dégâts grand gibier / DECLADOM et perte de permis / perte d'arme. Ne pas promettre une indemnisation ni inventer de procédure de déclaration ; vérifier les modalités officielles avant publication.
@@ -32,11 +32,13 @@ Retirer l’édition et l’administration du site, mais préserver les contenus
 
 Ne pas inventer de règles, de tarifs, de dates, de témoignages ni de services. Revérifier les informations saisonnières et les liens externes avant publication. Signaler ce qui est ancien, indisponible ou encore à confirmer.
 
-La moyenne d'âge élevée appelle une lecture confortable, des liens explicites, des cibles faciles à activer, un focus visible, un usage au clavier et un zoom sans perte d'information. Ne pas réserver les menus au survol. La demande explicite du 1 novembre 2026 autorise désormais le menu complet derrière le bouton « Menu » sur tous les écrans ; ses rubriques et sous-rubriques doivent rester accessibles au clavier, au toucher et au zoom.
+Écrire de façon concise : ne pas ajouter de texte explicatif, de répétitions ou de remplissage lorsqu'une information ou une action est déjà claire. Préserver les avertissements utiles et les informations nécessaires aux démarches.
+
+La moyenne d'âge élevée appelle une lecture confortable, pas une police surdimensionnée : conserver une hiérarchie équilibrée et assez d'informations visibles. Prévoir des liens explicites, des cibles faciles à activer, un focus visible, un usage au clavier et un zoom sans perte d'information. Le bouton « Menu » présente les rubriques et les raccourcis prioritaires sans défilement sur un écran d'ordinateur courant. Les sous-rubriques restent accessibles depuis les pages de rubrique, sans dépendre du survol.
 
 ## Direction visuelle
 
-Aucune direction artistique n'est encore validée. La référence FDC 41 concerne surtout l'ordre « accès rapides, puis actualités ». Ne pas copier son graphisme ni considérer les couleurs actuelles comme imposées.
+Appliquer la charte fournie et s'approcher des maquettes FDC 85 pour la composition et les composants, sans supposer leur validation globale par la cliente. Le skill local `.github/skills/identite-fdc85/SKILL.md` décrit les règles visuelles de travail. La référence FDC 41 concerne surtout l'ordre « accès rapides, puis actualités » ; ne pas copier son graphisme.
 
 La piste 8 est un choix de travail provisoire demandé par l’utilisateur, pas une identité validée par la cliente. Conserver l’atelier de comparaison ; ses autres variantes ne sont pas la direction de ce chantier. Établir la direction visuelle avec la cliente avant de créer `DESIGN.md`.
 

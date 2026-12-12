@@ -29,6 +29,7 @@ Le build exécute le contrôle Astro/TypeScript, génère toutes les pages et v�
 npm run test:visual
 npm run test:analytics
 npm run test:routes
+npm run test:social
 ```
 
 Les contrôles automatiques ne constituent pas une certification WCAG. Vérifier également la navigation clavier, le menu mobile, le zoom et les annonces avec un lecteur d’écran.
@@ -72,3 +73,9 @@ La configuration Umami existante est conservée dans `src/content/site.json > an
 Le site reste compatible avec le déploiement statique existant. Pour Cloudflare Pages : commande `npm run build`, sortie `dist`, Node.js 22.12 ou plus récent, `ASTRO_SITE=https://fdc85.maury.app` et `ASTRO_BASE_PATH=/`. Pour la compatibilité GitHub Pages par défaut : `https://federationchassevendee.github.io/site-web/`.
 
 Les previews de branche Cloudflare sont indépendantes de Pages CMS ; aucun workflow d’édition n’est requis. Le domaine et l’état réel du projet Cloudflare restent à vérifier dans le service de déploiement. Ne pas fusionner ni publier sans accord explicite.
+
+### Bloc YouTube et Facebook
+
+À chaque build, Astro consulte le flux public officiel de la chaîne YouTube et intègre le titre, la date, le lien et, si disponible, la vignette dans le HTML de l’accueil. Le navigateur n’appelle pas YouTube pour afficher l’aperçu. Si le flux est indisponible, le build signale le problème et la page renvoie vers la chaîne sans présenter d’ancienne vidéo comme la dernière.
+
+Un nouveau déploiement est nécessaire après une publication YouTube : aucun rafraîchissement du site déjà publié n’est programmé. Facebook reste un lien vers la page de la Fédération. Un aperçu automatique nécessiterait de vérifier un accès à la [Pages API de Meta](https://developers.facebook.com/documentation/pages-api) permettant de lire les publications de cette page (`pages_read_engagement` pour un accès en tant que page). Le jeton éventuel doit rester dans les secrets du service de build, hors du dépôt et du site généré.
