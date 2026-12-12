@@ -1,49 +1,47 @@
 ---
 import SmartLink from "./SmartLink.astro";
 import site from "../content/site.json";
-import { resolveUrl } from "../lib/urls";
+import { getYouTubePreview } from "../lib/youtube-preview.mjs";
 
-const video = {
-  id: "7puc4O5TkzQ",
-  title: "Rapport d’activités 2025–2026 – Fédération des Chasseurs de la Vendée",
-  date: "2026-04-13",
-  thumbnail: "/assets/social/rapport-activites-2025-2026.jpg",
-};
+const youtube = site.socialLinks.find((link) => link.label === "YouTube");
+const facebook = site.socialLinks.find((link) => link.label === "Facebook");
+if (!youtube || !facebook) throw new Error("Liens YouTube ou Facebook manquants.");
+
+const video = await getYouTubePreview(youtube.url);
+const dateFormatter = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "Europe/Paris" });
 ---
 
 <section class="container social-previews" aria-labelledby="social-title">
   <h2 id="social-title" class="script-title">Suivez la Fédération</h2>
   <div class="social-previews-layout">
-    <article aria-labelledby="youtube-title" data-video-preview>
-      <h3 id="youtube-title">Notre dernière vidéo</h3>
-      <div class="video-thumbnail" data-video-thumbnail>
-        <img src={resolveUrl(video.thumbnail, import.meta.env.BASE_URL)} alt="" width="480" height="360" loading="lazy" decoding="async" />
-        <button type="button" class="video-load" data-video-load aria-controls="youtube-player" hidden>Charger la vidéo YouTube</button>
-      </div>
-      <div class="video-player" id="youtube-player" data-video-player hidden></div>
-      <template data-video-template>
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0`}
-          title={video.title}
-          allow="encrypted-media; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen
-        ></iframe>
-      </template>
-      <button type="button" class="video-close" data-video-close hidden>Fermer le lecteur</button>
-      <p class="video-title">{video.title}</p>
-      <p class="video-date">Publiée le <time datetime={video.date}>13 avril 2026</time></p>
-      <p class="video-privacy">Le lecteur est chargé uniquement à votre demande. Son activation vous connecte à YouTube, qui peut utiliser des cookies.</p>
-      <SmartLink class="social-link" href={`https://www.youtube.com/watch?v=${video.id}`}>Voir sur YouTube</SmartLink>
+    <article aria-labelledby="youtube-title">
+      <h3 id="youtube-title">{video ? "Notre dernière vidéo" : "Sur YouTube"}</h3>
+      {video ? (
+        <>
+          {video.thumbnail && (
+            <div class="video-thumbnail">
+              <img src={video.thumbnail} alt="" width="480" height="360" loading="lazy" decoding="async" />
+            </div>
+          )}
+          <p class="video-title">{video.title}</p>
+          <p class="video-date">Publiée le <time datetime={video.published}>{dateFormatter.format(new Date(video.published))}</time></p>
+          <SmartLink class="social-link" href={video.href}>Voir la vidéo sur YouTube</SmartLink>
+        </>
+      ) : (
+        <>
+          <p>L’aperçu de la dernière vidéo est indisponible.</p>
+          <SmartLink class="social-link" href={youtube.url}>Voir la chaîne YouTube</SmartLink>
+        </>
+      )}
     </article>
     <div class="social-network-links">
       <h3>Sur Facebook</h3>
       <p>Retrouvez les publications de la Fédération sur sa page Facebook.</p>
-      <SmartLink class="social-facebook" href="https://www.facebook.com/chasse85">Voir la page Facebook</SmartLink>
+      <SmartLink class="social-facebook" href={facebook.url}>Voir la page Facebook</SmartLink>
       <div class="social-other-networks">
         <p>Retrouvez-nous aussi sur</p>
         <ul>
-          {site.socialLinks.filter((link) => link.label !== "Facebook").map((link) => (
+          {site.socialLinks.filter((link) => link !== facebook && (video || link !== youtube)).map((link) => (
             <li><SmartLink href={link.url}>{link.label === "YouTube" ? "Toutes nos vidéos YouTube" : link.label}</SmartLink></li>
           ))}
         </ul>
@@ -52,50 +50,14 @@ const video = {
   </div>
 </section>
 
-<script>
-  const preview = document.querySelector<HTMLElement>("[data-video-preview]");
-  if (preview) {
-    const thumbnail = preview.querySelector<HTMLElement>("[data-video-thumbnail]");
-    const load = preview.querySelector<HTMLButtonElement>("[data-video-load]");
-    const close = preview.querySelector<HTMLButtonElement>("[data-video-close]");
-    const player = preview.querySelector<HTMLElement>("[data-video-player]");
-    const template = preview.querySelector<HTMLTemplateElement>("[data-video-template]");
-    if (!thumbnail || !load || !close || !player || !template) {
-      throw new Error("Éléments requis pour l’aperçu YouTube introuvables.");
-    }
-
-    load.hidden = false;
-    load.addEventListener("click", () => {
-      player.replaceChildren(template.content.cloneNode(true));
-      thumbnail.hidden = true;
-      player.hidden = false;
-      close.hidden = false;
-      player.querySelector("iframe")?.focus();
-    });
-    close.addEventListener("click", () => {
-      player.replaceChildren();
-      player.hidden = true;
-      close.hidden = true;
-      thumbnail.hidden = false;
-      load.focus();
-    });
-  }
-</script>
-
 <style>
   .social-previews { padding-block: clamp(2.5rem, 5vw, 4rem); }
   .social-previews h3 { margin: 0 0 1rem; color: var(--ocre-fonce); font: 700 1rem/1.3 var(--sans); letter-spacing: .02em; text-transform: uppercase; }
   .social-previews-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
-  .video-thumbnail { position: relative; overflow: hidden; border-radius: .75rem; box-shadow: var(--shadow); }
-  .video-thumbnail img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-  .video-load { position: absolute; inset: auto 1rem 1rem; width: calc(100% - 2rem); }
-  .video-load, .video-close { min-height: 48px; padding: .7rem 1rem; border: 0; border-radius: .5rem; background: var(--ocre); color: var(--white); cursor: pointer; font: 700 1rem/1.3 var(--sans); }
-  .video-load:hover, .video-close:hover { text-decoration: underline; }
-  .video-close { margin-top: 1rem; }
-  .video-player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: .75rem; }
-  .video-title { margin: 1rem 0 .25rem; font-weight: 700; }
+  .video-thumbnail { overflow: hidden; border-radius: .75rem; box-shadow: var(--shadow); }
+  .video-thumbnail img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .video-title { margin: 1rem 0 .25rem; overflow-wrap: anywhere; font-weight: 700; }
   .video-date { margin: 0; color: var(--muted); font-size: .875rem; }
-  .video-privacy { color: var(--muted); font-size: .875rem; }
   :global(.social-link) { display: inline-flex; align-items: center; min-height: 44px; color: var(--ocre-fonce); font-weight: 700; }
   .social-network-links { align-self: start; padding: 1.75rem 1.5rem; border-radius: .75rem; background: var(--sable-clair); box-shadow: var(--shadow); }
   .social-network-links p { margin: 0 0 1rem; }
