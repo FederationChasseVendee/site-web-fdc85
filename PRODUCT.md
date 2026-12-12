@@ -26,6 +26,8 @@ La refonte doit partir des besoins des visiteurs, et non de l'organisation inter
 
 L'utilisateur demande de regrouper toutes les démarches dans « Mes démarches », pour les distinguer du reste du site consacré à la prise d'information. Les mêmes liens peuvent aussi être proposés dans les rubriques d'information, sans dupliquer les pages : « Devenir chasseur » doit notamment donner accès à « Passer mon permis » et « Valider mon permis en Vendée ».
 
+Le 12 décembre 2026, l’utilisateur choisit le PDF fourni « Arborescence - 111226 » comme référence du menu, plutôt que la carte mentale fournie. Il regroupe notamment les formations dans les démarches et distingue les territoires et la communication. L’adaptation conserve les parcours déjà confirmés ; la navigation actuelle doit encore être mise en conformité.
+
 ## Operating Context
 
 Le dépôt contient déjà un site Astro statique, du contenu migré de WordPress, des ressources documentaires, des annuaires et des liens vers des services externes.
@@ -58,6 +60,7 @@ La piste 8 `v2-folders` est la direction de travail initiale. Le 19 novembre 202
 
 - Brief utilisateur et confirmation de la conservation des services externes.
 - PDF fourni « Mon premier tableau » : proposition d'arborescence, pas décision validée.
+- PDF fourni « Arborescence - 111226 » : référence du menu choisie par l’utilisateur le 12 décembre 2026.
 - `src/content/` : contenu existant à auditer avant réutilisation.
 - `src/content/site.json` : identité et paramètres actuels, à revérifier avant publication.
 - `docs/migration-wordpress.md` et `docs/migration-actualites.md` : inventaires historiques, pas arborescence cible.
