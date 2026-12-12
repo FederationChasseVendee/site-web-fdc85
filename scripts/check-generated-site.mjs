@@ -53,6 +53,9 @@ for (const htmlFile of htmlFiles) {
   if (html.includes(retiredAdherentPortalDomain)) {
     throw new Error(`Ancien accès Espace Adhérent encore présent dans ${displayPath}.`);
   }
+  if (/\shref=["'](?:https?:)?\/\/(?:www\.)?(?:chasseur-vendeen|chasse85)\.fr(?=[:/?#"'])/i.test(html)) {
+    throw new Error(`Lien vers l’ancien site de la Fédération dans ${displayPath} : utiliser une destination locale.`);
+  }
   if (publicationWarningPatterns.some((pattern) => pattern.test(html))) {
     throw new Error(`Avertissement de chantier encore visible dans le site public généré : ${displayPath}.`);
   }

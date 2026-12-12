@@ -5,11 +5,12 @@ import SmartLink from "../components/SmartLink.astro";
 import SocialPreviews from "../components/SocialPreviews.astro";
 import HomePartners from "../components/HomePartners.astro";
 import FederationFigures from "../components/FederationFigures.astro";
-import latestNews from "../content/home-news.json";
-import { formatFrenchDate } from "../lib/news";
+import { normalizeSlug } from "../lib/content";
+import { formatFrenchDate, getArticlesByStatus } from "../lib/news";
 import { resolveUrl } from "../lib/urls";
 import { getUpcomingEvents } from "../lib/agenda";
 
+const latestNews = (await getArticlesByStatus(false)).slice(0, 6);
 const upcomingEvents = getUpcomingEvents([
   {
     date: new Date("2027-02-28"),
@@ -58,16 +59,16 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
     <div>
       <div class="section-heading-row">
         <h2 id="news-title" class="script-title">À la une…</h2>
-        <SmartLink class="more-link" href="https://chasseur-vendeen.fr/actualites/">Toutes les actualités</SmartLink>
+        <SmartLink class="more-link" href="actualites/">Toutes les actualités</SmartLink>
       </div>
       {latestNews.length > 0 ? (
         <div class="home-news-grid" id="home-news" role="region" tabindex="0" aria-label="Actualités à faire défiler">
-          {latestNews.map((article) => (
+          {latestNews.map(({ id, data: article }) => (
             <article class="news-card home-news-card">
-              {article.image && <img src={imageUrl(article.image)} alt="" loading="lazy" decoding="async" />}
+              {article.image && <img src={imageUrl(article.image.src)} alt="" loading="lazy" decoding="async" />}
               <div class="news-card-content">
-                <p class="news-date"><time datetime={article.date}>{formatFrenchDate(new Date(article.date))}</time></p>
-                <h3><SmartLink href={article.url}>{article.title}</SmartLink></h3>
+                <p class="news-date"><time datetime={article.date.toISOString()}>{formatFrenchDate(article.date)}</time></p>
+                <h3><SmartLink href={`${normalizeSlug(id)}/`}>{article.title}</SmartLink></h3>
               </div>
             </article>
           ))}

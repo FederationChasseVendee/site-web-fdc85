@@ -3,8 +3,6 @@ title: Dégâts de grand gibier
 description: Trouver le bon interlocuteur pour une démarche liée aux dégâts de grand gibier.
 intro: Les dégâts agricoles de grand gibier relèvent d’un dispositif spécifique. La procédure et l’éligibilité dépendent de votre situation.
 links:
-  - label: Lire les informations officielles sur les dégâts et l’indemnisation
-    url: https://chasseur-vendeen.fr/connaitre-la-reglementation/les-degats-causes-par-la-faune/
   - label: Contacter la Fédération pour connaître la procédure adaptée
     url: /contact/
   - label: Comprendre la prévention et le suivi des dégâts

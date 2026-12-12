@@ -20,7 +20,7 @@ documents:
   - label: Demande d’inscription Cerfa n° 10804*03
     url: https://www.formulaires.service-public.gouv.fr/gf/cerfa_10804.do
     type: Formulaire en ligne
-registrationUrl: https://chasseur-vendeen.fr/58035-2/
+registrationUrl: /contact/
 ---
 
 La Fédération annonce les prochaines sessions pour 2027. Consultez sa page officielle pour connaître les dates publiées et les modalités d’inscription à jour.

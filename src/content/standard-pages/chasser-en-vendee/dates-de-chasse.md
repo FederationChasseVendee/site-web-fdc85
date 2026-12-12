@@ -6,8 +6,6 @@ navigation:
   show: false
   order: 100
 links:
-  - label: Consulter la page officielle des dates
-    url: https://chasseur-vendeen.fr/connaitre-la-reglementation/les-dates-de-chasse/
   - label: Textes réglementaires
     url: /ressources/reglementation/
 ---

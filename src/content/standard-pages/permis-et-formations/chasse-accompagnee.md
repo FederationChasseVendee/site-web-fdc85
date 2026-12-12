@@ -6,8 +6,8 @@ navigation:
   show: false
   order: 100
 links:
-  - label: Démarches actualisées
-    url: https://chasse85.fr/je-veux-devenir-chasseur/chasser-accompagne/
+  - label: Contacter la Fédération au sujet de la chasse accompagnée
+    url: /contact/
   - label: Voir les formations
     url: /permis-et-formations/formations/
 ---

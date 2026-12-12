@@ -27,7 +27,7 @@ documents:
     url: /assets/documents/reglementation/memento-reglementation-esod.pdf
     type: PDF
     size: 1,4 Mo
-registrationUrl: https://chasseur-vendeen.fr/formation-piegeage/
+registrationUrl: /contact/
 ---
 
 La formation est dispensée par la FDC 85 avec l’Association départementale des piégeurs et déterreurs de Vendée. Consultez la page de la Fédération pour les prochaines dates et les modalités d’inscription publiées.

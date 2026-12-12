@@ -43,7 +43,7 @@ const contactOnly = data.registrationUrl === "/contact/";
                   {item.note && <> — {item.note}</>}
                 </span>
               ))
-              : contactOnly ? "Sur demande auprès de la Fédération" : "Voir les sessions sur la page d’inscription"}
+              : contactOnly ? "Contactez la Fédération pour connaître les prochaines sessions" : "Voir les sessions sur la page d’inscription"}
           </dd>
         </div>
         <div><dt><span class="fact-icon" style={icon("Localisation")} aria-hidden="true"></span>Lieu</dt><dd>{data.location}</dd></div>
@@ -53,7 +53,7 @@ const contactOnly = data.registrationUrl === "/contact/";
         <div><dt><span class="fact-icon" style={icon("Page")} aria-hidden="true"></span>Tarif</dt><dd>{data.price}</dd></div>
       </dl>
       <p class="training-note">Sessions et tarifs à confirmer avant l’inscription.</p>
-      <SmartLink class="button button-ocre" href={data.registrationUrl}>{contactOnly ? "Nous contacter" : "S’inscrire"}</SmartLink>
+      <SmartLink class="button button-ocre" href={data.registrationUrl}>{contactOnly ? "Se renseigner auprès de la Fédération" : "S’inscrire"}</SmartLink>
     </section>
   </div>
 
