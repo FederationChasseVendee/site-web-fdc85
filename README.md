@@ -39,8 +39,6 @@ Les collections typées dans `src/content.config.ts` conservent les 85 articles 
 
 Les composants partagés et les templates de lecture sont publics. Les contenus se modifient dans le dépôt par branche et pull request, sans éditeur sur le site.
 
-La priorité est de terminer le site avec ce mode de modification par l'utilisateur. L'édition directe par la Fédération et l'accompagnement à l'intelligence artificielle seront étudiés ensuite, sans choix de solution à ce stade.
-
 `src/lib/routes.mjs` associe les adresses historiques aux destinations principales de la refonte. Les templates et liens structurés utilisent ces adresses canoniques ; les anciennes URL génèrent une redirection HTML avec lien de secours et `noindex, follow`. Le plugin `src/lib/markdown-links.mjs`, exécuté avec le processeur officiel `@astrojs/markdown-remark`, adapte également les liens et médias Markdown historiques à la base de publication et aux adresses canoniques. Les trois anciennes URL à emoji sont générées par Astro pour fonctionner à la racine comme sous `/site-web/`. Articles, archives, documents publics et flux restent disponibles.
 
 La compacité équilibrée approuvée conserve les textes d’action à 18 px et les cibles d’au moins 44 px. Les contrôles sur 1280 × 800 placent tous les choix des dossiers au-dessus de la ligne de flottaison ; sur 1440 × 900, le bloc suivant commence dans le premier écran. Ces mesures portent sur la version de revue, pas sur toutes les tailles de fenêtre possibles.

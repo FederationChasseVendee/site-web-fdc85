@@ -32,8 +32,6 @@ Le dépôt contient déjà un site Astro statique, du contenu migré de WordPres
 
 Le futur site doit rester statique. L'utilisateur a confirmé que les inscriptions, validations et autres services externes sont conservés : le site explique puis oriente ; il ne remplace pas les services authentifiés.
 
-La priorité confirmée le 12 décembre 2026 est de terminer d'abord le site public, modifiable par l'utilisateur dans le dépôt. L'édition directe par la Fédération et son accompagnement à l'intelligence artificielle sont une étape ultérieure ; leur solution reste à définir.
-
 ## Capabilities and Constraints
 
 - Repartir d'un code propre lors de l'implémentation de la refonte.
