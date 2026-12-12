@@ -26,12 +26,16 @@ facebookPlugin.search = new URLSearchParams({
   <h2 id="social-title" class="script-title">Suivez la Fédération</h2>
   <div class="social-previews-layout">
     <article aria-labelledby="youtube-title">
-      <h3 id="youtube-title" tabindex="-1">{video ? "Notre dernière vidéo" : "Sur YouTube"}</h3>
+      <h3 id="youtube-title">{video ? "Notre dernière vidéo" : "Sur YouTube"}</h3>
       {video ? (
         <div class="video-player" data-social-embed="youtube">
           {video.thumbnail && (
             <img src={video.thumbnail} alt="" width="480" height="360" loading="lazy" decoding="async" />
           )}
+          <a class="button social-external" href={video.watchUrl} target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.5v13L14 8z" /></svg>
+            Voir la vidéo<span class="sr-only"> sur YouTube (nouvel onglet)</span>
+          </a>
           <template>
             <iframe
               src={video.embedUrl}
@@ -45,20 +49,13 @@ facebookPlugin.search = new URLSearchParams({
       ) : (
         <p>L’aperçu de la dernière vidéo est indisponible.</p>
       )}
-      {video && (
-        <div class="social-consent" data-privacy-media="youtube" hidden>
-          <p id="youtube-consent">En activant le lecteur, vous autorisez YouTube à charger la vidéo et à utiliser ses traceurs.</p>
-          <button type="button" class="button button-outline" aria-describedby="youtube-consent">Activer le lecteur YouTube</button>
-        </div>
-      )}
     </article>
     <article aria-labelledby="facebook-title">
-      <h3 id="facebook-title" tabindex="-1">Sur Facebook</h3>
+      <h3 id="facebook-title">Sur Facebook</h3>
       <div class="facebook-preview" data-social-embed="facebook" style={`--facebook-height: ${facebookHeight}px`}>
-        <div class="social-consent" data-privacy-media="facebook" hidden>
-          <p id="facebook-consent">En activant le module, vous autorisez Facebook à charger ses publications et à utiliser ses traceurs.</p>
-          <button type="button" class="button button-outline" aria-describedby="facebook-consent">Activer le module Facebook</button>
-        </div>
+        <a class="button social-external" href={facebook.url} target="_blank" rel="noopener noreferrer">
+          Voir sur Facebook<span class="sr-only"> (nouvel onglet)</span>
+        </a>
         <template>
           <iframe
             src={facebookPlugin.href}
@@ -123,15 +120,18 @@ facebookPlugin.search = new URLSearchParams({
   .social-previews h3 { margin: 0 0 1rem; color: var(--ocre-fonce); font: 700 1rem/1.3 var(--sans); letter-spacing: .02em; text-transform: uppercase; }
   .social-previews-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
   .social-previews-layout > article { display: grid; grid-template-rows: auto 1fr; }
-  .video-player { position: relative; align-self: center; width: 100%; aspect-ratio: 16 / 9; border-radius: .75rem; background: var(--sable-clair); box-shadow: var(--shadow); }
+  .video-player { position: relative; display: grid; place-items: center; align-self: center; width: 100%; aspect-ratio: 16 / 9; border-radius: .75rem; background: var(--sable-clair); box-shadow: var(--shadow); }
   .video-player img, .video-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: inherit; }
   .video-player img { object-fit: cover; }
   .facebook-preview { max-width: 500px; align-self: center; }
+  .facebook-preview:not([data-embed-enabled]) { display: grid; place-items: center; }
   .facebook-preview[data-embed-enabled] { min-height: var(--facebook-height); }
   .facebook-preview iframe { display: block; width: 100%; border: 0; }
-  .social-consent { margin-block: .75rem; }
-  .social-consent p { margin: 0 0 .5rem; }
-  .social-consent button { cursor: pointer; }
+  .social-external { position: relative; color: var(--white); font-family: var(--sans); text-transform: none; letter-spacing: normal; text-align: center; }
+  .video-player .social-external { background: #c00; }
+  .facebook-preview .social-external { background: #0860c9; }
+  .video-player .social-external:focus-visible { outline-color: var(--white); box-shadow: 0 0 0 8px #000; }
+  [data-embed-enabled] .social-external { display: none; }
   @media (max-width: 44rem) {
     .social-previews-layout { grid-template-columns: 1fr; }
   }

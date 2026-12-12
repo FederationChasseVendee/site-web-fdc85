@@ -77,6 +77,7 @@ export async function getYouTubePreview(channelUrl, request = fetch) {
   return {
     title: video.title.trim(),
     embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
+    watchUrl: `https://www.youtube.com/watch?v=${video.id}`,
     thumbnail,
   };
 }

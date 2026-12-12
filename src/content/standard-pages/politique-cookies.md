@@ -14,7 +14,7 @@ links:
 
 Vous pouvez tout accepter, tout refuser ou choisir les services à autoriser. Aucun de ces trois services ne se charge sans votre accord. Votre choix, y compris un refus, reste dans le stockage local de votre navigateur et est utilisé pendant 180 jours. Vous pouvez le modifier ou retirer votre accord à tout moment avec « Gérer mes choix de confidentialité » en pied de page.
 
-Les boutons « Activer le lecteur YouTube » et « Activer le module Facebook » autorisent uniquement le service indiqué, sans modifier vos autres choix.
+Sans accord pour le service concerné, les liens « Voir la vidéo » et « Voir sur Facebook » ouvrent le contenu sur la plateforme dans un nouvel onglet, sans modifier vos choix sur ce site.
 
 Sur mobile, l’invitation à installer le site apparaît au plus tôt 20 secondes après l’acceptation de tous les services. Si vous refusez l’installation, le navigateur mémorise ce refus pour ne plus vous la proposer. Ce refus reste sur votre appareil et ne modifie pas vos choix de confidentialité.
 

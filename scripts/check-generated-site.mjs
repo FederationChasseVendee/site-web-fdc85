@@ -263,11 +263,11 @@ const templates = [...(socialPreviews ?? "").matchAll(templatePattern)].map(([, 
 const activeSocialHtml = socialPreviews?.replace(templatePattern, "");
 if (!socialPreviews ||
   /<(?:iframe|script|embed|object)\b|\s(?:src|srcset)="(?:https?:)?\/\//i.test(activeSocialHtml) ||
-  /<time\b|href="https:\/\/www\.youtube\.com\/watch\?/.test(socialPreviews)) {
+  /<time\b/.test(socialPreviews)) {
   throw new Error("Le bloc social ne doit contenir ni lecteur actif ni date de publication dans le HTML initial.");
 }
 const socialLinks = activeSocialHtml.match(/<ul\b[^>]*aria-label="Réseaux sociaux"[^>]*>[\s\S]*?<\/ul>/)?.[0];
-const socialDestinations = [...activeSocialHtml.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href);
+const socialDestinations = [...(socialLinks ?? "").matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href);
 if (!socialLinks ||
   socialDestinations.length !== 3 ||
   !socialLinks.includes('href="https://www.facebook.com/chasse85"') ||
@@ -280,10 +280,17 @@ const youtubeTemplates = templates.filter((content) =>
 if (youtubeTemplates.length !== (hasPlayer ? 1 : 0)) {
   throw new Error("Le lecteur YouTube différé doit cibler une vidéo sans lecture automatique.");
 }
-const mediaControls = [...activeSocialHtml.matchAll(/<div\b[^>]*data-privacy-media="(youtube|facebook)"[^>]*\shidden\b[^>]*>[\s\S]*?<button\b[^>]*aria-describedby="\1-consent"/g)]
-  .map(([, service]) => service);
-if (mediaControls.join(",") !== (hasPlayer ? "youtube,facebook" : "facebook")) {
-  throw new Error("Chaque module social disponible doit proposer son propre bouton de consentement.");
+const videoId = youtubeTemplates[0]?.match(/\/embed\/([A-Za-z0-9_-]{11})"/)?.[1];
+const externalDestinations = [...activeSocialHtml.matchAll(/<a\b[^>]*class="[^"]*\bsocial-external\b[^"]*"[^>]*>/g)]
+  .map(([tag]) => tag.includes('target="_blank"') ? tag.match(/\bhref="([^"]+)"/)?.[1] : null);
+const expectedDestinations = [
+  ...(videoId ? [`https://www.youtube.com/watch?v=${videoId}`] : []),
+  "https://www.facebook.com/chasse85",
+];
+if (externalDestinations.length !== expectedDestinations.length ||
+  externalDestinations.some((href, index) => href !== expectedDestinations[index]) ||
+  /data-privacy-media|<button\b/.test(activeSocialHtml)) {
+  throw new Error("Les modules sociaux doivent ouvrir leur contenu dans un nouvel onglet sans bouton de consentement.");
 }
 const facebookSrc = templates
   .map((content) => content.match(/\bsrc="(https:\/\/www\.facebook\.com\/plugins\/page\.php\?[^"]+)"/)?.[1])
