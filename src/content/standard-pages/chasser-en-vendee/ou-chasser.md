@@ -17,4 +17,4 @@ Il n’existe pas de droit général à chasser sur un terrain. L’accord du d�
 
 La Fédération peut faciliter la mise en relation avec des associations ou responsables de territoires, sans garantir qu’une place soit disponible.
 
-Indiquez la zone souhaitée et le type de pratique afin que la Fédération puisse vous orienter.
+Si vous cherchez un territoire, indiquez la zone et le type de pratique souhaités. Si votre association souhaite accueillir des chasseurs, précisez ce que vous proposez : carte annuelle, carte à la journée ou invitation.

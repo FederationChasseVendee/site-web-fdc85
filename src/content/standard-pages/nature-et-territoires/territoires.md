@@ -6,12 +6,16 @@ navigation:
   show: false
   order: 100
 links:
+  - label: Réserve naturelle régionale de la Ferme de Choisy
+    url: /nature-et-biodiversite/territoires/ferme-de-choisy/
   - label: Lagune de Bouin
     url: /nature-et-territoires/lagune-de-bouin/
   - label: Borderie du Marais
     url: /nature-et-territoires/borderie-du-marais/
   - label: Marais de Lieu-Dieu
     url: /nature-et-territoires/marais-de-lieu-dieu/
+  - label: Espace naturel sensible des Rouchères
+    url: /nature-et-biodiversite/territoires/roucheres/
   - label: Territoires de Faune Sauvage
     url: /nature-et-territoires/territoires-de-faune-sauvage/
 ---

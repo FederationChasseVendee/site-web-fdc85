@@ -452,6 +452,32 @@ for (const url of [
   }
 }
 
+for (const [parent, children] of [
+  ["gestion-des-territoires/", [
+    "gestion-des-territoires/gerer-son-territoire/",
+    "gestion-des-territoires/amenager-son-territoire/",
+  ]],
+  ["nature-et-biodiversite/", ["nature-et-biodiversite/grands-projets/"]],
+  ["nature-et-biodiversite/grands-projets/", ["nature-et-biodiversite/grands-projets/life-palustris/"]],
+  ["nature-et-biodiversite/territoires/", [
+    "nature-et-biodiversite/territoires/ferme-de-choisy/",
+    "nature-et-biodiversite/territoires/roucheres/",
+  ]],
+  ["la-federation/", ["nature-et-biodiversite/territoires/"]],
+  ["chasser-en-vendee/", ["bilans-de-plan-de-chasse/"]],
+]) {
+  const main = readFileSync(targetFor(`${base}${parent}`), "utf8").match(mainContentPattern)?.[1];
+  for (const child of children) {
+    if (!main?.includes(`href="${base}${child}"`)) {
+      throw new Error(`Page /${child} inaccessible depuis le contenu de /${parent}.`);
+    }
+  }
+}
+
+if (!readFileSync(targetFor(`${base}gestion-des-territoires/gerer-son-territoire/`), "utf8").includes('id="terrains-publics"')) {
+  throw new Error("La section « Terrains publics » doit rester accessible depuis l’ancienne adresse « Les biens publics ».");
+}
+
 for (const [route, destination, formerRoute] of [
   ["mes-demarches/declarer-un-degat/", decladomPortal, "mes-demarches/declarer-un-degat/decladom/"],
   ["devenir-chasseur/", examPractice, "devenir-chasseur/entrainement-examen/"],

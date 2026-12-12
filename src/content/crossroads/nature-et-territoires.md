@@ -13,6 +13,9 @@ cards:
   - title: Nos espaces naturels
     text: Découvrir les propriétés et espaces valorisés.
     url: /nature-et-territoires/territoires/
+  - title: Nos grands projets
+    text: Découvrir les programmes pour les marais et le bocage vendéen.
+    url: /nature-et-biodiversite/grands-projets/
   - title: La faune
     text: Parcourir les fiches consacrées aux espèces.
     url: /nature-et-territoires/faune/

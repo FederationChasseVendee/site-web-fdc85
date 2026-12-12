@@ -10,6 +10,9 @@ cards:
   - title: Dates de chasse
     text: Consulter les périodes et les arrêtés en vigueur.
     url: /chasser-en-vendee/dates-de-chasse/
+  - title: Bilans de plan de chasse
+    text: Lire le bilan provisoire des prélèvements de la saison 2024–2025.
+    url: /bilans-de-plan-de-chasse/
   - title: Réglementation
     text: Connaître les règles applicables en Vendée.
     url: /chasser-en-vendee/reglementation/
