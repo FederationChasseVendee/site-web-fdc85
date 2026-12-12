@@ -1,5 +1,5 @@
 ---
-title: Page déplacée
-description: Cette ancienne adresse est conservée pour vous conduire vers le contenu à jour.
-destination: /ressources/recettes/
+title: Toute la documentation
+description: Retrouvez les documents publiés par la Fédération.
+destination: /ressources/
 ---
