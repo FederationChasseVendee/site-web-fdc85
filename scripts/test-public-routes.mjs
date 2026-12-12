@@ -20,12 +20,12 @@ test("les liens migrés respectent la base, les ancres et les paramètres", () =
     assert.equal(resolvePublicUrl("#inscription", base), "#inscription");
     assert.equal(resolvePublicUrl("https://example.org/#inscription", base), "https://example.org/#inscription");
     assert.equal(resolvePublicUrl("/formations/?destination=https://example.org/#inscription", base), `${base}formations/?destination=https://example.org/#inscription`);
-    const link = { href: "/chasser-en-vendee/validation-du-permis/" };
+    const link = { href: "/permis-et-formations/passer-son-permis/" };
     const image = { src: "/assets/articles/photo.webp", alt: "Une photo" };
     const external = { src: "//example.org/logo.svg" };
     const tree = { children: [{ properties: link }, { children: [{ properties: image }, { properties: external }] }] };
     rehypeLocalLinks({ base })(tree);
-    assert.equal(link.href, `${base}mes-demarches/valider-mon-permis/`);
+    assert.equal(link.href, `${base}mes-demarches/passer-mon-permis/`);
     assert.deepEqual(image, { src: `${base}assets/articles/photo.webp`, alt: "Une photo" });
     assert.equal(external.src, "//example.org/logo.svg");
   }
@@ -35,7 +35,6 @@ test("les anciennes pages rejoignent une seule destination principale", () => {
   const cases = {
     "permis-et-formations": "devenir-chasseur",
     "permis-et-formations/passer-son-permis": "mes-demarches/passer-mon-permis",
-    "chasser-en-vendee/validation-du-permis": "mes-demarches/valider-mon-permis",
     "permis-et-formations/devenir-chasseur": "devenir-chasseur/comprendre-le-parcours",
     "permis-et-formations/chasse-accompagnee": "devenir-chasseur/chasse-accompagnee",
     "permis-et-formations/formations": "formations",
@@ -51,5 +50,16 @@ test("les anciennes pages rejoignent une seule destination principale", () => {
   for (const [old, destination] of Object.entries(cases)) {
     assert.equal(canonicalSlug(old), destination);
     assert.equal(canonicalSlug(destination), destination, "Le routage doit être idempotent.");
+  }
+});
+
+test("la démarche de validation vise directement le portail de la Vendée", () => {
+  const validation = procedures.find(({ title }) => title === "Valider mon permis");
+  assert.ok(validation);
+  for (const base of ["/", "/preview/"]) {
+    assert.equal(
+      resolvePublicUrl(validation.url, base),
+      "https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85",
+    );
   }
 });

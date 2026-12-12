@@ -61,7 +61,7 @@ Les personas ci-dessous sont des **hypothèses de conception**, pas les résulta
 
 **Freins.** « Passer » et « valider » regroupés sous un même bouton ; un document caché dans une rubrique générique ; des noms comme RETRIEVER ou ChassAdapt sans explication ; des informations de saison ancienne qui ressemblent à celles en vigueur.
 
-**Parcours attendu.** Accueil ou Mes démarches → « Valider mon permis » → explication et pièces utiles → service officiel externe. Pour une inscription connue : Mes démarches → « Se former » → formation concernée → inscription. Pour choisir : Formations → fiche explicative → accès à la même démarche d'inscription.
+**Parcours attendu.** Accueil ou Mes démarches → « Valider mon permis » → service officiel externe, sans page intermédiaire (décision confirmée). Pour une inscription connue : Mes démarches → « Se former » → formation concernée → inscription. Pour choisir : Formations → fiche explicative → accès à la même démarche d'inscription.
 
 **Réussite.** Il identifie l'action correcte, comprend quand il quitte le site et trouve un contact s'il ne parvient pas à poursuivre.
 
@@ -73,7 +73,7 @@ Les personas ci-dessous sont des **hypothèses de conception**, pas les résulta
 
 **Freins.** Une liste de formations techniques sans point de départ ; des sigles ; une inscription proposée avant les conditions et le déroulement ; la confusion entre obtenir un permis et le valider.
 
-**Parcours attendu.** « Devenir chasseur » → comprendre le parcours → lien direct « Passer mon permis » → préparer l'examen → après réussite, lien direct « Valider mon permis en Vendée », puis « Où chasser ? ». Les deux liens sont aussi disponibles dans Mes démarches et mènent aux mêmes pages. Une personne déjà décidée accède directement à Passer mon permis sans lire tout le parcours de découverte.
+**Parcours attendu.** « Devenir chasseur » → comprendre le parcours → lien direct « Passer mon permis » → préparer l'examen → après réussite, lien direct « Valider mon permis en Vendée » vers le portail officiel, puis « Où chasser ? ». Les deux liens sont aussi disponibles dans Mes démarches et mènent aux mêmes destinations. Une personne déjà décidée accède directement à Passer mon permis sans lire tout le parcours de découverte.
 
 **Réussite.** Elle peut expliquer sa prochaine étape, les documents à préparer et l'interlocuteur à contacter. La chasse accompagnée est présentée comme un parcours distinct, pas comme une étape obligatoire pour tous.
 
@@ -159,7 +159,7 @@ Les huit entrées demandées restent visibles sur la page carrefour, dans l'ordr
 | Entrée | Sous-choix ou précision | Rôle de la page |
 | --- | --- | --- |
 | **Passer mon permis** | Inscription au permis. | Rappeler les conditions et les pièces utiles, puis donner l'accès à l'inscription. Les explications détaillées sur l'examen restent dans Devenir chasseur. |
-| **Valider mon permis** | Première validation ou renouvellement, selon les modalités officielles. | Expliquer quoi préparer puis ouvrir le service de validation. Ne pas confondre permis obtenu et validation. |
+| **Valider mon permis** | Première validation ou renouvellement, selon les modalités officielles. | Ouvrir directement le portail officiel de validation pour la Vendée. Ne pas confondre permis obtenu et validation. |
 | **Se former** | Choisir une formation pour s'inscrire. | Donner accès aux inscriptions et documents utiles ; renvoyer aux fiches de Formations pour comparer objectifs, publics et programmes. |
 | **Déclarer mes prélèvements** | Outil adapté au type de prélèvement. | Expliquer quel service utiliser, dont ChassAdapt lorsque pertinent, sans prétendre qu'il couvre tous les cas. |
 | **Déclarer une arme** | Système d'information sur les armes (SIA). | Guider vers les démarches officielles correspondantes ; ne pas assimiler toute démarche sur une arme à la seule création d'un compte. |
@@ -290,7 +290,7 @@ Cette table couvre les pages standard, index et formations repérées dans le d�
 
 | Destination principale proposée | Contenus du dépôt à récupérer ou à réunir | Décision de classement |
 | --- | --- | --- |
-| Mes démarches → Valider mon permis | `chasser-en-vendee/validation-du-permis` ; guide et lien de validation dans les documents. | Explication puis service externe. Lien « Valider mon permis en Vendée » également visible dans Devenir chasseur. |
+| Mes démarches → Valider mon permis | `chasser-en-vendee/validation-du-permis` ; guide et lien de validation dans les documents. | Lien direct vers le portail officiel, également proposé dans Devenir chasseur. Les anciennes adresses redirigent vers ce portail. |
 | Mes démarches → Se connecter à mon espace | `chasser-en-vendee/espace-adherent`. | Un seul accès « Espace Adhérent » pointe vers la page officielle de connexion RETRIEVER ; la page locale donne les instructions de connexion et renvoie vers la Fédération en cas de difficulté. |
 | Mes démarches → Espace adhérent / Déclarer mes prélèvements | Formulaires de plans de chasse, bilans, prélèvements, mutualisation, battue et documents de gestion. | Rattacher chaque opération au service réellement utilisé, sans ajouter automatiquement une neuvième entrée « Gérer mon territoire ». Les documents publics restent accessibles sans connexion ; les explications de gestion restent dans Chasser en Vendée. |
 | Mes démarches → Déclarer mes prélèvements | `nature-et-territoires/chassadapt` et documents associés. | Le carnet numérique sert une action ; il ne relève pas d'abord de la découverte de la nature. |
@@ -370,7 +370,7 @@ Présenter uniquement les libellés et l'arborescence, sans expliquer où clique
 
 | Consigne de test | Destination attendue |
 | --- | --- |
-| « Je veux renouveler ma validation pour la prochaine saison. » | Mes démarches → Valider mon permis ; Devenir chasseur → Valider mon permis en Vendée mène à la même page. |
+| « Je veux renouveler ma validation pour la prochaine saison. » | Mes démarches → Valider mon permis ; Devenir chasseur → Valider mon permis en Vendée mène au même portail. |
 | « Je n'ai jamais chassé et je veux comprendre comment se passe le permis. » | Devenir chasseur → Conditions et déroulement du permis. |
 | « J'ai décidé de passer le permis et je veux m'inscrire. » | Mes démarches → Passer mon permis ou Devenir chasseur → Passer mon permis : même page. |
 | « Je veux connaître le programme de la formation sécurité décennale. » | Formations → Sécurité décennale. |

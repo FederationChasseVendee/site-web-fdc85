@@ -14,8 +14,8 @@ cards:
     text: Connaître l’inscription, la formation et l’examen.
     url: /permis-et-formations/passer-son-permis/
   - title: Valider mon permis en Vendée
-    text: Après l’examen, accéder à la même démarche de validation que dans Mes démarches.
-    url: /mes-demarches/valider-mon-permis/
+    text: Accéder au service officiel de validation.
+    url: https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85
   - title: Chasse accompagnée
     text: Découvrir la pratique avec un parrain.
     url: /permis-et-formations/chasse-accompagnee/

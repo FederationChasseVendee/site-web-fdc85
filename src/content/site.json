@@ -36,7 +36,7 @@
   "primaryActions": [
     {
       "label": "Valider mon permis",
-      "url": "mes-demarches/valider-mon-permis/"
+      "url": "https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85"
     },
     {
       "label": "Nous contacter",

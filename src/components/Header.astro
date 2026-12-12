@@ -1,6 +1,7 @@
 ---
 import SiteMenu from "./SiteMenu.astro";
 import SmartLink from "./SmartLink.astro";
+import { permitValidationUrl } from "../lib/routes.mjs";
 import WeatherWidget from "./WeatherWidget.astro";
 import site from "../content/site.json";
 import { resolveUrl } from "../lib/urls";
@@ -21,7 +22,7 @@ const base = import.meta.env.BASE_URL;
       <WeatherWidget />
       <nav class="header-shortcuts" aria-label="Espace adhérent et permis">
         <SmartLink href="https://fdc85-2.retriever-ea.fr/html/Connexion.aspx">Espace Adhérent</SmartLink>
-        <SmartLink href="mes-demarches/valider-mon-permis/">Valider mon permis</SmartLink>
+        <SmartLink href={permitValidationUrl}>Valider mon permis</SmartLink>
       </nav>
     </div>
   </div>

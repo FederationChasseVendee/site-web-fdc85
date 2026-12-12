@@ -70,7 +70,7 @@ La piste 8 `v2-folders` est la direction de travail initiale. Le 19 novembre 202
 
 1. Permettre au visiteur de reconnaître son action sans connaître les termes internes de la Fédération.
 2. Distinguer obtenir le permis, valider le permis et se former.
-3. Expliquer un service externe avant de demander au visiteur de l'ouvrir.
+3. Expliquer un service externe si le parcours le nécessite. « Valider mon permis » ouvre directement le portail officiel pour la Vendée, sans page intermédiaire.
 4. Classer les documents par besoin plutôt que par format de fichier.
 5. Regrouper les démarches et distinguer leur accès des rubriques d'information et des actualités datées.
 
