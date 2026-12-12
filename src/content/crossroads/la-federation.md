@@ -3,7 +3,7 @@ title: La Fédération
 description: Missions, organisation et publications de la Fédération Départementale des Chasseurs de la Vendée.
 intro: Découvrez la Fédération, ses élus, son équipe et ses partenaires.
 hero:
-  src: /assets/photos/federation-chien-arret.jpg
+  src: /assets/photos/centre-de-formation.jpg
   decorative: true
 navigation:
   show: true

@@ -1,14 +1,17 @@
 import { resolvePublicUrl } from "./routes.mjs";
 
-/** @typedef {{type?: string, url?: string, children?: MarkdownNode[]}} MarkdownNode */
+/** @typedef {{properties?: Record<string, unknown>, children?: HtmlNode[]}} HtmlNode */
 
 /** @param {{base: string}} options */
-export function remarkLocalLinks({ base }) {
+export function rehypeLocalLinks({ base }) {
   const normalizedBase = `/${base.replace(/^\/+|\/+$/g, "")}/`.replace(/\/{2,}/g, "/");
-  /** @param {MarkdownNode} node */
+  /** @param {HtmlNode} node */
   function visit(node) {
-    if (node.url?.startsWith("/") && !node.url.startsWith("//")) {
-      node.url = resolvePublicUrl(node.url, normalizedBase);
+    for (const attr of ["href", "src"]) {
+      const value = node.properties?.[attr];
+      if (node.properties && typeof value === "string" && value.startsWith("/") && !value.startsWith("//")) {
+        node.properties[attr] = resolvePublicUrl(value, normalizedBase);
+      }
     }
     node.children?.forEach(visit);
   }

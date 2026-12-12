@@ -1,9 +1,9 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import PageHeader from "../components/PageHeader.astro";
+import RoutingTiles from "../components/RoutingTiles.astro";
 import SmartLink from "../components/SmartLink.astro";
 import { normalizeSlug } from "../lib/content";
-import { resolveUrl } from "../lib/urls";
 
 interface Props {
   entry: CollectionEntry<"indexes">;
@@ -18,13 +18,14 @@ interface IndexItem {
   address?: string;
   phone?: string;
   email?: string;
-  image?: { src: string };
 }
 
 const { entry, slug } = Astro.props;
 const { Content } = await render(entry);
 const data = entry.data;
+const ItemHeading = data.itemsHeading ? "h3" : "h2";
 const items: IndexItem[] = [];
+const trainingTiles = [];
 
 if (data.source === "articles") {
   const entries = await getCollection("articles", ({ data: article }) => !data.category || article.category === data.category);
@@ -35,9 +36,13 @@ if (data.source === "articles") {
   const entries = await getCollection("species", ({ data: species }) => !data.category || species.category === data.category);
   items.push(...entries.map((item) => ({ title: item.data.name, text: item.data.identification, meta: item.data.category, url: `${normalizeSlug(item.id)}/` })));
 } else if (data.source === "trainings") {
-  items.push(...(await getCollection("trainings"))
+  trainingTiles.push(...(await getCollection("trainings"))
     .sort((a, b) => a.data.title.localeCompare(b.data.title, "fr"))
-    .map((item) => ({ title: item.data.title, text: item.data.summary, meta: item.data.duration, url: `${normalizeSlug(item.id)}/`, image: item.data.image })));
+    .map(({ id, data: training }) => ({
+      title: training.title.replace(/^Formation (à la |à l’|au |aux |de |d’)?/i, "").replace(/^./, (letter) => letter.toLocaleUpperCase("fr")),
+      url: `${normalizeSlug(id)}/`,
+      image: training.image,
+    })));
 } else if (data.source === "documents") {
   const entries = await getCollection("documents", ({ data: document }) => !data.category || document.category === data.category);
   items.push(...entries.map((item) => ({
@@ -78,19 +83,12 @@ if (data.source === "articles") {
 {data.source === "trainings" ? (
   <div class="container section">
     <h2 class="script-title">Nos formations</h2>
-    <div class="card-grid training-grid">
-      {items.map((item) => (
-        <article class:list={["tile", item.image && "tile-photo"]}>
-          {item.image && <img src={resolveUrl(item.image.src, import.meta.env.BASE_URL)} alt="" width="640" height="480" loading="lazy" decoding="async" />}
-          <SmartLink href={item.url ?? ""}>
-            <span class="tile-label">
-              {item.title.replace(/^Formation (à la |à l’|au |aux |de |d’)?/i, "").replace(/^./, (letter) => letter.toLocaleUpperCase("fr"))}
-              <span class="tile-more" aria-hidden="true">Plus d’informations</span>
-            </span>
-          </SmartLink>
-        </article>
-      ))}
+    <div class="training-grid">
+      {trainingTiles.length > 0
+        ? <RoutingTiles label="Choisir une formation" links={trainingTiles} />
+        : <p class="empty-message">{data.emptyMessage}</p>}
     </div>
+    {entry.body?.trim() && <div class="prose training-links"><Content /></div>}
     {data.links.length > 0 && (
       <nav class="section-links training-links" aria-label="Autres ressources">
         {data.links.map((link) => <SmartLink href={link.url}>{link.label}</SmartLink>)}
@@ -99,35 +97,40 @@ if (data.source === "articles") {
   </div>
 ) : (
 <div class="container content-layout">
-  <article class="prose"><Content /></article>
-  {data.links.length > 0 && (
+  {entry.body?.trim() && <div class="prose"><Content /></div>}
+  {data.links.length > 0 && (data.linkDisplay === "tiles" ? (
+    <RoutingTiles label={`Dans la rubrique ${data.title}`} links={data.links.map(({ label, url }) => ({ title: label, url }))} />
+  ) : (
     <nav class="section-links" aria-label="Autres ressources">
       {data.links.map((link) => <SmartLink href={link.url}>{link.label}</SmartLink>)}
     </nav>
-  )}
+  ))}
   {items.length > 0 ? (
-    <div class:list={["index-items", data.display === "cards" && "card-grid"]}>
-      {items.map((item) => (
-        <article class="index-item">
-          {item.meta && <p class="eyebrow">{item.meta}</p>}
-          <h2>{item.url ? <SmartLink href={item.url}>{item.title}</SmartLink> : item.title}</h2>
-          <p>{item.text}</p>
-          {item.address && <p>{item.address}</p>}
-          {(item.phone || item.email) && (
-            <p class="directory-contacts">
-              {item.phone && <SmartLink href={`tel:${item.phone.replace(/[^\d+]/g, "")}`}>{item.phone}</SmartLink>}
-              {item.phone && item.email && <span aria-hidden="true"> · </span>}
-              {item.email && <SmartLink href={`mailto:${item.email}`}>{item.email}</SmartLink>}
-            </p>
-          )}
-        </article>
-      ))}
-    </div>
+    <section aria-labelledby={data.itemsHeading ? "index-items-heading" : undefined}>
+      {data.itemsHeading && <h2 class="rule-title" id="index-items-heading">{data.itemsHeading}</h2>}
+      <div class:list={["index-items", data.display === "cards" && "card-grid"]}>
+        {items.map((item) => (
+          <article class="index-item">
+            {item.meta && <p class="eyebrow">{item.meta}</p>}
+            <ItemHeading>{item.url ? <SmartLink href={item.url}>{item.title}</SmartLink> : item.title}</ItemHeading>
+            <p>{item.text}</p>
+            {item.address && <p>{item.address}</p>}
+            {(item.phone || item.email) && (
+              <p class="directory-contacts">
+                {item.phone && <SmartLink href={`tel:${item.phone.replace(/[^\d+]/g, "")}`}>{item.phone}</SmartLink>}
+                {item.phone && item.email && <span aria-hidden="true"> · </span>}
+                {item.email && <SmartLink href={`mailto:${item.email}`}>{item.email}</SmartLink>}
+              </p>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
   ) : <p class="empty-message">{data.emptyMessage}</p>}
 </div>
 )}
 
 <style>
-  .training-grid .tile { min-height: clamp(10rem, 16vw, 13rem); }
+  .training-grid :global(.tile) { min-height: clamp(10rem, 16vw, 13rem); }
   .training-links { margin-top: 2rem; }
 </style>

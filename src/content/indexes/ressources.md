@@ -8,6 +8,8 @@ navigation:
   order: 60
 source: documents
 display: list
+linkDisplay: tiles
+itemsHeading: Tous les documents
 links:
   - label: Arrêtés et réglementation
     url: /ressources/reglementation/
@@ -25,7 +27,5 @@ links:
     url: /ressources/glossaire/
   - label: Annuaire
     url: /ressources/annuaire/
-emptyMessage: Les documents seront ajoutés progressivement.
+emptyMessage: Aucun document n’est disponible.
 ---
-
-Les listes sont alimentées automatiquement à partir des documents disponibles.

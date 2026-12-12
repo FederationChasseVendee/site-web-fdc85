@@ -17,5 +17,3 @@ cta:
 ---
 
 La Fédération diffuse une revue auprès de ses lecteurs. Pour connaître les modalités d’abonnement, signaler un changement d’adresse ou demander un ancien numéro, contactez directement l’accueil.
-
-Les numéros destinés au téléchargement pourront être ajoutés à la collection de documents.

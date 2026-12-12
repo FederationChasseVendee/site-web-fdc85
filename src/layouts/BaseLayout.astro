@@ -39,6 +39,11 @@ const umami = getUmamiConfig(site.analytics);
     <meta name="theme-color" content="#0f573e" />
     <meta name="description" content={description} />
     {redirectTo && <meta name="robots" content="noindex, follow" />}
+    {redirectTo && <script is:inline define:vars={{ destination: redirectTo }}>
+      if (window.location.hash && !destination.includes("#")) {
+        window.location.replace(destination + window.location.hash);
+      }
+    </script>}
     {redirectTo && <meta http-equiv="refresh" content={`0; url=${redirectTo}`} />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/atom+xml" title={`Actualités — ${site.shortName}`} href={feed} />

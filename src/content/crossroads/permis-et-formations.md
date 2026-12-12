@@ -1,13 +1,13 @@
 ---
 title: Devenir chasseur
 description: Passer le permis de chasser et suivre une formation en Vendée.
-intro: Préparez l’examen, découvrez la chasse accompagnée ou développez vos connaissances.
+intro: Découvrez la chasse accompagnée, préparez le permis ou validez-le pour chasser en Vendée.
 navigation:
   show: true
   label: Devenir chasseur
   order: 30
 cards:
-  - title: Devenir chasseur
+  - title: Comprendre le parcours
     text: Comprendre les différentes voies pour commencer.
     url: /permis-et-formations/devenir-chasseur/
   - title: Passer mon permis
@@ -26,5 +26,3 @@ cards:
     text: Consulter le catalogue et les prochaines sessions.
     url: /permis-et-formations/formations/
 ---
-
-La Fédération prépare les candidats au permis et forme les chasseurs tout au long de leur pratique. Les liens d’inscription et de validation mènent aux mêmes pages que dans Mes démarches ; vous n’avez pas à suivre deux parcours.

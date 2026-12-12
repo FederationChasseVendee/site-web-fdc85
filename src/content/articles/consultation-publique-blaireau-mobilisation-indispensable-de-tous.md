@@ -35,10 +35,4 @@ Vous pouvez donner votre avis en **quelques minutes** , directement via le site 
 
 ➡️ **N’hésitez pas à participer et à encourager vos amis chasseurs à le faire aussi !**
 
-🔗 **Projet d’arrêté à consulter :**
-https://www.vendee.gouv.fr/Publications/Participation-du-public/Participation-du-public-en-cours/Arrete-prefectoral-autorisant-une-periode-complementaire-de-venerie-sous-terre-du-blaireau-en-2026
-
-📝 **Formulaire de participation (3 questions) :**
-https://enqueteur.vendee.equipement-agriculture.gouv.fr/index.php?r=survey/index&sid=836628&lang=fr
-
-👉 **C’est simple, rapide et essentiel. Merci pour votre engagement.**
+La consultation est close et le formulaire n’est plus accessible. [Retrouvez les consultations publiques sur le site de la Préfecture de la Vendée](https://www.vendee.gouv.fr/).
