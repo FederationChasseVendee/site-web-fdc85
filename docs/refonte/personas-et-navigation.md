@@ -129,6 +129,8 @@ Les pages existantes gardent leur adresse et les redirections sont conservées. 
 
 Le menu compact sépare les sept rubriques des accès rapides. Chaque rubrique s’ouvre par son seul intitulé. Les autres liens et les huit démarches restent disponibles sur leurs pages de rubrique.
 
+**Confirmé par l’utilisateur le 12 décembre 2026 :** ajouter un champ « Recherche » avec une loupe dans la barre de navigation, sans page dédiée. Les résultats renvoient vers les pages publiques existantes et permettent de trouver les références aux documents.
+
 ### Proposition initiale — remplacée pour le menu
 
 ### Menu principal

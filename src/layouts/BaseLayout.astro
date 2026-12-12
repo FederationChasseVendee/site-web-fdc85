@@ -12,6 +12,7 @@ interface Props {
   image?: string;
   contentType?: "website" | "article";
   publishedTime?: Date;
+  searchable?: boolean;
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   image,
   contentType = "website",
   publishedTime,
+  searchable = true,
 } = Astro.props;
 const pageTitle = title === "Accueil" ? `${site.shortName} — ${site.tagline}` : `${title} — ${site.shortName}`;
 const canonical = new URL(redirectTo ?? Astro.url.pathname, Astro.site);
@@ -70,7 +72,7 @@ const umamiWebsiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <Header />
-    <main id="contenu">
+    <main id="contenu" data-pagefind-body={searchable && !redirectTo ? "" : undefined}>
       <slot />
     </main>
     <Footer />
