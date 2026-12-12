@@ -8,8 +8,9 @@ image:
   src: "/assets/articles/je-participe-a-la-recolte-dailes/principale-7f45e959.webp"
   alt: "Je participe à la récolte d'ailes"
   decorative: false
-  width: 722
-  height: 1024
+  width: 1128
+  height: 1600
+imagePlacement: inline
 documents: []
 archived: true
 ---

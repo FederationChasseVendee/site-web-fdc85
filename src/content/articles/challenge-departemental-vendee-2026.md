@@ -4,6 +4,13 @@ description: "L’étape vendéenne du Challenge national des chasseurs de Franc
 date: 2026-10-06
 category: "Chasse"
 summary: "L’étape vendéenne du Challenge national des chasseurs de France était annoncée pour le 7 novembre 2026 à Sainte-Gemme-la-Plaine."
+image:
+  src: "/assets/articles/challenge-departemental-vendee-2026/couverture.webp"
+  alt: "Affiche du Challenge départemental 2026 des chasseurs de Vendée, le 7 novembre à Sainte-Gemme-la-Plaine."
+  decorative: false
+  width: 1132
+  height: 1600
+imagePlacement: inline
 expiresAt: 2026-11-08
 ---
 

@@ -241,6 +241,13 @@ for (const file of articleSources) {
     throw new Error(`Article absent du sitemap : ${url}`);
   }
 }
+const challengePage = readFileSync(join(distDirectory, canonicalSlug("challenge-departemental-vendee-2026"), "index.html"), "utf8");
+const challengePosterSrc = `${new URL(base, siteUrl).pathname}assets/articles/challenge-departemental-vendee-2026/couverture.webp`;
+const challengeArticle = challengePage.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? "";
+if (!challengeArticle.includes(`src="${challengePosterSrc}"`) ||
+  (challengePage.match(/<img\b[^>]*>/g) ?? []).filter((image) => image.includes(`src="${challengePosterSrc}"`)).length !== 1) {
+  throw new Error("L’affiche du Challenge doit apparaître une seule fois, dans le corps de l’article.");
+}
 if (sitemap.includes("📢") || sitemap.includes("🟢") || sitemap.includes("🕊")) {
   throw new Error("Les pages de redirection ne doivent pas être indexées dans le sitemap.");
 }

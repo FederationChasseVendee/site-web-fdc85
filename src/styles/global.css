@@ -224,6 +224,7 @@ p { max-width: 70ch; }
 .news-listing { padding-block: 2.5rem 4.5rem; }
 .news-card { min-width: 0; overflow: hidden; border-radius: .75rem; background: var(--white); box-shadow: var(--shadow); }
 .news-card > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.news-card-uncropped > img { object-fit: contain; background: var(--sable-clair); }
 .news-card-content { padding: 1.1rem 1.25rem 1.25rem; }
 .news-card-content h2 { margin: .25rem 0 .6rem; font-size: 1.15rem; }
 .news-card-content h2 a { text-decoration: none; }

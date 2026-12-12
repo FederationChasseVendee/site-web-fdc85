@@ -4,7 +4,7 @@ description: Un gallinacé terrestre au fort dimorphisme sexuel, associé aux pa
 category: Oiseau
 image:
   src: /assets/species/faisan-commun.webp
-  alt: Faisan commun mâle au plumage coloré
+  alt: Un faisan mâle au plumage coloré et une femelle au plumage brun
   decorative: false
 identification: >-
   Le coq faisan porte un plumage vivement coloré, une longue queue barrée et des caroncules rouges autour des yeux ; un collier blanc est présent chez de nombreux individus. La poule, plus petite, possède un plumage brun moucheté très discret. Le mâle pèse généralement de 1 à 1,5 kg.

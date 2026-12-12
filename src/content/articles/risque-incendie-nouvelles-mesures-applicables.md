@@ -4,12 +4,6 @@ description: "Un arrêté préfectoral relatif aux risques d’incendie est entr
 date: 2026-06-18
 category: "Alertes"
 summary: "Un arrêté préfectoral relatif aux risques d’incendie est entré en vigueur jusqu’au mardi 23 juin 08h00 Un courriel d’information détaillé sera adressé ce matin à l’ensemble des chasseurs vendéens afin de présenter les mesures…"
-image:
-  src: "/assets/articles/risque-incendie-nouvelles-mesures-applicables/principale-cb2a604e.webp"
-  alt: "RISQUE INCENDIE : NOUVELLES MESURES APPLICABLES"
-  decorative: false
-  width: 16
-  height: 16
 documents: []
 expiresAt: 2026-10-16
 archived: false

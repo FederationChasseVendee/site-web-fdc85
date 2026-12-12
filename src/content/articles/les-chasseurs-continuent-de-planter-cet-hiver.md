@@ -5,11 +5,11 @@ date: 2025-02-17
 category: "Environnement"
 summary: "La qualité des milieux naturels et la diversité biologique qui en dépend sont des éléments essentiels pour les chasseurs. Ces dernières décennies, le paysage rural et les milieux naturels se sont dégradés, notamment à cause des…"
 image:
-  src: "/assets/articles/les-chasseurs-continuent-de-planter-cet-hiver/principale-d23f6c4b.webp"
-  alt: "Les Chasseurs continuent de planter cet hiver"
+  src: "/assets/articles/les-chasseurs-continuent-de-planter-cet-hiver/20240221-101204-1024x577-e2b1639a.webp"
+  alt: "Participants en train de planter une haie."
   decorative: false
-  width: 204
-  height: 192
+  width: 1600
+  height: 901
 documents:
   - label: "Télécharger le communiqué de presse"
     url: "/assets/documents/actualites/les-chasseurs-continuent-de-planter-cet-hiver/cp-plantation-janv-2025.pdf"
@@ -21,7 +21,7 @@ La qualité des milieux naturels et la diversité biologique qui en dépend sont
 
 En tant qu’acteurs de terrain au plus proche des contraintes que subit notre environnement, les chasseurs travaillent tout au long de l’année à l’aménagement de leur territoire. Ces opérations de plantations et de boisements initiées après la tempête de 1999 par les chasseurs vendéens en sont la parfaite illustration.
 
-<img src="/assets/articles/les-chasseurs-continuent-de-planter-cet-hiver/20240221-101204-1024x577-e2b1639a.webp" alt="Illustration de l’article « Les Chasseurs continuent de planter cet hiver »" loading="lazy" decoding="async"> <img src="/assets/articles/les-chasseurs-continuent-de-planter-cet-hiver/20240221-101329-1024x577-1050d053.webp" alt="Illustration de l’article « Les Chasseurs continuent de planter cet hiver »" loading="lazy" decoding="async">
+<img src="/assets/articles/les-chasseurs-continuent-de-planter-cet-hiver/20240221-101329-1024x577-1050d053.webp" alt="Illustration de l’article « Les Chasseurs continuent de planter cet hiver »" loading="lazy" decoding="async">
 
 > **En 20 ans, 536 000 arbres et arbustes, financés par la Fédération des Chasseurs de Vendée, ont été plantés à l’occasion de 733 chantiers (soit 384 ha de boisements et 107 km de haies).**
 

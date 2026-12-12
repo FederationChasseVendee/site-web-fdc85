@@ -8,8 +8,9 @@ image:
   src: "/assets/articles/tous-vers-le-sia/principale-c8c9bd09.webp"
   alt: "Tous vers le SIA"
   decorative: false
-  width: 722
-  height: 1024
+  width: 875
+  height: 1241
+imagePlacement: inline
 documents: []
 expiresAt: 2023-10-24
 archived: true

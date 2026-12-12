@@ -8,8 +8,8 @@ image:
   src: "/assets/articles/votre-fdc-recrute-un-e-animateur-trice-en-cdd/principale-a90a97b5.webp"
   alt: "Votre FDC recrute un.e animateur.trice en CDD !"
   decorative: false
-  width: 1024
-  height: 576
+  width: 1600
+  height: 900
 documents: []
 archived: true
 ---

@@ -8,8 +8,8 @@ image:
   src: "/assets/articles/attention-au-faux-site-dinscription/principale-d8509b8c.webp"
   alt: "⚠️ Attention au faux site d’inscription au permis de chasser"
   decorative: false
-  width: 1024
-  height: 576
+  width: 1600
+  height: 900
 documents: []
 expiresAt: 2025-08-14
 archived: true

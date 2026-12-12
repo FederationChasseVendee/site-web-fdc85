@@ -4,7 +4,7 @@ description: Un limicole discret des marais, reconnaissable à son très long be
 category: Oiseau
 image:
   src: /assets/species/becassine-des-marais.webp
-  alt: Bécassine des marais posée dans une végétation basse
+  alt: Bécassine des marais au bord de l’eau, camouflée parmi les herbes
   decorative: false
 identification: >-
   La bécassine des marais possède un plumage brun rayé qui la camoufle dans la végétation, un ventre clair et un très long bec droit. Elle mesure environ 25 à 27 cm pour une envergure de 44 à 47 cm. Dérangée, elle jaillit brusquement et s’éloigne en vol rapide et zigzagant.

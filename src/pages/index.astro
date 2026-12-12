@@ -37,7 +37,7 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
 
 <BaseLayout title="Accueil" description="Les démarches, les formations et les informations de la Fédération Départementale des Chasseurs de la Vendée.">
   <section class="home-hero" aria-labelledby="home-title">
-    <img src={imageUrl("/assets/photos/accueil-lagune-de-bouin.webp")} alt="" width="1400" height="1050" fetchpriority="high" />
+    <img src={imageUrl("/assets/photos/accueil-lagune-de-bouin.webp")} alt="" width="2000" height="1500" fetchpriority="high" />
     <div class="container home-hero-inner">
       <h1 id="home-title" class="sr-only">Fédération Départementale des Chasseurs de la Vendée</h1>
       <nav class="home-shortcuts" aria-label="Accès rapides">
@@ -65,7 +65,7 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
       {latestNews.length > 0 ? (
         <div class="home-news-grid" id="home-news" role="region" tabindex="0" aria-label="Actualités à faire défiler">
           {latestNews.map(({ id, data: article }) => (
-            <article class="news-card home-news-card">
+            <article class:list={["news-card", "home-news-card", { "news-card-uncropped": article.imagePlacement === "inline" }]}>
               {article.image && <img src={imageUrl(article.image.src)} alt="" loading="lazy" decoding="async" />}
               <div class="news-card-content">
                 <p class="news-date"><time datetime={article.date.toISOString()}>{formatFrenchDate(article.date)}</time></p>
