@@ -3,10 +3,10 @@ title: Formations
 description: Catalogue des formations proposées par la Fédération des Chasseurs de la Vendée.
 intro: Découvrez les formations et leurs modalités d’inscription.
 hero:
-  src: /assets/photos/formation-salle-hd.webp
+  src: /assets/photos/formations-bandeau.jpg
   decorative: true
-  width: 2400
-  height: 1332
+  width: 1326
+  height: 736
 navigation:
   show: false
   order: 100
