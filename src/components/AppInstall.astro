@@ -1,0 +1,186 @@
+<section class="app-install" aria-labelledby="app-install-title" data-app-install hidden>
+  <h2 id="app-install-title">Installer l’application FDC 85</h2>
+  <p data-app-install-intro>Retrouvez le site depuis l’écran d’accueil de votre appareil.</p>
+  <p data-app-install-ios hidden>Dans Safari, touchez <strong>Partager</strong>, puis <strong>Sur l’écran d’accueil</strong>. Activez « Ouvrir comme app web » si l’option apparaît, puis touchez « Ajouter ».</p>
+  <div class="app-install-actions">
+    <button type="button" class="button button-primary" data-app-install-open hidden>Installer</button>
+    <button type="button" class="button button-outline" data-app-install-dismiss>Non merci</button>
+  </div>
+  <p data-app-install-error role="status"></p>
+</section>
+
+<script>
+  interface InstallPromptEvent extends Event {
+    prompt(): Promise<{ outcome: "accepted" | "dismissed" }>;
+  }
+
+  const panel = document.querySelector<HTMLElement>("[data-app-install]");
+  const privacy = document.querySelector<HTMLElement>("[data-privacy-panel]");
+  const install = panel?.querySelector<HTMLButtonElement>("[data-app-install-open]");
+  const dismiss = panel?.querySelector<HTMLButtonElement>("[data-app-install-dismiss]");
+  const intro = panel?.querySelector<HTMLElement>("[data-app-install-intro]");
+  const iosHelp = panel?.querySelector<HTMLElement>("[data-app-install-ios]");
+  const error = panel?.querySelector<HTMLElement>("[data-app-install-error]");
+  const device = navigator as Navigator & { standalone?: boolean; userAgentData?: { mobile: boolean } };
+  const ios = /iPhone|iPad|iPod/.test(device.userAgent)
+    || (/Macintosh/.test(device.userAgent) && device.maxTouchPoints > 1);
+  const mobile = ios || device.userAgentData?.mobile || /Android|Mobile/.test(device.userAgent);
+  const standalone = matchMedia("(display-mode: standalone)");
+
+  const delay = 20_000;
+  const refusalKey = "fdc85:app-install-refused";
+  const timeKey = "fdc85:app-install-remaining";
+
+  function wasRefused() {
+    try {
+      return localStorage.getItem(refusalKey) === "1" || sessionStorage.getItem(refusalKey) === "1";
+    } catch (cause) {
+      console.warn("Impossible de vérifier le refus de l’installation.", cause);
+      return true;
+    }
+  }
+
+  function remainingTime() {
+    try {
+      const value = Number(sessionStorage.getItem(timeKey) ?? delay);
+      return Number.isFinite(value) && value >= 0 && value <= delay ? value : delay;
+    } catch (cause) {
+      console.warn("Impossible de reprendre le délai d’installation.", cause);
+      return delay;
+    }
+  }
+
+  if (panel && privacy && install && dismiss && intro && iosHelp && error
+    && mobile && !standalone.matches && !device.standalone && !wasRefused()) {
+    let remaining = remainingTime();
+    let startedAt: number | undefined;
+    let timer: number | undefined;
+    let prompt: InstallPromptEvent | undefined;
+    let finished = false;
+    let installing = false;
+    let failed = false;
+    iosHelp.hidden = !ios;
+    intro.hidden = ios;
+
+    const render = () => {
+      install.hidden = !prompt;
+      panel.hidden = finished || installing || standalone.matches || document.hidden
+        || !privacy.hidden || remaining > 0 || !(ios || prompt || failed);
+    };
+
+    const pause = () => {
+      if (startedAt === undefined) return;
+      clearTimeout(timer);
+      remaining = Math.max(0, remaining - (performance.now() - startedAt));
+      startedAt = undefined;
+      try {
+        sessionStorage.setItem(timeKey, String(remaining));
+      } catch (cause) {
+        console.warn("Impossible de mémoriser le délai d’installation.", cause);
+      }
+    };
+
+    const resume = () => {
+      if (!finished && !document.hidden && remaining > 0 && startedAt === undefined) {
+        startedAt = performance.now();
+        timer = window.setTimeout(() => {
+          pause();
+          resume();
+        }, remaining);
+      }
+      render();
+    };
+
+    const finish = () => {
+      finished = true;
+      pause();
+      render();
+    };
+
+    const refuse = () => {
+      finish();
+      try {
+        localStorage.setItem(refusalKey, "1");
+      } catch (cause) {
+        console.warn("Impossible de mémoriser durablement le refus de l’installation.", cause);
+        try {
+          sessionStorage.setItem(refusalKey, "1");
+        } catch (sessionCause) {
+          console.warn("Impossible de mémoriser le refus pour cet onglet.", sessionCause);
+        }
+      }
+    };
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      if (finished || ios) return;
+      prompt = event as InstallPromptEvent;
+      render();
+    });
+    install.addEventListener("click", async () => {
+      if (!prompt || panel.hidden) return;
+      const request = prompt;
+      prompt = undefined;
+      installing = true;
+      render();
+      try {
+        const { outcome } = await request.prompt();
+        if (outcome === "dismissed") refuse();
+        else finish();
+      } catch (cause) {
+        console.warn("Impossible d’ouvrir l’installation de l’application.", cause);
+        failed = true;
+        error.textContent = "L’installation n’a pas pu s’ouvrir. Utilisez le menu de votre navigateur pour ajouter le site à l’écran d’accueil.";
+      } finally {
+        installing = false;
+        render();
+      }
+    });
+    dismiss.addEventListener("click", refuse);
+    window.addEventListener("appinstalled", finish);
+    standalone.addEventListener("change", render);
+    window.addEventListener("storage", (event) => {
+      if (event.key === refusalKey && event.newValue === "1") finish();
+    });
+    new MutationObserver(render).observe(privacy, { attributes: true, attributeFilter: ["hidden"] });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) pause();
+      resume();
+    });
+    window.addEventListener("pagehide", pause);
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) {
+        remaining = remainingTime();
+        if (wasRefused()) finish();
+        else resume();
+      }
+    });
+    resume();
+  }
+</script>
+
+<style>
+  .app-install {
+    position: fixed;
+    z-index: 14;
+    inset-inline: 0;
+    inset-block-end: max(.75rem, env(safe-area-inset-bottom));
+    width: min(30rem, calc(100% - 1.5rem));
+    max-block-size: 65dvh;
+    overflow-y: auto;
+    margin-inline: auto;
+    padding: 1rem;
+    border: 2px solid var(--sable);
+    border-radius: .75rem;
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  h2 { margin: 0; color: var(--vert); font-size: 1.125rem; }
+  p { margin: .5rem 0 0; }
+  p:empty { margin: 0; }
+  .app-install-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .75rem; }
+  .button { padding-inline: .8rem; font-family: inherit; text-transform: none; letter-spacing: normal; cursor: pointer; }
+  .button[hidden] { display: none; }
+</style>

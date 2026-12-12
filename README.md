@@ -61,6 +61,10 @@ Le site génère `sitemap.xml`, `robots.txt` et `feed.xml` sous la base configur
 
 Le site utilise Umami avec le Website ID public de `src/content/site.json > analytics.websiteId`. Le build vérifie que le script officiel reste dans un gabarit inerte avec `data-do-not-track="true"`. Il est chargé uniquement après accord. Les préférences sont conservées dans le navigateur pendant 180 jours et modifiables depuis le pied de page. Ne pas ajouter de clé API ou de secret. Faire confirmer les obligations de confidentialité applicables avant publication.
 
+## Installation sur mobile
+
+Le manifeste rend le site installable depuis un navigateur compatible, sur HTTPS. Après 20 secondes de consultation dans le même onglet, l’invitation utilise la boîte de dialogue du navigateur si elle est disponible ; sur iPhone et iPad, elle indique la marche à suivre dans Safari. Le panneau de confidentialité a la priorité, quel que soit le choix de confidentialité enregistré. L’application utilise le site en ligne : aucun mode hors connexion n’est prévu.
+
 ## Publication
 
 Pour Cloudflare Pages : commande `npm run build`, sortie `dist`, Node.js 22.12 ou plus récent. Sans variable d’environnement, le site est généré à la racine de `https://fdc85.maury.app`. `ASTRO_SITE` et `ASTRO_BASE_PATH` permettent de personnaliser ces valeurs si nécessaire. La règle 301 dans `public/_redirects` redirige les anciennes adresses préfixées vers la racine.

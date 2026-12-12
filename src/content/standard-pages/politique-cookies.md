@@ -16,6 +16,8 @@ Vous pouvez tout accepter, tout refuser ou choisir les services à autoriser. Au
 
 Les boutons « Activer le lecteur YouTube » et « Activer le module Facebook » autorisent uniquement le service indiqué, sans modifier vos autres choix.
 
+Sur mobile, le temps avant l’invitation à installer le site est conservé dans l’onglet. Si vous refusez l’installation, le navigateur mémorise ce refus pour ne plus vous la proposer. Ces informations restent sur votre appareil et ne modifient pas vos choix de confidentialité.
+
 ## Services facultatifs
 
 - **Umami Cloud** mesure la fréquentation du site. D’après sa [politique de confidentialité](https://umami.is/privacy), Umami traite notamment l’adresse IP pour fournir le service et calculer des identifiants de visite.
