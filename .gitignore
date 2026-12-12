@@ -1,5 +1,7 @@
 node_modules/
 dist/
 .astro/
+.impeccable/hook.cache.json
+.impeccable/critique/
 .DS_Store
 *.log

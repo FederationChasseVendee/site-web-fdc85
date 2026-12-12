@@ -63,7 +63,6 @@ La piste 8 `v2-folders` est la direction de travail initiale. Le 19 novembre 202
 - PDF fourni « Arborescence - 111226 » : référence du menu choisie par l’utilisateur le 12 décembre 2026.
 - `src/content/` : contenu existant à auditer avant réutilisation.
 - `src/content/site.json` : identité et paramètres actuels, à revérifier avant publication.
-- `docs/migration-wordpress.md` et `docs/migration-actualites.md` : inventaires historiques, pas arborescence cible.
 - Le cadrage proposé et ses sources figurent dans `docs/refonte/personas-et-navigation.md`.
 
 ## Product Principles

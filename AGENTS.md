@@ -4,7 +4,6 @@
 
 - Lire `PRODUCT.md` pour le périmètre et les contraintes confirmés.
 - Lire `docs/refonte/personas-et-navigation.md` pour les personas, les parcours, le regroupement des contenus et les propositions à valider.
-- Les documents de migration décrivent l'existant ; ils ne prescrivent pas le futur site.
 - Distinguer explicitement une décision confirmée, une proposition et un point à vérifier.
 - Actualiser ces documents lorsqu'une décision est validée. Ne pas créer une autorité concurrente.
 
@@ -40,12 +39,12 @@ La moyenne d'âge élevée appelle une lecture confortable, pas une police surdi
 
 ## Direction visuelle
 
-- Prendre le site public actuel comme référence. Avant de modifier une interface, lire `.github/skills/identite-fdc85/SKILL.md` et regarder la page existante la plus proche. Ne pas repartir de la piste `v2-folders`, des autres variantes de l'atelier ni du graphisme FDC 41.
+- Prendre le site public actuel comme référence. Avant de modifier une interface, lire `.github/skills/identite-fdc85/SKILL.md` et regarder la page existante la plus proche. Ne pas repartir des anciennes maquettes ni du graphisme FDC 41.
 - Réutiliser les jetons de `src/styles/global.css` et les composants ou modèles existants (`PageHeader`, `SmartLink`, carrefours, index et fiches). Ne pas recréer localement une palette, une typographie ou un style de composant équivalent. Si un nouveau motif doit servir à plusieurs pages, le définir une fois dans le système commun et documenter son usage dans le skill.
 - Préserver ce qui a rendu le site plus clair : une photo qui laisse lire les accès rapides dès l'arrivée, les actualités ensuite, et un menu où les rubriques et les raccourcis ne se mélangent pas. Ne pas reproduire une maquette en l'habillant seulement de ses couleurs : comparer d'abord la composition, l'ordre et la hiérarchie.
 - Garder les liens explicites, sans double chevron décoratif, et les textes courts. Sur ordinateur et mobile, comparer le rendu à une page de référence sans réduire le texte ni les cibles pour faire tenir le contenu. Vérifier aussi le clavier, le focus et le zoom.
 
-Cette référence interne ne vaut pas validation globale par la cliente. Conserver l'atelier de comparaison séparé du site public ; ne pas créer de `DESIGN.md` concurrent avant validation de la direction visuelle.
+Cette référence interne ne vaut pas validation globale par la cliente. Ne pas créer de `DESIGN.md` concurrent avant validation de la direction visuelle.
 
 ## Travail dans le dépôt
 
