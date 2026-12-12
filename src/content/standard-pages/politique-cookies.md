@@ -1,7 +1,7 @@
 ---
 title: Politique relative aux cookies
 description: Information sur les cookies et les liens vers les services externes.
-intro: Le site éditorial n’intègre ni lecteur YouTube ni module Facebook.
+intro: Le site éditorial intègre un lecteur YouTube sur l’accueil, mais aucun module Facebook.
 navigation:
   show: false
   order: 100
@@ -10,8 +10,8 @@ links:
     url: /rgpd/
 ---
 
-Le site éditorial ne dépose pas de cookies non essentiels avant l’activation d’un service externe. Si un stockage strictement nécessaire au fonctionnement ou à la sécurité du service devait être utilisé, il ne servirait ni au suivi publicitaire ni à la mesure d’audience.
+Le site éditorial ne dépose pas lui-même de cookies non essentiels.
 
-L’aperçu vidéo de l’accueil est servi par ce site sans connexion du navigateur à YouTube. Seul le lien ouvre YouTube, qui peut traiter des données de connexion et utiliser des cookies selon sa [politique de confidentialité](https://policies.google.com/privacy?hl=fr).
+La vignette de la vidéo est servie par ce site. Dès que le bloc vidéo devient visible, le navigateur contacte YouTube pour charger le lecteur en mode de confidentialité avancé, même si vous ne lancez pas la vidéo. YouTube peut traiter des données de connexion et utiliser des traceurs selon sa [politique de confidentialité](https://policies.google.com/privacy?hl=fr).
 
 Les liens vers Facebook, l’espace adhérent, la validation du permis et les autres plateformes ouvrent des services externes, qui appliquent leurs propres politiques.

@@ -76,6 +76,6 @@ Les previews de branche Cloudflare sont indépendantes de Pages CMS ; aucun work
 
 ### Bloc YouTube et Facebook
 
-À chaque build, Astro consulte le flux public officiel de la chaîne YouTube et intègre le titre, la date, le lien et, si disponible, la vignette dans le HTML de l’accueil. Le navigateur n’appelle pas YouTube pour afficher l’aperçu. Si le flux est indisponible, le build signale le problème et la page renvoie vers la chaîne sans présenter d’ancienne vidéo comme la dernière.
+À chaque build, Astro consulte le flux public officiel de la chaîne YouTube et intègre le titre, la date, le lien et, si disponible, la vignette dans le HTML de l’accueil. Le lecteur en mode de confidentialité avancé (`youtube-nocookie.com`) ne se charge que lorsque son emplacement devient visible, sans lecture automatique. Le lien direct reste disponible, y compris sans JavaScript. Si le flux est indisponible, le build signale le problème et la page renvoie vers la chaîne sans présenter d’ancienne vidéo comme la dernière.
 
 Un nouveau déploiement est nécessaire après une publication YouTube : aucun rafraîchissement du site déjà publié n’est programmé. Facebook reste un lien vers la page de la Fédération. Un aperçu automatique nécessiterait de vérifier un accès à la [Pages API de Meta](https://developers.facebook.com/documentation/pages-api) permettant de lire les publications de cette page (`pages_read_engagement` pour un accès en tant que page). Le jeton éventuel doit rester dans les secrets du service de build, hors du dépôt et du site généré.

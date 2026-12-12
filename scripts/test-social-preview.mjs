@@ -29,6 +29,7 @@ test("sélectionne la dernière publication et sert sa vignette sans URL tierce"
     title: "Forêt & biodiversité",
     published: "2026-10-02T14:30:00Z",
     href: "https://www.youtube.com/watch?v=newest00001",
+    embedUrl: "https://www.youtube-nocookie.com/embed/newest00001",
     thumbnail: `data:image/jpeg;base64,${Buffer.from(jpeg).toString("base64")}`,
   });
 });
