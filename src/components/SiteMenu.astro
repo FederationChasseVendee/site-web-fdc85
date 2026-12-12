@@ -64,6 +64,12 @@ const shortcuts: MenuLink[] = [
 
     const syncExpandedState = () => summary.setAttribute("aria-expanded", String(menu.open));
     menu.addEventListener("toggle", syncExpandedState);
+    menu.addEventListener("focusout", (event) => {
+      if (menu.open && event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) {
+        menu.open = false;
+        syncExpandedState();
+      }
+    });
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && menu.open) {

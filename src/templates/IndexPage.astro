@@ -83,8 +83,10 @@ if (data.source === "articles") {
         <article class:list={["tile", item.image && "tile-photo"]}>
           {item.image && <img src={resolveUrl(item.image.src, import.meta.env.BASE_URL)} alt="" width="640" height="480" loading="lazy" decoding="async" />}
           <SmartLink href={item.url ?? ""}>
-            <span class="tile-label">{item.title.replace(/^Formation (à la |à l’|au |aux |de |d’)?/i, "").replace(/^./, (letter) => letter.toLocaleUpperCase("fr"))}</span>
-            <span class="tile-more" aria-hidden="true">Plus d’informations</span>
+            <span class="tile-label">
+              {item.title.replace(/^Formation (à la |à l’|au |aux |de |d’)?/i, "").replace(/^./, (letter) => letter.toLocaleUpperCase("fr"))}
+              <span class="tile-more" aria-hidden="true">Plus d’informations</span>
+            </span>
           </SmartLink>
         </article>
       ))}

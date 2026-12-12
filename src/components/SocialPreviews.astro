@@ -59,13 +59,13 @@ const dateFormatter = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", time
   .video-title { margin: 1rem 0 .25rem; overflow-wrap: anywhere; font-weight: 700; }
   .video-date { margin: 0; color: var(--muted); font-size: .875rem; }
   :global(.social-link) { display: inline-flex; align-items: center; min-height: 44px; color: var(--ocre-fonce); font-weight: 700; }
-  .social-network-links { align-self: start; padding: 1.75rem 1.5rem; border-radius: .75rem; background: var(--sable-clair); box-shadow: var(--shadow); }
+  .social-network-links { align-self: start; padding: clamp(1.25rem, 3vw, 1.75rem); border: 1px solid var(--ocre); border-radius: .75rem; background: var(--white); box-shadow: var(--shadow); }
   .social-network-links p { margin: 0 0 1rem; }
   .social-network-links :global(.social-facebook) { display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.2rem; border-radius: .5rem; background: var(--ocre); color: var(--white); font-weight: 700; text-decoration: none; }
   .social-network-links :global(.social-facebook:hover) { text-decoration: underline; }
-  .social-other-networks { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgb(107 84 24 / 30%); }
+  .social-other-networks { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
   .social-other-networks p { margin-bottom: .25rem; }
-  .social-other-networks ul { margin: 0; padding: 0; list-style: none; }
+  .social-other-networks ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; }
   .social-other-networks :global(a) { display: inline-flex; align-items: center; min-height: 44px; color: var(--vert); font-weight: 700; }
   @media (max-width: 44rem) {
     .social-previews-layout { grid-template-columns: 1fr; }
