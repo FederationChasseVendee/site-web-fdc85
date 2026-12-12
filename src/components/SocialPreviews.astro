@@ -8,7 +8,7 @@ const facebook = site.socialLinks.find((link) => link.label === "Facebook");
 if (!youtube || !facebook) throw new Error("Liens YouTube ou Facebook manquants.");
 
 const video = await getYouTubePreview(youtube.url);
-const facebookHeight = 520;
+const facebookHeight = 400;
 const facebookPlugin = new URL("https://www.facebook.com/plugins/page.php");
 facebookPlugin.search = new URLSearchParams({
   href: facebook.url,
@@ -59,7 +59,7 @@ facebookPlugin.search = new URLSearchParams({
           ></iframe>
         </template>
       </div>
-      <SmartLink class="social-facebook" href={facebook.url}>Voir la page Facebook</SmartLink>
+      <SmartLink class="social-link" href={facebook.url}>Voir la page Facebook</SmartLink>
       <div class="social-other-networks">
         <p>Retrouvez-nous aussi sur</p>
         <ul>
@@ -106,11 +106,9 @@ facebookPlugin.search = new URLSearchParams({
   :global(.social-link) { display: inline-flex; align-items: center; min-height: 44px; color: var(--ocre-fonce); font-weight: 700; }
   .social-network-links { align-self: start; padding: clamp(1.25rem, 3vw, 1.75rem); border: 1px solid var(--ocre); border-radius: .75rem; background: var(--white); box-shadow: var(--shadow); }
   .facebook-preview { max-width: 500px; }
-  .facebook-preview[data-embed-enabled] { min-height: var(--facebook-height); margin-bottom: 1rem; }
+  .facebook-preview[data-embed-enabled] { min-height: var(--facebook-height); }
   .facebook-preview iframe { display: block; width: 100%; border: 0; }
   .social-network-links p { margin: 0 0 1rem; }
-  .social-network-links :global(.social-facebook) { display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.2rem; border-radius: .5rem; background: var(--ocre); color: var(--white); font-weight: 700; text-decoration: none; }
-  .social-network-links :global(.social-facebook:hover) { text-decoration: underline; }
   .social-other-networks { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
   .social-other-networks p { margin-bottom: .25rem; }
   .social-other-networks ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; }
