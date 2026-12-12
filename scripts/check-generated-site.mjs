@@ -209,18 +209,18 @@ if (!mainHome || /02\s*51\s*47\s*80\s*90|tel:/.test(mainHome)) {
 if (homeHtml.indexOf('class="home-folders') > homeHtml.indexOf('class="section news-section')) {
   throw new Error("Les démarches doivent précéder les actualités.");
 }
+const proceduresHtml = readFileSync(join(distDirectory, "mes-demarches", "index.html"), "utf8");
+const proceduresMain = proceduresHtml.match(/<main id="contenu">([\s\S]*?)<\/main>/)?.[1];
 for (const procedure of procedures) {
-  for (const route of ["index.html", join("mes-demarches", "index.html")]) {
-    const html = readFileSync(join(distDirectory, route), "utf8");
-    if (!html.includes(`href="${base}${procedure.url}"`)) {
-      throw new Error(`Démarche absente de ${route} : ${procedure.title}`);
-    }
+  if (!proceduresMain?.includes(`href="${base}${procedure.url}"`)) {
+    throw new Error(`Démarche absente de Vos démarches : ${procedure.title}`);
   }
 }
 const beginnerHtml = readFileSync(join(distDirectory, "devenir-chasseur", "index.html"), "utf8");
-for (const procedure of procedures.slice(0, 2)) {
-  if (!beginnerHtml.includes(`href="${base}${procedure.url}"`)) {
-    throw new Error(`Le parcours Devenir chasseur doit rejoindre la démarche unique : ${procedure.title}`);
+const beginnerMain = beginnerHtml.match(/<main id="contenu">([\s\S]*?)<\/main>/)?.[1];
+for (const url of ["mes-demarches/passer-mon-permis/", "mes-demarches/valider-mon-permis/"]) {
+  if (!beginnerMain?.includes(`href="${base}${url}"`)) {
+    throw new Error(`Le parcours Devenir chasseur doit rejoindre la démarche unique : ${url}`);
   }
 }
 for (const route of ["mes-demarches/", "mes-demarches/se-former/", ...procedures.map(({ url }) => url)]) {
@@ -250,11 +250,24 @@ if (
   throw new Error("Le bouton Menu doit être présent et annoncer son état initial fermé.");
 }
 
-const expectedNavigation = site.navigation.map(({ url }) => `${base}${url}`);
 const navigationHtml = navigationBlocks[0][1];
-const links = [...navigationHtml.matchAll(navigationLinkPattern)].map((match) => match[1]);
-if (expectedNavigation.some((href) => !links.includes(href))) {
-  throw new Error("La navigation principale doit conserver toutes les rubriques configurées.");
+const headings = [...navigationHtml.matchAll(/<h2>\s*<a[^>]*href="([^"]+)"/g)].map((match) => match[1]);
+const expectedNavigation = [
+  "la-federation/",
+  "mes-demarches/",
+  "ressources/",
+  "chasser-en-vendee/",
+  "communication-et-actualites/",
+  "gestion-des-territoires/",
+  "nature-et-biodiversite/",
+].map((url) => `${base}${url}`);
+if (headings.join() !== expectedNavigation.join()) {
+  throw new Error("Le menu doit suivre les sept rubriques du PDF Arborescence - 111226, dans l’ordre.");
+}
+const proceduresSection = navigationHtml.split("</section>")[1];
+const links = [...(proceduresSection ?? "").matchAll(navigationLinkPattern)].map((match) => match[1]);
+if (!links.includes(`${base}formations/`)) {
+  throw new Error("Le catalogue des formations doit figurer sous Vos démarches.");
 }
 for (const procedure of procedures) {
   if (procedure.url === "mes-demarches/mon-espace/") continue;

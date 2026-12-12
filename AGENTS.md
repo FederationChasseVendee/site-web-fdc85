@@ -18,7 +18,7 @@ Retirer l’édition et l’administration du site, mais préserver les contenus
 
 - Partir d'une action ou d'une question réelle du visiteur.
 - Distinguer « Passer mon permis », « Valider mon permis » et les formations des chasseurs déjà titulaires.
-- Regrouper toutes les démarches dans « Mes démarches », y compris passer le permis et se former. Les autres rubriques informent et renvoient aux mêmes pages de démarche, sans deuxième parcours d'inscription.
+- Suivre les sept rubriques du PDF « Arborescence - 111226 », pas le menu de la maquette d'accueil. Regrouper toutes les démarches dans « Vos démarches », y compris passer le permis et se former. Les autres rubriques informent et renvoient aux mêmes pages de démarche, sans deuxième parcours d'inscription.
 - Dans « Devenir chasseur », donner directement accès à « Passer mon permis » et « Valider mon permis en Vendée » : ce sont des liens vers les démarches existantes, pas des copies.
 - Proposer un seul accès « Espace Adhérent » pour les chasseurs, responsables de territoire et maîtres d’équipage, vers le portail RETRIEVER actuel ; ne pas proposer d’accès distinct maître d’équipage.
 - Conserver les huit entrées demandées et les distinctions dégâts grand gibier / DECLADOM et perte de permis / perte d'arme. Ne pas promettre une indemnisation ni inventer de procédure de déclaration ; vérifier les modalités officielles avant publication.

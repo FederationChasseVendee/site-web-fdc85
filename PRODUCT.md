@@ -26,7 +26,7 @@ La refonte doit partir des besoins des visiteurs, et non de l'organisation inter
 
 L'utilisateur demande de regrouper toutes les démarches dans « Mes démarches », pour les distinguer du reste du site consacré à la prise d'information. Les mêmes liens peuvent aussi être proposés dans les rubriques d'information, sans dupliquer les pages : « Devenir chasseur » doit notamment donner accès à « Passer mon permis » et « Valider mon permis en Vendée ».
 
-Le 12 décembre 2026, l’utilisateur choisit le PDF fourni « Arborescence - 111226 » comme référence du menu, plutôt que la carte mentale fournie. Il regroupe notamment les formations dans les démarches et distingue les territoires et la communication. L’adaptation conserve les parcours déjà confirmés ; la navigation actuelle doit encore être mise en conformité.
+Le 12 décembre 2026, l’utilisateur choisit le PDF fourni « Arborescence - 111226 » comme référence du menu, plutôt que la carte mentale ou le menu de la maquette d’accueil. Le menu provisoire reprend ses sept rubriques, regroupe les formations dans « Vos démarches » et conserve les parcours et adresses existants. Les sujets sans contenu vérifié restent à compléter avant publication.
 
 ## Operating Context
 

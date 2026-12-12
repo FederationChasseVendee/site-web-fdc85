@@ -101,7 +101,8 @@ p { max-width: 70ch; }
 .desktop-nav-section:hover, .desktop-nav-section[aria-current] { border-color: var(--ocre); color: var(--ocre-fonce); }
 .desktop-nav-links, .desktop-nav-submenu, .desktop-nav-utility { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .desktop-nav-links a, .desktop-nav-submenu a { display: flex; align-items: center; min-height: 40px; padding: .3rem .4rem; border-radius: .25rem; font-size: .9375rem; line-height: 1.35; text-decoration: none; }
-.desktop-nav-links a:hover, .desktop-nav-submenu a:hover { background: var(--sable-clair); text-decoration: underline; }
+.desktop-nav-links summary { min-height: 40px; padding: .55rem .4rem; border-radius: .25rem; color: var(--vert); font-size: .9375rem; line-height: 1.35; cursor: pointer; }
+.desktop-nav-links a:hover, .desktop-nav-submenu a:hover, .desktop-nav-links summary:hover { background: var(--sable-clair); text-decoration: underline; }
 .desktop-nav-links a[aria-current], .desktop-nav-submenu a[aria-current] { background: var(--sable-clair); font-weight: 700; }
 .desktop-nav-submenu { margin: 0 0 .3rem .6rem; padding-left: .5rem; border-left: 1px solid var(--sable); }
 .desktop-nav-submenu a { font-size: .875rem; }

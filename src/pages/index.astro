@@ -24,7 +24,7 @@ const formatEventDate = (date: Date) => new Intl.DateTimeFormat("fr-FR", {
 }).format(date);
 const shortcuts = [
   { title: "Calendrier de la chasse", href: "chasser-en-vendee/dates-de-chasse/", icon: "Calendrier" },
-  { title: "Gérer son territoire", href: "chasser-en-vendee/gestion-cynegetique/", icon: "Localisation" },
+  { title: "Gérer son territoire", href: "gestion-des-territoires/", icon: "Localisation" },
   { title: "Passer son permis", href: "mes-demarches/passer-mon-permis/", icon: "Chapeau diplome" },
   { title: "Découvrir nos actions", href: "nature-et-biodiversite/agir-pour-environnement/", icon: "Feuille" },
   { title: "Se former", href: "mes-demarches/se-former/", icon: "Ampoule" },
@@ -79,7 +79,7 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
         </div>
       )}
     </div>
-    <aside class="home-agenda" aria-labelledby="agenda-title">
+    <aside class="home-agenda" id="agenda" aria-labelledby="agenda-title" tabindex="-1">
       <h2 id="agenda-title" class="rule-title rule-title-inset">L’agenda</h2>
       <ul class="home-events">
         {upcomingEvents.map((event) => (

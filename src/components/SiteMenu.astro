@@ -10,6 +10,7 @@ interface MenuLink {
   label: string;
   url: string;
   children?: MenuLink[];
+  disclosure?: boolean;
 }
 
 interface MenuGroup {
@@ -20,12 +21,20 @@ interface MenuGroup {
 
 const base = import.meta.env.BASE_URL;
 const currentPath = Astro.url.pathname;
-const isCurrent = (url: string) => currentPath.startsWith(resolveUrl(url, base));
+const isCurrent = (url: string) => currentPath === resolveUrl(url, base);
 const crossroads = await getCollection("crossroads");
 const indexes = await getCollection("indexes");
 const trainings = await getCollection("trainings");
 
 const procedureChildren: Record<string, MenuLink[]> = {
+  "mes-demarches/se-former/": [
+    { label: "Toutes les formations", url: "formations/" },
+    { label: "Sécurité décennale", url: "mes-demarches/se-former/#securite-decennale" },
+    ...trainings
+      .slice()
+      .sort((a, b) => a.data.title.localeCompare(b.data.title, "fr"))
+      .map(({ id, data }) => ({ label: data.title, url: `${normalizeSlug(id)}/` })),
+  ],
   "mes-demarches/declarer-un-degat/": [
     { label: "Dégâts de grand gibier", url: "mes-demarches/declarer-un-degat/grand-gibier/" },
     { label: "Autres dégâts — DECLADOM", url: "mes-demarches/declarer-un-degat/decladom/" },
@@ -39,7 +48,7 @@ const procedureChildren: Record<string, MenuLink[]> = {
 const procedureLinks: MenuLink[] = procedures.map(({ title, url }) => (
   url === "mes-demarches/mon-espace/"
     ? { label: "Espace Adhérent", url: "https://fdc85-2.retriever-ea.fr/html/Connexion.aspx" }
-    : { label: title, url, children: procedureChildren[url] }
+    : { label: title, url, children: procedureChildren[url], disclosure: url === "mes-demarches/se-former/" }
 ));
 
 const menuGroups: MenuGroup[] = site.navigation.map((item) => {
@@ -47,34 +56,29 @@ const menuGroups: MenuGroup[] = site.navigation.map((item) => {
     return { label: item.label, url: item.url, links: procedureLinks };
   }
 
-  if (item.url === "formations/") {
-    const trainingLinks = trainings
-      .slice()
-      .sort((a, b) => a.data.title.localeCompare(b.data.title, "fr"))
-      .map((training) => ({
-        label: training.data.title,
-        url: `${normalizeSlug(training.id)}/`,
-      }));
-    return { label: item.label, url: item.url, links: trainingLinks };
+  if (item.url === "la-federation/") {
+    return { ...item, links: [
+      { label: "Qui sommes-nous ?", url: "la-federation/qui-sommes-nous/", children: [
+        { label: "Les élus", url: "la-federation/conseil-administration/" },
+        { label: "L’équipe", url: "la-federation/equipe/" },
+        { label: "Nos espaces naturels", url: "nature-et-biodiversite/territoires/" },
+        { label: "Publications officielles", url: "la-federation/documents-statutaires/" },
+      ] },
+      { label: "Nos partenaires", url: "la-federation/partenaires/" },
+    ] };
   }
 
   const sectionSlug = item.url.replace(/^\/+|\/+$/g, "");
+  const index = indexes.find((entry) => normalizeSlug(entry.id) === sectionSlug);
+  if (index) return { ...item, links: index.data.links };
+
   const section = crossroads.find((entry) => normalizeSlug(entry.id) === sectionSlug);
-  const links = section?.data.cards.map(({ title, url }) => ({ label: title, url })) ?? [];
-  return { label: item.label, url: item.url, links };
+  if (!section) throw new Error(`Rubrique du menu sans carrefour : ${item.url}`);
+  return { ...item, links: section.data.cards.map(({ title, url }) => ({ label: title, url })) };
 });
 
-const resources = indexes.find((entry) => normalizeSlug(entry.id) === "ressources");
-if (resources) {
-  menuGroups.push({
-    label: resources.data.title,
-    url: "ressources/",
-    links: resources.data.links.map(({ label, url }) => ({ label, url })),
-  });
-}
-
 const utilityLinks: MenuLink[] = [
-  { label: "Actualités", url: "actualites/" },
+  { label: "Devenir chasseur", url: "devenir-chasseur/" },
   ...site.primaryActions
     .filter((item) => item.url === "contact/")
     .map(({ label, url }) => ({ label, url })),
@@ -101,13 +105,27 @@ const utilityLinks: MenuLink[] = [
               <ul class="desktop-nav-links">
                 {group.links.map((link) => (
                   <li>
-                    <SmartLink href={link.url} aria-current={isCurrent(link.url) ? "page" : undefined}>{link.label}</SmartLink>
-                    {link.children && (
-                      <ul class="desktop-nav-submenu">
-                        {link.children.map((child) => (
-                          <li><SmartLink href={child.url} aria-current={isCurrent(child.url) ? "page" : undefined}>{child.label}</SmartLink></li>
-                        ))}
-                      </ul>
+                    {link.disclosure ? (
+                      <details open={isCurrent(link.url) || link.children?.some((child) => isCurrent(child.url))}>
+                        <summary>Nos formations</summary>
+                        <ul class="desktop-nav-submenu">
+                          <li><SmartLink href={link.url} aria-current={isCurrent(link.url) ? "page" : undefined}>Inscriptions aux formations</SmartLink></li>
+                          {link.children?.map((child) => (
+                            <li><SmartLink href={child.url} aria-current={isCurrent(child.url) ? "page" : undefined}>{child.label}</SmartLink></li>
+                          ))}
+                        </ul>
+                      </details>
+                    ) : (
+                      <>
+                        <SmartLink href={link.url} aria-current={isCurrent(link.url) ? "page" : undefined}>{link.label}</SmartLink>
+                        {link.children && (
+                          <ul class="desktop-nav-submenu">
+                            {link.children.map((child) => (
+                              <li><SmartLink href={child.url} aria-current={isCurrent(child.url) ? "page" : undefined}>{child.label}</SmartLink></li>
+                            ))}
+                          </ul>
+                        )}
+                      </>
                     )}
                   </li>
                 ))}
@@ -152,6 +170,9 @@ const utilityLinks: MenuLink[] = [
       link.addEventListener("click", () => {
         menu.open = false;
         syncExpandedState();
+        if (link.origin === location.origin && link.pathname === location.pathname && link.hash) {
+          document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
+        }
       });
     });
   });

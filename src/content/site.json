@@ -5,28 +5,32 @@
   "logo": "/assets/identite/logo-horizontal.svg",
   "navigation": [
     {
-      "label": "Mes démarches",
+      "label": "La Fédération",
+      "url": "la-federation/"
+    },
+    {
+      "label": "Vos démarches",
       "url": "mes-demarches/"
     },
     {
-      "label": "Devenir chasseur",
-      "url": "devenir-chasseur/"
+      "label": "Toute la documentation",
+      "url": "ressources/"
     },
     {
-      "label": "Formations",
-      "url": "formations/"
-    },
-    {
-      "label": "Chasser en Vendée",
+      "label": "La chasse en Vendée",
       "url": "chasser-en-vendee/"
     },
     {
-      "label": "Nature et biodiversité",
-      "url": "nature-et-biodiversite/"
+      "label": "Communication & actualités",
+      "url": "communication-et-actualites/"
     },
     {
-      "label": "La Fédération",
-      "url": "la-federation/"
+      "label": "Vos territoires et leur gestion",
+      "url": "gestion-des-territoires/"
+    },
+    {
+      "label": "Biodiversité et environnement",
+      "url": "nature-et-biodiversite/"
     }
   ],
   "primaryActions": [
