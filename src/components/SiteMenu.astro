@@ -12,27 +12,16 @@ const base = import.meta.env.BASE_URL;
 const currentPath = Astro.url.pathname;
 const isCurrent = (url: string) => currentPath === resolveUrl(url, base);
 
-const shortcuts: Record<string, MenuLink[]> = {
-  "mes-demarches/": [
-    { label: "Valider mon permis", url: "mes-demarches/valider-mon-permis/" },
-    { label: "Passer mon permis", url: "mes-demarches/passer-mon-permis/" },
-    { label: "Nos formations", url: "formations/" },
-    { label: "Déclarer un dégât", url: "mes-demarches/declarer-un-degat/" },
-  ],
-  "chasser-en-vendee/": [
-    { label: "Calendrier de la chasse", url: "chasser-en-vendee/dates-de-chasse/" },
-    { label: "Prévention et sécurité", url: "chasser-en-vendee/prevention-et-securite/" },
-  ],
-  "communication-et-actualites/": [
-    { label: "Les actualités", url: "actualites/" },
-  ],
-  "gestion-des-territoires/": [
-    { label: "Plans de chasse et de gestion", url: "chasser-en-vendee/gestion-cynegetique/" },
-  ],
-};
-
-const utilityLinks: MenuLink[] = [
+const shortcuts: MenuLink[] = [
+  { label: "Valider mon permis", url: "mes-demarches/valider-mon-permis/" },
+  { label: "Passer mon permis", url: "mes-demarches/passer-mon-permis/" },
+  { label: "Nos formations", url: "formations/" },
   { label: "Devenir chasseur", url: "devenir-chasseur/" },
+  { label: "Calendrier de la chasse", url: "chasser-en-vendee/dates-de-chasse/" },
+  { label: "Prévention et sécurité", url: "chasser-en-vendee/prevention-et-securite/" },
+  { label: "Déclarer un dégât", url: "mes-demarches/declarer-un-degat/" },
+  { label: "Plans de chasse et de gestion", url: "chasser-en-vendee/gestion-cynegetique/" },
+  { label: "Les actualités", url: "actualites/" },
   { label: "Espace Adhérent", url: "https://fdc85-2.retriever-ea.fr/html/Connexion.aspx" },
   ...site.primaryActions
     .filter((item) => item.url === "contact/")
@@ -47,32 +36,23 @@ const utilityLinks: MenuLink[] = [
     <span>Menu</span>
   </summary>
   <div class="site-menu-panel" id="site-menu-panel">
-    <nav class="desktop-nav" aria-label="Navigation principale">
-      <div class="desktop-nav-grid">
-        {site.navigation.map((group) => (
-          <section class="desktop-nav-group">
-            <h2>
-              <SmartLink class="desktop-nav-section" href={group.url} aria-current={isCurrent(group.url) ? "page" : undefined}>
-                {group.label}
-              </SmartLink>
-            </h2>
-            {shortcuts[group.url] && (
-              <ul class="desktop-nav-links">
-                {shortcuts[group.url].map((link) => (
-                  <li>
-                    <SmartLink href={link.url} aria-current={isCurrent(link.url) ? "page" : undefined}>{link.label}</SmartLink>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        ))}
+    <nav class="menu-navigation" aria-label="Navigation principale">
+      <div class="menu-sections">
+        <h2>Rubriques du site</h2>
+        <ul class="menu-list">
+          {site.navigation.map((link) => (
+            <li><SmartLink href={link.url} aria-current={isCurrent(link.url) ? "page" : undefined}>{link.label}</SmartLink></li>
+          ))}
+        </ul>
       </div>
-      <ul class="desktop-nav-utility">
-        {utilityLinks.map((link) => (
-          <li><SmartLink class="desktop-nav-section" href={link.url} aria-current={isCurrent(link.url) ? "page" : undefined}>{link.label}</SmartLink></li>
-        ))}
-      </ul>
+      <div class="menu-shortcuts">
+        <h2>Accès rapides</h2>
+        <ul class="menu-list">
+          {shortcuts.map((link) => (
+            <li><SmartLink href={link.url} aria-current={isCurrent(link.url) ? "page" : undefined}>{link.label}</SmartLink></li>
+          ))}
+        </ul>
+      </div>
     </nav>
   </div>
 </details>

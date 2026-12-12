@@ -128,7 +128,7 @@ Les détails du PDF ne prouvent pas qu'une prestation ou une formation est actue
 
 Les pages existantes gardent leur adresse et les redirections sont conservées. Le menu reprend les destinations documentées, sans lien fictif pour les sujets à compléter.
 
-Le menu compact conserve les sept rubriques. Fédération, Documentation et Biodiversité s’ouvrent par leur seul intitulé. Les raccourcis couvrent le permis, les formations, les dégâts, le calendrier, la sécurité, les plans de chasse et les actualités. Les autres liens et les huit démarches restent disponibles sur leurs pages de rubrique.
+Le menu compact sépare les sept rubriques des accès rapides. Chaque rubrique s’ouvre par son seul intitulé. Les autres liens et les huit démarches restent disponibles sur leurs pages de rubrique.
 
 ### Proposition initiale — remplacée pour le menu
 

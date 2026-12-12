@@ -251,7 +251,6 @@ if (
 
 const navigationHtml = navigationBlocks[0][1];
 const menuLinks = [...navigationHtml.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
-const headings = [...navigationHtml.matchAll(/<h2>\s*<a[^>]*href="([^"]+)"/g)].map((match) => match[1]);
 const expectedNavigation = [
   "la-federation/",
   "mes-demarches/",
@@ -261,7 +260,9 @@ const expectedNavigation = [
   "gestion-des-territoires/",
   "nature-et-biodiversite/",
 ].map((url) => `${base}${url}`);
-if (headings.join() !== expectedNavigation.join()) {
+const sections = navigationHtml.match(/<div class="menu-sections">([\s\S]*?)<\/div>/)?.[1] ?? "";
+const sectionLinks = [...sections.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
+if (sectionLinks.join() !== expectedNavigation.join()) {
   throw new Error("Le menu doit suivre les sept rubriques du PDF Arborescence - 111226, dans l’ordre.");
 }
 if (menuLinks.length > 18 || menuLinks.length !== new Set(menuLinks).size) {
