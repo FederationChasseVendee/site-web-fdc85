@@ -1,84 +1,39 @@
 ---
-import { getCollection } from "astro:content";
 import site from "../content/site.json";
-import { normalizeSlug } from "../lib/content";
-import { procedures } from "../lib/routes.mjs";
 import { resolveUrl } from "../lib/urls";
 import SmartLink from "./SmartLink.astro";
 
 interface MenuLink {
   label: string;
   url: string;
-  children?: MenuLink[];
-  disclosure?: boolean;
-}
-
-interface MenuGroup {
-  label: string;
-  url: string;
-  links: MenuLink[];
 }
 
 const base = import.meta.env.BASE_URL;
 const currentPath = Astro.url.pathname;
 const isCurrent = (url: string) => currentPath === resolveUrl(url, base);
-const crossroads = await getCollection("crossroads");
-const indexes = await getCollection("indexes");
-const trainings = await getCollection("trainings");
 
-const procedureChildren: Record<string, MenuLink[]> = {
-  "mes-demarches/se-former/": [
-    { label: "Toutes les formations", url: "formations/" },
-    { label: "Sécurité décennale", url: "mes-demarches/se-former/#securite-decennale" },
-    ...trainings
-      .slice()
-      .sort((a, b) => a.data.title.localeCompare(b.data.title, "fr"))
-      .map(({ id, data }) => ({ label: data.title, url: `${normalizeSlug(id)}/` })),
+const shortcuts: Record<string, MenuLink[]> = {
+  "mes-demarches/": [
+    { label: "Valider mon permis", url: "mes-demarches/valider-mon-permis/" },
+    { label: "Passer mon permis", url: "mes-demarches/passer-mon-permis/" },
+    { label: "Nos formations", url: "formations/" },
+    { label: "Déclarer un dégât", url: "mes-demarches/declarer-un-degat/" },
   ],
-  "mes-demarches/declarer-un-degat/": [
-    { label: "Dégâts de grand gibier", url: "mes-demarches/declarer-un-degat/grand-gibier/" },
-    { label: "Autres dégâts — DECLADOM", url: "mes-demarches/declarer-un-degat/decladom/" },
+  "chasser-en-vendee/": [
+    { label: "Calendrier de la chasse", url: "chasser-en-vendee/dates-de-chasse/" },
+    { label: "Prévention et sécurité", url: "chasser-en-vendee/prevention-et-securite/" },
   ],
-  "mes-demarches/declarer-une-perte/": [
-    { label: "Perte de mon permis", url: "mes-demarches/declarer-une-perte/permis/" },
-    { label: "Perte d’une arme", url: "mes-demarches/declarer-une-perte/arme/" },
+  "communication-et-actualites/": [
+    { label: "Les actualités", url: "actualites/" },
+  ],
+  "gestion-des-territoires/": [
+    { label: "Plans de chasse et de gestion", url: "chasser-en-vendee/gestion-cynegetique/" },
   ],
 };
 
-const procedureLinks: MenuLink[] = procedures.map(({ title, url }) => (
-  url === "mes-demarches/mon-espace/"
-    ? { label: "Espace Adhérent", url: "https://fdc85-2.retriever-ea.fr/html/Connexion.aspx" }
-    : { label: title, url, children: procedureChildren[url], disclosure: url === "mes-demarches/se-former/" }
-));
-
-const menuGroups: MenuGroup[] = site.navigation.map((item) => {
-  if (item.url === "mes-demarches/") {
-    return { label: item.label, url: item.url, links: procedureLinks };
-  }
-
-  if (item.url === "la-federation/") {
-    return { ...item, links: [
-      { label: "Qui sommes-nous ?", url: "la-federation/qui-sommes-nous/", children: [
-        { label: "Les élus", url: "la-federation/conseil-administration/" },
-        { label: "L’équipe", url: "la-federation/equipe/" },
-        { label: "Nos espaces naturels", url: "nature-et-biodiversite/territoires/" },
-        { label: "Publications officielles", url: "la-federation/documents-statutaires/" },
-      ] },
-      { label: "Nos partenaires", url: "la-federation/partenaires/" },
-    ] };
-  }
-
-  const sectionSlug = item.url.replace(/^\/+|\/+$/g, "");
-  const index = indexes.find((entry) => normalizeSlug(entry.id) === sectionSlug);
-  if (index) return { ...item, links: index.data.links };
-
-  const section = crossroads.find((entry) => normalizeSlug(entry.id) === sectionSlug);
-  if (!section) throw new Error(`Rubrique du menu sans carrefour : ${item.url}`);
-  return { ...item, links: section.data.cards.map(({ title, url }) => ({ label: title, url })) };
-});
-
 const utilityLinks: MenuLink[] = [
   { label: "Devenir chasseur", url: "devenir-chasseur/" },
+  { label: "Espace Adhérent", url: "https://fdc85-2.retriever-ea.fr/html/Connexion.aspx" },
   ...site.primaryActions
     .filter((item) => item.url === "contact/")
     .map(({ label, url }) => ({ label, url })),
@@ -94,39 +49,18 @@ const utilityLinks: MenuLink[] = [
   <div class="site-menu-panel" id="site-menu-panel">
     <nav class="desktop-nav" aria-label="Navigation principale">
       <div class="desktop-nav-grid">
-        {menuGroups.map((group) => (
+        {site.navigation.map((group) => (
           <section class="desktop-nav-group">
             <h2>
               <SmartLink class="desktop-nav-section" href={group.url} aria-current={isCurrent(group.url) ? "page" : undefined}>
                 {group.label}
               </SmartLink>
             </h2>
-            {group.links.length > 0 && (
+            {shortcuts[group.url] && (
               <ul class="desktop-nav-links">
-                {group.links.map((link) => (
+                {shortcuts[group.url].map((link) => (
                   <li>
-                    {link.disclosure ? (
-                      <details open={isCurrent(link.url) || link.children?.some((child) => isCurrent(child.url))}>
-                        <summary>Nos formations</summary>
-                        <ul class="desktop-nav-submenu">
-                          <li><SmartLink href={link.url} aria-current={isCurrent(link.url) ? "page" : undefined}>Inscriptions aux formations</SmartLink></li>
-                          {link.children?.map((child) => (
-                            <li><SmartLink href={child.url} aria-current={isCurrent(child.url) ? "page" : undefined}>{child.label}</SmartLink></li>
-                          ))}
-                        </ul>
-                      </details>
-                    ) : (
-                      <>
-                        <SmartLink href={link.url} aria-current={isCurrent(link.url) ? "page" : undefined}>{link.label}</SmartLink>
-                        {link.children && (
-                          <ul class="desktop-nav-submenu">
-                            {link.children.map((child) => (
-                              <li><SmartLink href={child.url} aria-current={isCurrent(child.url) ? "page" : undefined}>{child.label}</SmartLink></li>
-                            ))}
-                          </ul>
-                        )}
-                      </>
-                    )}
+                    <SmartLink href={link.url} aria-current={isCurrent(link.url) ? "page" : undefined}>{link.label}</SmartLink>
                   </li>
                 ))}
               </ul>
@@ -166,13 +100,10 @@ const utilityLinks: MenuLink[] = [
       }
     });
 
-    menu.querySelectorAll<HTMLAnchorElement>(".site-menu-panel a").forEach((link) => {
+    menu.querySelectorAll(".site-menu-panel a").forEach((link) => {
       link.addEventListener("click", () => {
         menu.open = false;
         syncExpandedState();
-        if (link.origin === location.origin && link.pathname === location.pathname && link.hash) {
-          document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
-        }
       });
     });
   });

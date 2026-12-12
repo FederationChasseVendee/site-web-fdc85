@@ -80,4 +80,4 @@ Prévoir une navigation explicite, un vocabulaire courant, une lecture confortab
 
 Le socle actuel vise WCAG 2.2 AA. La refonte doit préserver cette ambition ; les contrôles automatiques ne constituent pas une certification.
 
-La demande du 1 novembre 2026 confirme pour l’implémentation provisoire un bouton « Menu » avec symbole burger qui ouvre la navigation complète, y compris ses sous-rubriques, sur ordinateur comme sur mobile. L’ouverture et la fermeture doivent être explicites, utilisables au clavier (dont Échap), au toucher et au zoom ; cette décision de comportement ne vaut pas validation de la direction visuelle par la cliente.
+Le bouton « Menu » ouvre les sept rubriques et les raccourcis prioritaires sur ordinateur et mobile. Le 12 décembre 2026, l’utilisateur demande que le menu tienne sans défilement sur un écran d’ordinateur courant ; les sous-rubriques restent accessibles depuis leur page de rubrique. L’ouverture et la fermeture doivent être explicites et utilisables au clavier (dont Échap), au toucher et au zoom.

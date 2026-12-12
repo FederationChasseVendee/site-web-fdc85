@@ -19,7 +19,6 @@ const basePath = new URL(base, `${siteUrl.replace(/\/+$/, "")}/`).pathname;
 const legacyCanonicalRoot = "https://federationchassevendee.github.io/site-web/";
 const basePathPattern = base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const internalAttributePattern = new RegExp(`(?:href|src)="(${basePathPattern}[^"]*)"`, "g");
-const navigationLinkPattern = new RegExp(`href="(${basePathPattern}[^"#?]*)"`, "g");
 const distDirectory = "dist";
 const site = JSON.parse(readFileSync("src/content/site.json", "utf8"));
 const newsMigration = JSON.parse(readFileSync("docs/migration-actualites.json", "utf8"));
@@ -251,6 +250,7 @@ if (
 }
 
 const navigationHtml = navigationBlocks[0][1];
+const menuLinks = [...navigationHtml.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
 const headings = [...navigationHtml.matchAll(/<h2>\s*<a[^>]*href="([^"]+)"/g)].map((match) => match[1]);
 const expectedNavigation = [
   "la-federation/",
@@ -264,15 +264,23 @@ const expectedNavigation = [
 if (headings.join() !== expectedNavigation.join()) {
   throw new Error("Le menu doit suivre les sept rubriques du PDF Arborescence - 111226, dans l’ordre.");
 }
-const proceduresSection = navigationHtml.split("</section>")[1];
-const links = [...(proceduresSection ?? "").matchAll(navigationLinkPattern)].map((match) => match[1]);
-if (!links.includes(`${base}formations/`)) {
-  throw new Error("Le catalogue des formations doit figurer sous Vos démarches.");
+if (menuLinks.length > 18 || menuLinks.length !== new Set(menuLinks).size) {
+  throw new Error("Le menu doit rester limité aux rubriques et aux raccourcis prioritaires, sans doublons.");
 }
-for (const procedure of procedures) {
-  if (procedure.url === "mes-demarches/mon-espace/") continue;
-  if (!links.includes(`${base}${procedure.url}`)) {
-    throw new Error(`Démarche absente du menu complet : ${procedure.title}`);
+for (const url of [
+  "mes-demarches/valider-mon-permis/",
+  "mes-demarches/passer-mon-permis/",
+  "formations/",
+  "mes-demarches/declarer-un-degat/",
+  "chasser-en-vendee/dates-de-chasse/",
+  "chasser-en-vendee/prevention-et-securite/",
+  "chasser-en-vendee/gestion-cynegetique/",
+  "actualites/",
+  "devenir-chasseur/",
+  "contact/",
+]) {
+  if (!menuLinks.includes(`${base}${url}`)) {
+    throw new Error(`Raccourci prioritaire absent du menu : ${url}`);
   }
 }
 const adherentLinkCount = navigationHtml.split(`href="${adherentPortal}"`).length - 1;
@@ -289,8 +297,8 @@ for (const url of [
   "mes-demarches/declarer-une-perte/permis/",
   "mes-demarches/declarer-une-perte/arme/",
 ]) {
-  if (!navigationHtml.includes(`href="${base}${url}"`)) {
-    throw new Error(`Sous-menu absent de la navigation complète : ${url}`);
+  if (!proceduresMain?.includes(`href="${base}${url}"`)) {
+    throw new Error(`Sous-choix absent de Vos démarches : ${url}`);
   }
 }
 

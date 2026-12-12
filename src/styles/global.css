@@ -94,19 +94,16 @@ p { max-width: 70ch; }
 .site-menu[open] .menu-icon span:nth-child(2) { opacity: 0; }
 .site-menu[open] .menu-icon span:last-child { transform: translateY(-.58rem) rotate(-45deg); }
 .site-menu-panel { position: absolute; z-index: 21; top: calc(100% - .75rem); right: 1rem; width: min(72rem, calc(100vw - 2rem)); max-height: min(80vh, 58rem); overflow-y: auto; overscroll-behavior: contain; padding: 1.5rem; border-radius: .75rem; background: var(--white); color: var(--ink); box-shadow: 0 1.25rem 2.5rem rgb(31 39 34 / 25%); }
-.desktop-nav-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 1.25rem; }
+.desktop-nav-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 1.25rem; }
 .desktop-nav-group { min-width: 0; }
 .desktop-nav-group h2 { margin: 0 0 .35rem; font: 700 .9375rem/1.3 var(--sans); letter-spacing: .03em; text-transform: uppercase; }
 .desktop-nav-section { display: flex; align-items: center; min-height: 44px; padding-bottom: .25rem; border-bottom: 2px solid var(--sable); color: var(--vert); text-decoration: none; }
 .desktop-nav-section:hover, .desktop-nav-section[aria-current] { border-color: var(--ocre); color: var(--ocre-fonce); }
-.desktop-nav-links, .desktop-nav-submenu, .desktop-nav-utility { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
-.desktop-nav-links a, .desktop-nav-submenu a { display: flex; align-items: center; min-height: 40px; padding: .3rem .4rem; border-radius: .25rem; font-size: .9375rem; line-height: 1.35; text-decoration: none; }
-.desktop-nav-links summary { min-height: 40px; padding: .55rem .4rem; border-radius: .25rem; color: var(--vert); font-size: .9375rem; line-height: 1.35; cursor: pointer; }
-.desktop-nav-links a:hover, .desktop-nav-submenu a:hover, .desktop-nav-links summary:hover { background: var(--sable-clair); text-decoration: underline; }
-.desktop-nav-links a[aria-current], .desktop-nav-submenu a[aria-current] { background: var(--sable-clair); font-weight: 700; }
-.desktop-nav-submenu { margin: 0 0 .3rem .6rem; padding-left: .5rem; border-left: 1px solid var(--sable); }
-.desktop-nav-submenu a { font-size: .875rem; }
-.desktop-nav-utility { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--sable); }
+.desktop-nav-links, .desktop-nav-utility { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.desktop-nav-links a { display: flex; align-items: center; min-height: 44px; padding: .3rem .4rem; border-radius: .25rem; font-size: .9375rem; line-height: 1.35; text-decoration: none; }
+.desktop-nav-links a:hover { background: var(--sable-clair); text-decoration: underline; }
+.desktop-nav-links a[aria-current] { background: var(--sable-clair); font-weight: 700; }
+.desktop-nav-utility { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--sable); }
 
 .weather-widget { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 .4rem; min-width: 0; font-size: .8125rem; }
 .weather-symbol { font-size: 1.2rem; line-height: 1; }
@@ -274,7 +271,6 @@ p { max-width: 70ch; }
 .footer-bottom p { order: -1; flex-basis: 100%; max-width: none; margin: 0; }
 
 @media (max-width: 64rem) {
-  .desktop-nav-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .folders-layout { grid-template-columns: 1fr 1fr; }
   .folder-space { grid-column: 1 / -1; }
   .card-grid, .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
