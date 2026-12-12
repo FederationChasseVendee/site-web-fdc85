@@ -20,7 +20,7 @@ _À partir du 9 janvier 2023, les demandes d’inscription à l’examen de dél
 
 La nouvelle plateforme a vocation à être simple et intuitive. Vous n’aurez qu’à suivre les instructions qui apparaissent à l’écran.
 
-Une fois votre demande envoyée, vous recevrez un lien pour télécharger le CERFA (formulaire officiel) que vous devrez imprimer, dater, signer. Vous ajouterez à votre dossier une photo ainsi qu’un pièce d’identité, un certificat médical, une attestation de recensement ou un certificat de participation à la « journée défense et citoyenneté ». Puis, vous envoyez ou déposez le tout dans notre [Fédération](</site-web/la-federation/qui-sommes-nous-fdc/>).
+Une fois votre demande envoyée, vous recevrez un lien pour télécharger le CERFA (formulaire officiel) que vous devrez imprimer, dater, signer. Vous ajouterez à votre dossier une photo ainsi qu’un pièce d’identité, un certificat médical, une attestation de recensement ou un certificat de participation à la « journée défense et citoyenneté ». Puis, vous envoyez ou déposez le tout dans notre [Fédération](</la-federation/qui-sommes-nous-fdc/>).
 
 > Concernant le paiement, il se fait également en ligne, lors de la demande d’inscription.
 

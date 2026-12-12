@@ -46,7 +46,7 @@ Le futur site doit rester statique. L'utilisateur a confirmé que les inscriptio
 - Pour les dégâts, distinguer grand gibier et DECLADOM (non indemnisable, selon la demande utilisateur) ; pour les pertes, distinguer permis et arme. Les modalités et l'éligibilité restent à vérifier auprès des sources officielles avant publication.
 - Placer les coordonnées, dont le numéro de téléphone, dans le pied de page commun et sur une page « Nous contacter », pas dans l'en-tête ni dans le contenu principal de l'accueil. Le pied de page reste présent sur l'accueil.
 - Ne pas inventer de dates, tarifs, conditions d'inscription, obligations réglementaires ou disponibilités de formation.
-- L’implémentation conserve Astro en génération statique et les paramètres de déploiement existants. Aucun serveur applicatif ni compte local n’est ajouté.
+- L’implémentation conserve Astro en génération statique. La publication Cloudflare Pages se fait à la racine de `https://fdc85.maury.app`, avec une redirection pour les anciennes adresses préfixées. Aucun serveur applicatif ni compte local n’est ajouté.
 
 ## Brand Commitments
 

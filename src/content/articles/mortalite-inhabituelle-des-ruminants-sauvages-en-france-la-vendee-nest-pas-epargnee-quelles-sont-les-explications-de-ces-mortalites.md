@@ -50,4 +50,4 @@ Indépendamment de l’analyse des animaux trouvés morts, les mortalités de ch
 Chacun devra prendre ces responsabilités au moment d’effectuer sa demande de plan de chasse pour la prochaine saison.
 
 💡 _Vous avez observé des cas similaires sur votre territoire ?_
-[📩 _Signalez-les auprès du service technique_](</site-web/contactez-nous/>) _._
+[📩 _Signalez-les auprès du service technique_](</contactez-nous/>) _._

@@ -27,7 +27,7 @@ export function canonicalSlug(slug) {
 /** @param {string} url @param {string} base */
 export function resolvePublicUrl(url, base) {
   if (/^(https?:|mailto:|tel:|#|\/\/)/.test(url)) return url;
-  const local = url.startsWith("/site-web/") ? url.slice("/site-web/".length) : url.replace(/^\/+/, "");
+  const local = url.replace(/^\/+/, "");
   const suffixIndex = local.search(/[?#]/);
   const path = suffixIndex < 0 ? local : local.slice(0, suffixIndex);
   const suffix = suffixIndex < 0 ? "" : local.slice(suffixIndex);

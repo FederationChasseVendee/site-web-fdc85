@@ -28,4 +28,4 @@ Actuellement, 8 lieutenants de louveterie sont nommés par le préfet pour une p
 
 Les conditions d’accès à ces fonctions et le contenu du dossier de candidature sont précisés par le ministère. Vous trouverez toutes les informations nécessaires à la constitution d’un dossier ci-dessous :
 
-[Tout savoir](</site-web/contact/>)
+[Tout savoir](</contact/>)

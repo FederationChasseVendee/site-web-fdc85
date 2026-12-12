@@ -23,7 +23,6 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 SITEMAP_URL = "https://chasseur-vendeen.fr/post-sitemap.xml"
 OLD_ORIGIN = "https://chasseur-vendeen.fr"
-SITE_BASE = "/site-web/"
 ARTICLES_DIRECTORY = ROOT / "src" / "content" / "articles"
 IMAGES_DIRECTORY = ROOT / "public" / "assets" / "articles"
 DOCUMENTS_DIRECTORY = ROOT / "public" / "assets" / "documents" / "actualites"
@@ -34,8 +33,8 @@ REQUEST_HEADERS = {"User-Agent": USER_AGENT, "Accept": "text/html,application/xh
 DOCUMENT_EXTENSIONS = {".pdf", ".doc", ".docx", ".odt", ".xls", ".xlsx"}
 DOWNLOAD_EXTENSION_OVERRIDES = {"/download/62026/": ".png"}
 LINK_REWRITES = {
-    "https://permisdechasser.ofb.gouv.fr": f"{SITE_BASE}permis-et-formations/passer-son-permis/",
-    "https://urlz.fr/rEcD": f"{SITE_BASE}contact/",
+    "https://permisdechasser.ofb.gouv.fr": "/permis-et-formations/passer-son-permis/",
+    "https://urlz.fr/rEcD": "/contact/",
     "https://www.labellucie.com/": "https://labellucie.com/",
 }
 LINK_LABEL_REWRITES = {
@@ -154,7 +153,7 @@ def absolute_internal_url(url: str) -> str:
         path = parsed.path.strip("/")
         suffix = "/" if path else ""
         anchor = f"#{parsed.fragment}" if parsed.fragment else ""
-        return f"{SITE_BASE}{path}{suffix}{anchor}"
+        return f"/{path}{suffix}{anchor}"
     return url
 
 

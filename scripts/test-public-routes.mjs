@@ -13,13 +13,14 @@ test("les huit démarches restent explicites et ont une adresse unique", () => {
 });
 
 test("les liens migrés respectent la base, les ancres et les paramètres", () => {
-  for (const base of ["/", "/site-web/"]) {
-    assert.equal(resolvePublicUrl("/site-web/permis-et-formations/piegeage/?source=menu#inscription", base), `${base}formations/piegeage/?source=menu#inscription`);
+  for (const base of ["/", "/preview/"]) {
+    assert.equal(resolvePublicUrl("/permis-et-formations/piegeage/?source=menu#inscription", base), `${base}formations/piegeage/?source=menu#inscription`);
+    assert.equal(resolvePublicUrl("/", base), base);
     assert.equal(resolvePublicUrl("/assets/documents/test.pdf", base), `${base}assets/documents/test.pdf`);
     assert.equal(resolvePublicUrl("#inscription", base), "#inscription");
     assert.equal(resolvePublicUrl("https://example.org/#inscription", base), "https://example.org/#inscription");
     assert.equal(resolvePublicUrl("/formations/?destination=https://example.org/#inscription", base), `${base}formations/?destination=https://example.org/#inscription`);
-    const link = { href: "/site-web/chasser-en-vendee/validation-du-permis/" };
+    const link = { href: "/chasser-en-vendee/validation-du-permis/" };
     const image = { src: "/assets/articles/photo.webp", alt: "Une photo" };
     const external = { src: "//example.org/logo.svg" };
     const tree = { children: [{ properties: link }, { children: [{ properties: image }, { properties: external }] }] };

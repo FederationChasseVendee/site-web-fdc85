@@ -11,4 +11,4 @@ archived: false
 
 Dans le cadre de la prévention et de la maîtrise des dangers sanitaires liés aux activités cynégétiques, vous trouverez ci-dessous les guides relatifs à l’influenza aviaire hautement pathogène (IAHP), mis à jour.
 
-[Guides IAHP](</site-web/connaitre-la-reglementation/la-gestion-cynegetique/veille-sanitaire-et-maladies/>)
+[Guides IAHP](</connaitre-la-reglementation/la-gestion-cynegetique/veille-sanitaire-et-maladies/>)

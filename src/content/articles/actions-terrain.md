@@ -46,4 +46,4 @@ Ce projet collaboratif des fédérations des chasseurs s’inscrit dans une volo
 
 La Fédération des Chasseurs de la Loire a signé une convention de partenariat avec Ronaval, pour le recyclage et la valorisation des déchets. Cette convention pour la gestion, le suivi et la reconquête de la biodiversité, concerne le site de Tremoulin, à Saint Marcellin-en-Forez. Ce site est aujourd’hui fermé. Sa dénaturalisation est prévue par la Convention alors qu’il a été classé en Réserve de Chasse et de Faune Sauvage. Dans cette ancienne zone industrielle stockant des déchets, les 2 parties œuvrent donc pour une gestion écologique et dynamique. **5 600 arbres ont été replantés** pour un **corridor écologique** pour la faune. Des cultures nectarifères sont mises en place pour les pollinisateurs. Une gestion ciblée de la fauche des prairies naturelles favorise également le retour de plantes, insectes et oiseaux.
 
-[En savoir plus sur nos actions](</site-web/la-federation/nos-roles-et-nos-missions/>)
+[En savoir plus sur nos actions](</la-federation/nos-roles-et-nos-missions/>)

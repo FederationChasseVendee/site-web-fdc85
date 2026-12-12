@@ -25,4 +25,4 @@ La Lagune de Bouin est le 1er site à bénéficier de cette labellisation!
 
 **Avec ce label, les propriétaires et les gestionnaires pourront bénéficier d’un accompagnement technique et financier du Département sur le site naturel identifié comme étant à enjeu majeur pour la biodiversité.**
 
-[plus d'informations](</site-web/la-lagune-de-bouin/>)
+[plus d'informations](</la-lagune-de-bouin/>)

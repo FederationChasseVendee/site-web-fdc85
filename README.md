@@ -40,7 +40,7 @@ Les collections typées dans `src/content.config.ts` conservent les 85 articles 
 
 Les composants partagés et les templates de lecture sont publics. Les contenus se modifient dans le dépôt par branche et pull request, sans éditeur sur le site.
 
-`src/lib/routes.mjs` associe les adresses historiques aux destinations principales de la refonte. Les templates et liens structurés utilisent ces adresses canoniques ; les anciennes URL génèrent une redirection HTML avec lien de secours et `noindex, follow`. Le plugin `src/lib/markdown-links.mjs`, exécuté avec le processeur officiel `@astrojs/markdown-remark`, adapte également les liens et médias Markdown historiques à la base de publication et aux adresses canoniques. Les trois anciennes URL à emoji sont générées par Astro pour fonctionner à la racine comme sous `/site-web/`. Articles, archives, documents publics et flux restent disponibles.
+`src/lib/routes.mjs` associe les adresses historiques aux destinations principales de la refonte. Les templates et liens structurés utilisent ces adresses canoniques ; les anciennes URL, y compris les trois à emoji, génèrent une redirection HTML avec lien de secours et `noindex, follow`. Le plugin `src/lib/markdown-links.mjs`, exécuté avec le processeur officiel `@astrojs/markdown-remark`, adapte également les liens et médias Markdown historiques à la base de publication et aux adresses canoniques. Articles, archives, documents publics et flux restent disponibles.
 
 La compacité équilibrée approuvée conserve les textes d’action à 18 px et les cibles d’au moins 44 px. Les contrôles sur 1280 × 800 placent tous les choix des dossiers au-dessus de la ligne de flottaison ; sur 1440 × 900, le bloc suivant commence dans le premier écran. Ces mesures portent sur la version de revue, pas sur toutes les tailles de fenêtre possibles.
 
@@ -70,7 +70,7 @@ La configuration Umami existante est conservée dans `src/content/site.json > an
 
 ## Publication
 
-Le site reste compatible avec le déploiement statique existant. Pour Cloudflare Pages : commande `npm run build`, sortie `dist`, Node.js 22.12 ou plus récent, `ASTRO_SITE=https://fdc85.maury.app` et `ASTRO_BASE_PATH=/`. Pour la compatibilité GitHub Pages par défaut : `https://federationchassevendee.github.io/site-web/`.
+Pour Cloudflare Pages : commande `npm run build`, sortie `dist`, Node.js 22.12 ou plus récent. Sans variable d’environnement, le site est généré à la racine de `https://fdc85.maury.app`. `ASTRO_SITE` et `ASTRO_BASE_PATH` permettent de personnaliser ces valeurs si nécessaire. La règle 301 dans `public/_redirects` redirige les anciennes adresses préfixées vers la racine.
 
 Les previews de branche Cloudflare sont indépendantes de Pages CMS ; aucun workflow d’édition n’est requis. Le domaine et l’état réel du projet Cloudflare restent à vérifier dans le service de déploiement. Ne pas fusionner ni publier sans accord explicite.
 

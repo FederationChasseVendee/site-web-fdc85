@@ -29,7 +29,7 @@ Le plus préoccupant ? Le **paiement demandé par ce site ne transite pas par l�
 
 ➡️ Pour éviter toute arnaque, il est **impératif de passer uniquement par le site officiel** de l’Office Français de la Biodiversité :
 
-👉 [Consulter notre page « Passer son permis de chasser »](</site-web/permis-et-formations/passer-son-permis/>)
+👉 [Consulter notre page « Passer son permis de chasser »](</permis-et-formations/passer-son-permis/>)
 
 Ce site est le **seul portail officiel** pour :
 
