@@ -6,6 +6,22 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Century Gothic FDC";
+  src: url("../assets/identite/century-gothic/GOTHIC.TTF") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Century Gothic FDC";
+  src: url("../assets/identite/century-gothic/GOTHICB.TTF") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   --ink: #233b31;
   --prune: #0f573e;
@@ -21,7 +37,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.65 "Century Gothic", "Segoe UI", Arial, sans-serif; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.65 "Century Gothic FDC", "Century Gothic", "Segoe UI", Arial, sans-serif; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: .15em; }

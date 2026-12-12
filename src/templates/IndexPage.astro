@@ -81,7 +81,7 @@ if (data.source === "articles") {
   {items.length > 0 ? (
     <div class:list={["index-items", data.display === "cards" && "card-grid"]}>
       {items.map((item) => (
-        <article class="index-item">
+        <article class:list={["index-item", data.source === "trainings" && "training-card"]}>
           {item.meta && <p class="eyebrow">{item.meta}</p>}
           <h2>{item.url ? <SmartLink href={item.url}>{item.title}</SmartLink> : item.title}</h2>
           <p>{item.text}</p>
@@ -96,5 +96,10 @@ if (data.source === "articles") {
         </article>
       ))}
     </div>
+
+    <style>
+      .training-card { padding: 1.5rem; border: 1px solid #d9c293; border-radius: .5rem; background: #f5eedf; }
+      .training-card h2 { font-size: 1.35rem; }
+    </style>
   ) : <p class="empty-message">{data.emptyMessage}</p>}
 </div>

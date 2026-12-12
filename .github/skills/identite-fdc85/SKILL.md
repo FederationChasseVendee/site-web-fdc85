@@ -21,7 +21,7 @@ La couleur ne doit pas être le seul moyen de distinguer une action ou une infor
 
 La charte rapide associe Merriweather et Century Gothic ; le livre de marque mentionne également Playlist Script pour des phrases courtes. Réserver Merriweather aux titres, privilégier une sans-serif lisible pour le texte courant et éviter les textes longs en écriture manuscrite.
 
-Merriweather est conservée avec sa licence OFL dans `src/assets/identite/merriweather/`. Les droits de redistribution web de Century Gothic et de Playlist Script restent à confirmer : ne pas les publier avant vérification. La pile système utilise Century Gothic lorsqu'elle est installée.
+Merriweather est conservée avec sa licence OFL dans `src/assets/identite/merriweather/`. Le 12 décembre 2026, l'utilisateur confirme les droits d'utilisation et de redistribution web de Century Gothic et Playlist Script ; leurs fichiers sont conservés dans `src/assets/identite/`. Century Gothic sert au texte courant. Ne pas utiliser Playlist Script pour le texte courant ni pour les liens et commandes.
 
 ## Logos et images
 
@@ -31,4 +31,4 @@ Privilégier la nature, la faune, la flore et les actions de la Fédération ; l
 
 ## Accessibilité et décisions
 
-Conserver une lecture confortable, des liens explicites, des cibles faciles à activer, un focus visible et un usage complet au clavier, au toucher et au zoom. Ne pas remplacer les libellés par des icônes seules. Les nouvelles maquettes de pages sont des propositions : présenter leur rendu et obtenir l'accord de l'utilisateur avant de modifier leur structure ou d'intégrer leurs chiffres et contenus.
+Conserver une lecture confortable, des liens explicites, des cibles faciles à activer, un focus visible et un usage complet au clavier, au toucher et au zoom. Ne pas remplacer les libellés par des icônes seules. L'utilisateur a retenu le principe des maquettes « La Fédération » et « Nos formations » ; leurs chiffres et photographies restent à vérifier séparément.

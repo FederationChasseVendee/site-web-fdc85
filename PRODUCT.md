@@ -52,7 +52,7 @@ Conserver l'identité de l'organisme : Fédération Départementale des Chasseur
 
 La cliente apprécie l'accueil de <https://fdc41.com/>, en particulier la succession accès rapides puis actualités. Cette référence porte sur la hiérarchie de l'accueil ; elle ne constitue pas une demande de copie graphique.
 
-La piste 8 `v2-folders` est la direction de travail initiale. Le 19 novembre 2026, l’utilisateur demande une palette rapprochée du logo fourni (verts, bleu et brun), ainsi que la composition d’accueil issue de son croquis. Le 12 décembre 2026, il fournit la charte graphique et demande de l'appliquer avec une lecture confortable et une navigation simple. Les changements de structure suggérés par les nouvelles maquettes restent à lui présenter pour validation ; ne pas en déduire une validation globale par la cliente.
+La piste 8 `v2-folders` est la direction de travail initiale. Le 19 novembre 2026, l’utilisateur demande une palette rapprochée du logo fourni (verts, bleu et brun), ainsi que la composition d’accueil issue de son croquis. Le 12 décembre 2026, il fournit la charte graphique et demande de l'appliquer avec une lecture confortable et une navigation simple. Après présentation des maquettes, il retient les changements de structure des pages « La Fédération » et « Nos formations » ; leurs chiffres et photographies restent à vérifier. Ne pas en déduire une validation globale par la cliente.
 
 ## Evidence on Hand
 

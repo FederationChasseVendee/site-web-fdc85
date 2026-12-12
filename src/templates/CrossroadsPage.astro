@@ -47,6 +47,43 @@ const allCards = [...cards, ...generatedCards]
 <PageHeader {slug} {title} {intro} image={hero} />
 <div class="container content-layout">
   <article class="prose"><Content /></article>
+  {slug === "la-federation" && (
+    <>
+      <section class="federation-figures" aria-labelledby="federation-figures-title">
+        <h2 id="federation-figures-title">La Fédération en quelques chiffres</h2>
+        <p>Repères issus du rapport d’activité 2025–2026.</p>
+        <dl>
+          <div><dt>salariés</dt><dd>22</dd></div>
+          <div><dt>chasseurs ayant validé leur permis en Vendée</dt><dd>11 902</dd></div>
+          <div><dt>territoires de chasse</dt><dd>1 589</dd></div>
+        </dl>
+        <SmartLink href="la-federation/chiffres-cles/">Consulter les chiffres et leurs sources</SmartLink>
+      </section>
+      <section class="federation-missions" aria-labelledby="federation-missions-title">
+        <h2 id="federation-missions-title">Les missions de la Fédération</h2>
+        <div class="federation-mission-list">
+          <details>
+            <summary>Missions de service public</summary>
+            <p>La Fédération prépare les candidats à l’examen et assure la validation du permis de chasser.</p>
+          </details>
+          <details>
+            <summary>Missions techniques</summary>
+            <p>Elle suit les populations, participe à la gestion des espèces et informe les chasseurs et responsables de territoires.</p>
+          </details>
+          <details>
+            <summary>Éducation à la nature et environnement</summary>
+            <p>Elle agit en faveur des habitats et conduit des actions d’éducation à la nature.</p>
+          </details>
+        </div>
+        <SmartLink href="la-federation/qui-sommes-nous/">Découvrir toutes les missions</SmartLink>
+      </section>
+      <section class="prose" aria-labelledby="federation-territoires-title">
+        <h2 id="federation-territoires-title">L’organisation territoriale</h2>
+        <p>Pour identifier l’interlocuteur compétent pour votre territoire, contactez la Fédération.</p>
+        <SmartLink href="contact/">Contacter la Fédération pour trouver son interlocuteur</SmartLink>
+      </section>
+    </>
+  )}
   <section aria-label={`Accès proposés dans ${title}`}>
     <div class="card-grid">
       {allCards.map((card) => (
@@ -56,5 +93,17 @@ const allCards = [...cards, ...generatedCards]
         </article>
       ))}
     </div>
+
+    <style>
+      .federation-figures, .federation-missions { padding: clamp(1.5rem, 3vw, 2.5rem); background: #f1e7d4; }
+      .federation-figures h2, .federation-missions h2 { margin-top: 0; }
+      .federation-figures dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.5rem; margin-block: 2rem; }
+      .federation-figures dl div { display: flex; flex-direction: column-reverse; gap: .35rem; }
+      .federation-figures dd { margin: 0; color: #0f573e; font: 700 clamp(2rem, 4vw, 3rem)/1.1 "Merriweather FDC", Georgia, serif; }
+      .federation-mission-list { display: grid; gap: .75rem; margin-block: 1.5rem; }
+      .federation-mission-list details { padding: 0 1.25rem; background: white; border: 1px solid #b7c8bb; }
+      .federation-mission-list summary { padding-block: 1rem; min-height: 48px; color: #0f573e; font-weight: 700; cursor: pointer; }
+      .federation-mission-list p { margin-top: 0; }
+    </style>
   </section>
 </div>
