@@ -259,6 +259,23 @@ if (!robots.includes(`Allow: ${new URL(base, siteUrl).pathname}`)
 }
 
 const homeHtml = readFileSync(join(distDirectory, "index.html"), "utf8");
+const homeNewsCards = homeHtml.match(/<div\b[^>]*\bid="home-news"[^>]*>([\s\S]*?<\/article>)\s*<\/div>/)?.[1];
+if (homeNewsCards) {
+  const fallbackSrc = resolvePublicUrl("assets/identite/silhouette-animaux.svg", base);
+  for (const card of homeNewsCards.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)) {
+    const articlePath = card[1].match(/<h3\b[^>]*>\s*<a\b[^>]*\bhref="([^"]+)"/)?.[1];
+    if (!articlePath) throw new Error("Lien d’article absent d’une carte d’actualité de l’accueil.");
+    const articleHtml = readFileSync(targetFor(articlePath), "utf8");
+    const articleData = Array.from(articleHtml.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),
+      ([, json]) => JSON.parse(json)).find((data) => data["@type"] === "NewsArticle");
+    if (!articleData) throw new Error(`Données de l’article absentes pour ${articlePath}.`);
+    const expectedSrc = articleData.image ? new URL(articleData.image).pathname : fallbackSrc;
+    const image = card[1].match(/<img\b[^>]*>/)?.[0];
+    if (!image?.includes(`src="${expectedSrc}"`) || !image.includes('alt=""')) {
+      throw new Error(`Image d’illustration incorrecte sur la carte d’accueil de ${articlePath}.`);
+    }
+  }
+}
 const mainHome = homeHtml.match(mainContentPattern)?.[1];
 if (!mainHome || /02\s*51\s*47\s*80\s*90|tel:/.test(mainHome)) {
   throw new Error("Les coordonnées ne doivent pas apparaître dans le contenu principal de l’accueil.");

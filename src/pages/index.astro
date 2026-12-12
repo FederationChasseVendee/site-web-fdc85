@@ -66,7 +66,9 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
         <div class="home-news-grid" id="home-news" role="region" tabindex="0" aria-label="Actualités à faire défiler">
           {latestNews.map(({ id, data: article }) => (
             <article class:list={["news-card", "home-news-card", { "news-card-uncropped": article.imagePlacement === "inline" }]}>
-              {article.image && <img src={imageUrl(article.image.src)} alt="" loading="lazy" decoding="async" />}
+              {article.image
+                ? <img src={imageUrl(article.image.src)} alt="" loading="lazy" decoding="async" />
+                : <img class="home-news-placeholder" src={imageUrl("/assets/identite/silhouette-animaux.svg")} alt="" loading="lazy" decoding="async" />}
               <div class="news-card-content">
                 <p class="news-date"><time datetime={article.date.toISOString()}>{formatFrenchDate(article.date)}</time></p>
                 <h3><SmartLink href={`${normalizeSlug(id)}/`}>{article.title}</SmartLink></h3>
@@ -179,6 +181,7 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
   .home-latest .section-heading-row { margin-bottom: 1.5rem; }
   .home-news-grid { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 1.5rem) / 2); gap: 1.5rem; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scroll-padding-inline-start: .25rem; padding: .25rem .5rem 1.25rem .25rem; }
   .home-news-card { scroll-snap-align: start; }
+  .home-news-card > .home-news-placeholder { object-fit: contain; padding: 8% 16%; background: var(--vert); }
   .home-news-card h3 { margin: 0; font: 700 1.1rem/1.3 var(--serif); }
   .home-news-card h3 :global(a) { text-decoration: none; }
   .home-news-card h3 :global(a:hover) { text-decoration: underline; }
