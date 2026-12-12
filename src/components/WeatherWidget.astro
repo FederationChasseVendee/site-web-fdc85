@@ -1,11 +1,9 @@
-<div class="weather-widget" data-weather-widget role="group" aria-label="Météo actuelle à La Roche-sur-Yon" title="Météo à La Roche-sur-Yon">
-  <span class="weather-symbol" data-weather-icon aria-hidden="true">…</span>
+<div class="weather-widget" data-weather-widget role="group" aria-label="Météo actuelle à La Roche-sur-Yon" title="Météo à La Roche-sur-Yon" hidden>
+  <span class="weather-symbol" data-weather-icon aria-hidden="true"></span>
   <div class="weather-readout">
-    <p class="weather-temperature" data-weather-temperature>—</p>
-    <p class="weather-condition" data-weather-condition>Chargement…</p>
-    <p class="weather-update" data-weather-update role="status" aria-live="polite">En attente des données météo.</p>
+    <p class="weather-temperature" data-weather-temperature></p>
+    <p class="weather-condition" data-weather-condition></p>
   </div>
-  <button class="weather-retry" type="button" data-weather-retry hidden>Réessayer</button>
 </div>
 
 <script>
@@ -32,17 +30,8 @@
     const temperature = requiredElement<HTMLElement>("[data-weather-temperature]");
     const condition = requiredElement<HTMLElement>("[data-weather-condition]");
     const icon = requiredElement<HTMLElement>("[data-weather-icon]");
-    const update = requiredElement<HTMLElement>("[data-weather-update]");
-    const retry = requiredElement<HTMLButtonElement>("[data-weather-retry]");
 
     async function loadWeather() {
-      retry.hidden = true;
-      retry.disabled = true;
-      temperature.textContent = "—";
-      condition.textContent = "Chargement…";
-      icon.textContent = "…";
-      update.hidden = false;
-      update.textContent = "En attente des données météo.";
       const controller = new AbortController();
       const timeout = window.setTimeout(() => controller.abort(), 8000);
 
@@ -84,21 +73,15 @@
         temperature.textContent = `${Math.round(current.temperature_2m)} °C`;
         condition.textContent = label;
         icon.textContent = symbol;
-        update.textContent = "";
-        update.hidden = true;
+        widget.hidden = false;
       } catch (error) {
         console.error("Impossible de charger la météo :", error);
-        icon.textContent = "!";
-        condition.textContent = "Météo indisponible";
-        update.textContent = "Connexion impossible. Réessayez.";
-        retry.hidden = false;
-        retry.disabled = false;
+        window.setTimeout(() => void loadWeather(), 10_000);
       } finally {
         window.clearTimeout(timeout);
       }
     }
 
-    retry.addEventListener("click", () => void loadWeather());
     void loadWeather();
   });
 </script>
