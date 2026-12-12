@@ -46,22 +46,16 @@ const websiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
   const heading = panel?.querySelector<HTMLElement>("#privacy-title");
   const error = panel?.querySelector<HTMLElement>("[data-privacy-error]");
   const analytics = panel?.querySelector<HTMLTemplateElement>("[data-privacy-analytics]");
-  const mediaControls = document.querySelectorAll<HTMLElement>("[data-privacy-media]");
 
   if (panel && trigger && form && details && heading && error && analytics) {
     let openedFromFooter = false;
     let analyticsStarted = false;
-    let currentChoices: Choices | null = null;
     const reflect = (choices: Choices | null) => {
-      currentChoices = choices;
       for (const service of services) {
         const allowed = choices?.[service] === true;
         const input = form.elements.namedItem(service);
         if (input instanceof HTMLInputElement) input.checked = allowed;
         document.documentElement.toggleAttribute(`data-allow-${service}`, allowed);
-      }
-      for (const controls of mediaControls) {
-        controls.hidden = document.documentElement.hasAttribute(`data-allow-${controls.dataset.privacyMedia}`);
       }
       document.dispatchEvent(new Event("fdc85:privacy-change"));
 
@@ -93,7 +87,7 @@ const websiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
     panel.hidden = initial !== null;
     trigger.hidden = false;
 
-    const save = (choices: Choices, mediaHeading?: HTMLElement | null) => {
+    const save = (choices: Choices) => {
       try {
         localStorage.setItem(storageKey, serializePreferences(choices));
         if (history.state?.fdc85PrivacyStorageFailed) {
@@ -105,10 +99,6 @@ const websiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
         console.warn("Impossible de mémoriser les préférences de confidentialité.", cause);
         panel.hidden = false;
         error.hidden = false;
-        if (mediaHeading) {
-          error.focus();
-          return;
-        }
         if (analyticsStarted) {
           history.replaceState({ ...history.state, fdc85PrivacyStorageFailed: true }, "");
         }
@@ -119,8 +109,8 @@ const websiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
       panel.hidden = true;
       error.hidden = true;
       details.open = false;
-      const focus = mediaHeading ?? (openedFromFooter ? trigger : document.getElementById("contenu"));
-      focus?.focus({ preventScroll: !mediaHeading });
+      const focus = openedFromFooter ? trigger : document.getElementById("contenu");
+      focus?.focus({ preventScroll: true });
       openedFromFooter = false;
     };
 
@@ -138,15 +128,6 @@ const websiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
       const data = new FormData(form);
       save({ analytics: data.has("analytics"), youtube: data.has("youtube"), facebook: data.has("facebook") });
     });
-    for (const controls of mediaControls) {
-      const service = controls.dataset.privacyMedia;
-      if (service !== "youtube" && service !== "facebook") continue;
-      const mediaHeading = controls.closest("article")?.querySelector("h3");
-      controls.querySelector("button")?.addEventListener("click", () => {
-        const previous = currentChoices ?? { analytics: false, youtube: false, facebook: false };
-        save({ ...previous, [service]: true }, mediaHeading);
-      });
-    }
     window.addEventListener("storage", (event) => {
       if (event.storageArea !== localStorage || (event.key !== storageKey && event.key !== null)) return;
       const updated = readPreferences(event.newValue);

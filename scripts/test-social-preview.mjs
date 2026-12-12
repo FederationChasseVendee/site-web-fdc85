@@ -28,6 +28,7 @@ test("sélectionne la dernière publication et sert sa vignette sans URL tierce"
   assert.deepEqual(preview, {
     title: "Forêt & biodiversité",
     embedUrl: "https://www.youtube-nocookie.com/embed/newest00001",
+    watchUrl: "https://www.youtube.com/watch?v=newest00001",
     thumbnail: `data:image/jpeg;base64,${Buffer.from(jpeg).toString("base64")}`,
   });
 });
@@ -52,6 +53,7 @@ test("garde le lecteur de la vidéo vérifiée si la vignette ne peut pas être 
     url === feedUrl ? new Response(feed) : new Response("<html>Indisponible</html>"),
   );
   assert.equal(preview.embedUrl, "https://www.youtube-nocookie.com/embed/newest00001");
+  assert.equal(preview.watchUrl, "https://www.youtube.com/watch?v=newest00001");
   assert.equal(preview.thumbnail, null);
   assert.equal(warn.mock.callCount(), 1);
 });
