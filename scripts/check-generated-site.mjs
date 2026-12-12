@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { extname, join, relative } from "node:path";
 import { canonicalSlug, procedures, resolvePublicUrl } from "../src/lib/routes.mjs";
+import { requireUmamiWebsiteId, UMAMI_CLOUD_SCRIPT_URL } from "../src/lib/umami.mjs";
 
 const configuredBase = process.env.ASTRO_BASE_PATH?.replace(/^\/+|\/+$/g, "");
 const base = configuredBase ? `/${configuredBase}/` : "/";
@@ -20,6 +21,8 @@ const basePath = new URL(base, `${siteUrl.replace(/\/+$/, "")}/`).pathname;
 const internalAttributePattern = /\s(?:href|src)="(\/(?!\/)[^"]*)"/g;
 const distDirectory = "dist";
 const site = JSON.parse(readFileSync("src/content/site.json", "utf8"));
+const umamiWebsiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
+const umamiSrc = ` src="${UMAMI_CLOUD_SCRIPT_URL}"`;
 
 function walk(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -73,6 +76,15 @@ for (const htmlFile of htmlFiles) {
     && html.includes('<meta name="robots" content="noindex, follow">');
   if (!canonical?.startsWith(absoluteRoot) && !redirectsToValidation) {
     throw new Error(`URL canonique absente ou hors de ${absoluteRoot} dans ${displayPath}.`);
+  }
+
+  const umamiScripts = html.match(/<script\b[^>]*>/g)
+    ?.filter((script) => script.includes(umamiSrc) || script.includes(" data-website-id=")) ?? [];
+  if (umamiScripts.length !== 1 || !umamiScripts[0].includes(umamiSrc)
+    || !umamiScripts[0].includes(` data-website-id="${umamiWebsiteId}"`)
+    || !umamiScripts[0].includes(' data-do-not-track="true"')
+    || !/\sdefer(?=\s|>)/.test(umamiScripts[0])) {
+    throw new Error(`Script Umami absent, dupliqué ou mal configuré dans ${displayPath}.`);
   }
 
   for (const image of html.matchAll(/<img\b[^>]*>/g)) {

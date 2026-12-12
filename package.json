@@ -8,8 +8,6 @@
     "build": "astro check && astro build && npm run check:generated",
     "check:generated": "node scripts/check-generated-site.mjs",
     "test:agenda": "node --test scripts/test-home-agenda.mjs",
-    "test:analytics": "node scripts/test-umami.mjs",
-    "test:visual": "node --test scripts/test-visual-workshop.mjs",
     "test:routes": "node --test scripts/test-public-routes.mjs",
     "test:social": "node --test scripts/test-social-preview.mjs",
     "preview": "astro preview"

@@ -3,7 +3,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
 import site from "../content/site.json";
-import { getUmamiConfig } from "../lib/umami.mjs";
+import { requireUmamiWebsiteId, UMAMI_CLOUD_SCRIPT_URL } from "../lib/umami.mjs";
 
 interface Props {
   title: string;
@@ -27,7 +27,7 @@ const canonical = new URL(redirectTo ?? Astro.url.pathname, Astro.site);
 const favicon = `${import.meta.env.BASE_URL}favicon.png`.replace(/\/{2,}/g, "/");
 const feed = `${import.meta.env.BASE_URL}feed.xml`.replace(/\/{2,}/g, "/");
 const socialImage = image ? new URL(`${import.meta.env.BASE_URL}${image.replace(/^\/+/, "")}`.replace(/\/{2,}/g, "/"), Astro.site) : undefined;
-const umami = getUmamiConfig(site.analytics);
+const umamiWebsiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
 ---
 
 <!doctype html>
@@ -59,15 +59,13 @@ const umami = getUmamiConfig(site.analytics);
     {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
     <meta name="twitter:card" content={socialImage ? "summary_large_image" : "summary"} />
     <title>{pageTitle}</title>
-    {umami && (
-      <script
-        is:inline
-        defer
-        src={umami.scriptUrl}
-        data-website-id={umami.websiteId}
-        data-do-not-track="true"
-      ></script>
-    )}
+    <script
+      is:inline
+      defer
+      src={UMAMI_CLOUD_SCRIPT_URL}
+      data-website-id={umamiWebsiteId}
+      data-do-not-track="true"
+    ></script>
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>

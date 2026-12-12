@@ -2,7 +2,7 @@
 
 Site Astro entièrement statique, sans serveur applicatif, compte local, formulaire de collecte ni administration. Les inscriptions, validations et espaces adhérents passent par des services externes.
 
-[PRODUCT.md](PRODUCT.md) porte les décisions produit ; le [cadrage de navigation](docs/refonte/personas-et-navigation.md) détaille les parcours et les points à vérifier. L’atelier de comparaison reste indépendant du site public.
+[PRODUCT.md](PRODUCT.md) porte les décisions produit ; le [cadrage de navigation](docs/refonte/personas-et-navigation.md) détaille les parcours et les points à vérifier.
 
 ## Développement
 
@@ -21,12 +21,9 @@ Le build exécute le contrôle Astro/TypeScript, génère les pages et vérifie 
 
 ```sh
 npm run test:agenda
-npm run test:analytics
 npm run test:routes
 npm run test:social
 ```
-
-Lancer `test:analytics` à part : il réécrit temporairement `src/content/site.json` et reconstruit `dist`. `npm run test:visual` teste uniquement l’atelier, hors build public.
 
 Les contrôles automatiques ne constituent pas une certification WCAG. Vérifier également la navigation clavier, le menu mobile, le zoom et les annonces avec un lecteur d’écran.
 
@@ -60,7 +57,7 @@ Les contenus historiques sont préservés sans être présentés comme une valid
 
 Le site génère `sitemap.xml`, `robots.txt` et `feed.xml` sous la base configurée. Les articles conservent canonique, OpenGraph et données `NewsArticle` ; les pages de redirection ne sont pas indexées.
 
-La configuration Umami existante est conservée dans `src/content/site.json > analytics`. Mettre `enabled: false` pour désactiver le suivi. Si activé, seul le script officiel `https://cloud.umami.is/script.js` est chargé avec `defer` et `data-do-not-track="true"`. Le Website ID est public ; ne pas ajouter de clé API ou de secret. Le build refuse une activation avec un identifiant invalide. Faire confirmer les obligations de confidentialité applicables avant publication.
+Le site utilise Umami avec le Website ID public de `src/content/site.json > analytics.websiteId`. Le build exige un identifiant valide et vérifie que chaque page générée charge une seule fois le script officiel avec `defer` et `data-do-not-track="true"`. Ne pas ajouter de clé API ou de secret. Faire confirmer les obligations de confidentialité applicables avant publication.
 
 ## Publication
 

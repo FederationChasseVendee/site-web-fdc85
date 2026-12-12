@@ -6,10 +6,6 @@ Cette première étape décide de ce que les visiteurs doivent pouvoir trouver e
 
 **Le menu provisoire reprend les sept rubriques du PDF « Arborescence - 111226 ».** Les actions restent dans « Vos démarches » ; les autres rubriques peuvent y renvoyer sans dupliquer les pages. L'accueil garde les accès rapides avant les actualités. Les personas servent à concevoir et tester les parcours ; le visiteur n'a pas à sélectionner un profil pour entrer.
 
-Pour comparer les directions visuelles, un [atelier interactif](propositions-visuelles.html) accompagne ce cadrage. Il présente douze nouvelles compositions, dont deux bandeaux d'accès rapides en grands ronds, et conserve la première série de dix pistes avec ses éventuels avis. Les retours des deux séries sont enregistrés séparément dans le navigateur et réunis dans l'export Markdown ; ils ne sont pas envoyés à un serveur. Il s'agit de maquettes de discussion, pas d'une identité validée.
-
-Ouvrir l'atelier depuis la copie complète du dépôt : il charge ses fichiers CSS et JavaScript voisins et, pour trois nouvelles pistes, des photographies locales déjà présentes dans `public/assets/`. Le choix des images et leurs droits restent à vérifier avant toute publication.
-
 **Ce qui change depuis la version 1 :** Passer mon permis et Se former rejoignent Mes démarches comme entrées d'action. Les dégâts distinguent grand gibier et DECLADOM ; les pertes distinguent permis et arme. « Se connecter à mon espace » conduit à l'accès unique « Espace Adhérent ». « Devenir chasseur » propose aussi des liens directs pour passer et valider le permis.
 
 ## 1. Ce qui est confirmé et ce qui reste proposé
