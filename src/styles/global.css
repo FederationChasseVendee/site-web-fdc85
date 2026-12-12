@@ -114,14 +114,11 @@ p { max-width: 70ch; }
 .menu-sections .menu-list a { font-weight: 700; }
 .menu-shortcuts .menu-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .75rem; }
 
-.weather-widget { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 .4rem; min-width: 0; font-size: .8125rem; }
+.weather-widget:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 .4rem; min-width: 0; font-size: .8125rem; }
 .weather-symbol { font-size: 1.2rem; line-height: 1; }
 .weather-readout { display: flex; gap: .35rem; min-width: 0; }
-.weather-temperature, .weather-condition, .weather-update { margin: 0; line-height: 1.25; }
+.weather-temperature, .weather-condition { margin: 0; line-height: 1.25; }
 .weather-temperature { font-weight: 700; white-space: nowrap; }
-.weather-update { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
-.weather-retry { min-height: 32px; padding: .2rem .5rem; border: 1px solid currentColor; border-radius: .25rem; background: transparent; color: inherit; cursor: pointer; font: inherit; font-weight: 700; }
-.weather-retry[hidden] { display: none; }
 
 /* Bandeau de page : photo pleine largeur, titre sur bande ocre */
 .page-hero { position: relative; display: flex; align-items: flex-end; min-height: clamp(15rem, 24vw, 19rem); padding-top: calc(var(--topbar) + 7rem); overflow: hidden; background: var(--vert); color: var(--white); }
