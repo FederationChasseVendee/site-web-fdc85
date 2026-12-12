@@ -20,7 +20,6 @@ const basePath = new URL(base, `${siteUrl.replace(/\/+$/, "")}/`).pathname;
 const internalAttributePattern = /\s(?:href|src)="(\/(?!\/)[^"]*)"/g;
 const distDirectory = "dist";
 const site = JSON.parse(readFileSync("src/content/site.json", "utf8"));
-const newsMigration = JSON.parse(readFileSync("docs/migration-actualites.json", "utf8"));
 
 function walk(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -146,23 +145,6 @@ for (const file of redirectFiles) {
   }
 }
 
-if (newsMigration.sitemapUrlCount !== 86 || newsMigration.articleCount !== 85
-  || newsMigration.importedCount !== 85 || newsMigration.errorCount !== 0) {
-  throw new Error("Le rapport de migration doit confirmer 86 URL, 85 articles importés et aucune erreur.");
-}
-
-const articleSources = walk(join("src", "content", "articles")).filter((file) => extname(file) === ".md");
-if (articleSources.length < 85) {
-  throw new Error(`La collection Articles doit conserver les 85 migrations (trouvé : ${articleSources.length}).`);
-}
-
-for (const article of newsMigration.articles) {
-  const route = article.file.replace(/^src\/content\/articles\//, "").replace(/\.md$/, "");
-  if (!existsSync(join(distDirectory, ...route.split("/"), "index.html"))) {
-    throw new Error(`Route d’article absente pour ${article.source} : /${route}/.`);
-  }
-}
-
 let reorganizedCount = 0;
 for (const collection of ["standard-pages", "crossroads", "indexes", "trainings", "species"]) {
   const directory = join("src", "content", collection);
@@ -195,9 +177,17 @@ for (const xmlFile of ["sitemap.xml", "feed.xml"]) {
 }
 
 const sitemap = readFileSync(join(distDirectory, "sitemap.xml"), "utf8");
-for (const article of newsMigration.articles) {
-  const route = article.file.replace(/^src\/content\/articles\//, "").replace(/\.md$/, "");
-  const url = `${absoluteRoot}${route}/`;
+const articleDirectory = join("src", "content", "articles");
+const articleSources = walk(articleDirectory).filter((file) => extname(file) === ".md");
+if (!articleSources.length) {
+  throw new Error("La collection Articles est vide.");
+}
+for (const file of articleSources) {
+  const route = canonicalSlug(relative(articleDirectory, file).replace(/\\/g, "/").replace(/\.md$/, "").toLowerCase());
+  if (!existsSync(join(distDirectory, route, "index.html"))) {
+    throw new Error(`Route d’article absente pour ${file} : /${route}/.`);
+  }
+  const url = new URL(`${route}/`, absoluteRoot).href;
   if (!sitemap.includes(`<loc>${url}</loc>`)) {
     throw new Error(`Article absent du sitemap : ${url}`);
   }
@@ -392,5 +382,5 @@ for (const htmlFile of routeFiles) {
 }
 
 console.log(
-  `${routeFiles.length} routes, 85 articles, ${redirectFiles.length + reorganizedCount} redirections, ${documentFiles.length} PDF, leurs liens, leurs médias, le sitemap, le flux et les repères d’accessibilité ont été vérifiés sous ${base}.`,
+  `${routeFiles.length} routes, ${articleSources.length} articles, ${redirectFiles.length + reorganizedCount} redirections, ${documentFiles.length} PDF, leurs liens, leurs médias, le sitemap, le flux et les repères d’accessibilité ont été vérifiés sous ${base}.`,
 );

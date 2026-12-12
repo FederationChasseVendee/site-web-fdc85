@@ -389,21 +389,7 @@ Présenter uniquement les libellés et l'arborescence, sans expliquer où clique
 
 Critère de décision : les tâches prioritaires ne doivent pas nécessiter une explication de notre classement. En cas de confusion récurrente, modifier les libellés ou les regroupements avant de dessiner le menu. Ne pas afficher un taux de réussite tant que les tests n'ont pas eu lieu.
 
-## 11. Brief pour la prochaine étape
-
-- **Travail du visiteur :** accéder aux démarches, comprendre un parcours d'entrée ou consulter une information de référence. Accueil orienté action ; pages d'explication orientées lecture.
-- **Structure proposée :** accès rapides → actualités → découverte ; coordonnées dans le pied de page commun et sur « Nous contacter ». Six rubriques dont Mes démarches avec les huit actions demandées. Devenir chasseur comporte des liens directs pour passer et valider le permis vers les mêmes démarches.
-- **Périmètre futur :** site public statique et code propre ; aucune édition sur le site, aucun compte local, aucun téléservice recréé. Contenus et URL historiques à auditer et migrer.
-- **Direction visuelle :** non choisie. Ne pas confondre cette proposition de navigation avec une maquette validée, ni imposer les tokens du site actuel.
-- **À faire valider :** libellés et ordre du menu, raccourcis de l'accueil, publics complémentaires et périmètre du persona administratif. Ensuite seulement : direction visuelle, maquette et implémentation de la copie propre.
-
 ## Sources
-
-### Mise en œuvre provisoire — 1 novembre 2026
-
-**Décision utilisateur confirmée :** implémenter le site public statique avec le visuel 8 « dossiers ouverts », sans attendre la validation graphique de la cliente. Cette demande dépasse la limite antérieure au seul cadrage ; elle ne vaut ni validation de l’identité par la cliente ni autorisation de fusionner ou de publier.
-
-**Réalisé sur la branche de refonte :** six rubriques, huit démarches visibles, sous-choix dégâts/pertes/espaces distincts ; liens identiques vers passer et valider le permis depuis Devenir chasseur ; accès rapides avant actualités ; suppression de Pages CMS et des accès `/admin`, conservation des services externes. Les contenus gardent une destination principale par le routage `src/lib/routes.mjs` ; les anciennes adresses produisent une redirection statique. L’atelier reste indépendant et ses nouvelles variantes circulaires sont conservées sans être utilisées sur le site.
 
 **Vérifications éditoriales et de destination — 1 novembre 2026 :** la page officielle [Se former](https://chasseur-vendeen.fr/je-suis-chasseur/se-former/) et les fiches de formation ont servi à recouper les tarifs, cautions et dates annoncées ; chaque fiche publique renvoie maintenant à la page officielle correspondante, ou au contact lorsque la Fédération ne publie pas de date ou de tarif. La [page Passer son permis](https://chasseur-vendeen.fr/je-veux-devenir-chasseur/passer-son-permis/) publie les dates, pièces et tarifs actualisés ; l’inscription s’effectue sur le [portail OFB](https://permischasser.ofb.fr/). La [page de validation](https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85) est bien le service externe de la Fédération de la Vendée. Les [horaires et coordonnées](https://chasseur-vendeen.fr/contactez-nous/) sont repris de la page officielle de contact. Les dates générales de chasse 2026-2027 ont été comparées à la [page officielle des dates](https://chasseur-vendeen.fr/connaitre-la-reglementation/les-dates-de-chasse/) ; les arrêtés et leurs modifications restent la référence avant chaque sortie.
 
@@ -413,18 +399,9 @@ La [fiche officielle de chasse à l’arc](https://chasseur-vendeen.fr/58035-2/)
 
 **Accès adhérent vérifié le 1 novembre 2026 :** la page d’accueil officielle de la Fédération renvoie vers RETRIEVER, dont la [page de connexion](https://fdc85-2.retriever-ea.fr/html/Connexion.aspx) précise les publics concernés et les identifiants. L’ancienne adresse `https://fdc85.retriever-ea.fr/` redirige vers une page de maintenance et n’est pas proposée comme accès.
 
-**Contrôles historiques du site généré — 1 novembre 2026, commit `df5de30` :** `npm run build` réussit avec l’ancienne base GitHub Pages et avec une publication à la racine ; `astro check` et `check-generated-site.mjs` valident dans les deux cas 327 routes, 85 articles, 141 redirections, 59 PDF, liens, médias, sitemap, flux et repères d’accessibilité. `npm run test:routes` réussit (3 tests). Dans le HTML généré, aucune page ne contient « TODO », « reste à confirmer », « à confirmer avant » ou « à vérifier avant », ni l’ancienne adresse `fdc85.retriever-ea.fr`, ni d’accès « Espace maître d’équipage ». Les 11 liens qui renvoyaient à leur propre page ont été retirés ; la ressource utile de la page restauration bocagère est conservée.
-
-La note sur les droits photographiques de l’atelier concerne les images utilisées dans des maquettes de discussion, pas le site public. Ces maquettes ne sont pas intégrées à l’implémentation ; aucune nouvelle image de l’atelier n’est publiée par ce chantier.
-
-La piste 8 reste une **direction de travail provisoire** : prune `#39365e`, lilas par dossier et fond ivoire `#f5f2f8`, caractères système lisibles, liens exposés, dossiers empilés sur mobile. La validation cliente demeure ouverte ; aucun `DESIGN.md` n’est créé.
-
-**Compacité équilibrée approuvée par l’utilisateur :** raccourcir les bandeaux et l’en-tête, resserrer les dossiers, rapprocher les sous-choix de leur action et conserver les textes d’action à 18 px ainsi que les cibles d’au moins 44 px. Les six rubriques, huit actions et distinctions restent visibles ; ce réglage ne valide pas l’identité graphique auprès de la cliente.
-
-Mesures de la version compacte : en-tête 81 px, bandeau environ 175 px sur les viewports de contrôle 1280 et 1440 px ; tous les choix des dossiers se terminent vers 683 px et le bloc suivant commence vers 715 px. Le contrôle de reflow couvre 320, 390, 768, 1280 et 1440 px sans débordement horizontal.
+**Compacité approuvée pour les accès rapides :** garder les textes d’action à 18 px et des cibles d’au moins 44 px. Ce réglage ne valide pas l’identité graphique auprès de la cliente.
 
 - Brief, confirmation initiale et révisions utilisateur du bloc Mes démarches et des liens dans Devenir chasseur, le 1 novembre 2026.
 - PDF joint « Mon premier tableau » : image d'arborescence sur une page, consultée après extraction de son image intégrée. Le fichier source n'est pas copié dans le dépôt.
 - `src/content/site.json`, `src/pages/index.astro`, `src/content/standard-pages/`, `src/content/indexes/`, `src/content/trainings/` et inventaire des collections ; l’ancien `home.json` est conservé dans l’historique Git.
-- `docs/migration-wordpress.md` et `README.md` pour le périmètre historique.
 - <https://fdc41.com/> : référence cliente pour la séquence de l'accueil ; aucun actif graphique repris.

@@ -4,7 +4,6 @@
 
 - Lire `PRODUCT.md` pour le périmètre et les contraintes confirmés.
 - Lire `docs/refonte/personas-et-navigation.md` pour les personas, les parcours, le regroupement des contenus et les propositions à valider.
-- Les documents de migration décrivent l'existant ; ils ne prescrivent pas le futur site.
 - Distinguer explicitement une décision confirmée, une proposition et un point à vérifier.
 - Actualiser ces documents lorsqu'une décision est validée. Ne pas créer une autorité concurrente.
 
