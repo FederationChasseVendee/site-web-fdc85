@@ -6,7 +6,7 @@ import { requireUmamiWebsiteId, UMAMI_CLOUD_SCRIPT_URL } from "../lib/umami.mjs"
 const websiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
 ---
 
-<!-- Bandeau non modal, avec la même mise en avant pour le refus et l’acceptation. -->
+<!-- Bandeau non modal, avec deux choix directs de même contraste. -->
 <section id="preferences-confidentialite" class="privacy-preferences" aria-labelledby="privacy-title" data-privacy-panel hidden>
   <div class="container privacy-content">
     <div>
@@ -29,7 +29,7 @@ const websiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
         <button type="submit" class="button button-outline">Enregistrer mes choix</button>
       </details>
     </form>
-    <p data-privacy-error role="status" hidden>Ce navigateur n’a pas pu mémoriser vos choix.</p>
+    <p data-privacy-error role="status" tabindex="-1" hidden>Ce navigateur n’a pas pu mémoriser vos choix.</p>
   </div>
   <template data-privacy-analytics>
     <script is:inline src={UMAMI_CLOUD_SCRIPT_URL} data-website-id={websiteId} data-do-not-track="true"></script>
@@ -46,16 +46,22 @@ const websiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
   const heading = panel?.querySelector<HTMLElement>("#privacy-title");
   const error = panel?.querySelector<HTMLElement>("[data-privacy-error]");
   const analytics = panel?.querySelector<HTMLTemplateElement>("[data-privacy-analytics]");
+  const mediaControls = document.querySelectorAll<HTMLElement>("[data-privacy-media]");
 
   if (panel && trigger && form && details && heading && error && analytics) {
     let openedFromFooter = false;
     let analyticsStarted = false;
+    let currentChoices: Choices | null = null;
     const reflect = (choices: Choices | null) => {
+      currentChoices = choices;
       for (const service of services) {
         const allowed = choices?.[service] === true;
         const input = form.elements.namedItem(service);
         if (input instanceof HTMLInputElement) input.checked = allowed;
         document.documentElement.toggleAttribute(`data-allow-${service}`, allowed);
+      }
+      for (const controls of mediaControls) {
+        controls.hidden = document.documentElement.hasAttribute(`data-allow-${controls.dataset.privacyMedia}`);
       }
       document.dispatchEvent(new Event("fdc85:privacy-change"));
 
@@ -87,7 +93,7 @@ const websiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
     panel.hidden = initial !== null;
     trigger.hidden = false;
 
-    const save = (choices: Choices) => {
+    const save = (choices: Choices, mediaHeading?: HTMLElement | null) => {
       try {
         localStorage.setItem(storageKey, serializePreferences(choices));
         if (history.state?.fdc85PrivacyStorageFailed) {
@@ -97,7 +103,12 @@ const websiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
         }
       } catch (cause) {
         console.warn("Impossible de mémoriser les préférences de confidentialité.", cause);
+        panel.hidden = false;
         error.hidden = false;
+        if (mediaHeading) {
+          error.focus();
+          return;
+        }
         if (analyticsStarted) {
           history.replaceState({ ...history.state, fdc85PrivacyStorageFailed: true }, "");
         }
@@ -108,8 +119,9 @@ const websiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
       panel.hidden = true;
       error.hidden = true;
       details.open = false;
-      if (openedFromFooter) trigger.focus({ preventScroll: true });
-      else document.getElementById("contenu")?.focus({ preventScroll: true });
+      const focus = mediaHeading ?? (openedFromFooter ? trigger : document.getElementById("contenu"));
+      focus?.focus({ preventScroll: !mediaHeading });
+      openedFromFooter = false;
     };
 
     trigger.addEventListener("click", () => {
@@ -126,6 +138,15 @@ const websiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
       const data = new FormData(form);
       save({ analytics: data.has("analytics"), youtube: data.has("youtube"), facebook: data.has("facebook") });
     });
+    for (const controls of mediaControls) {
+      const service = controls.dataset.privacyMedia;
+      if (service !== "youtube" && service !== "facebook") continue;
+      const mediaHeading = controls.closest("article")?.querySelector("h3");
+      controls.querySelector("button")?.addEventListener("click", () => {
+        const previous = currentChoices ?? { analytics: false, youtube: false, facebook: false };
+        save({ ...previous, [service]: true }, mediaHeading);
+      });
+    }
     window.addEventListener("storage", (event) => {
       if (event.storageArea !== localStorage || (event.key !== storageKey && event.key !== null)) return;
       const updated = readPreferences(event.newValue);
@@ -137,17 +158,19 @@ const websiteId = requireUmamiWebsiteId(site.analytics?.websiteId);
 </script>
 
 <style>
-  .privacy-preferences { position: sticky; inset-block-end: 0; z-index: 15; max-block-size: 65dvh; overflow-y: auto; border-block-start: 1px solid var(--sable); background: var(--sable-clair); }
+  .privacy-preferences { position: sticky; inset-block-end: 0; z-index: 15; max-block-size: 65dvh; overflow-y: auto; border-block-start: 2px solid var(--sable); background: var(--vert); color: var(--white); }
   .privacy-content { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .5rem 1.5rem; padding-block: .85rem max(.85rem, env(safe-area-inset-bottom)); }
   .privacy-content > div { flex: 1 1 26rem; }
   form { flex: 1 1 17rem; max-width: 22rem; }
-  h2 { margin: 0 0 .25rem; color: var(--vert); font-size: 1.15rem; }
+  h2 { margin: 0 0 .25rem; color: inherit; font-size: 1.15rem; }
   p { max-width: 70ch; margin: 0; }
+  p :global(a) { color: inherit; }
+  :focus-visible { outline-color: var(--sable); }
   .privacy-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .privacy-actions .button { flex: 1 1 8rem; min-height: 44px; padding: .5rem .7rem; text-transform: none; letter-spacing: normal; font-family: var(--sans); }
-  summary { width: fit-content; padding-block: .65rem; min-height: 44px; cursor: pointer; color: var(--vert); font-weight: 700; }
+  .button { min-height: 44px; padding: .5rem .7rem; border-color: var(--sable); color: var(--vert); text-transform: none; letter-spacing: normal; font-family: var(--sans); cursor: pointer; }
+  summary { width: fit-content; padding-block: .65rem; min-height: 44px; cursor: pointer; font-weight: 700; }
   fieldset { margin: 0 0 .75rem; padding: 0; border: 0; }
   label { display: flex; align-items: center; gap: .65rem; min-height: 44px; cursor: pointer; }
-  input { flex: none; inline-size: 1.25rem; block-size: 1.25rem; accent-color: var(--vert); }
+  input { flex: none; inline-size: 1.25rem; block-size: 1.25rem; accent-color: var(--sable); }
   [data-privacy-error] { flex-basis: 100%; }
 </style>

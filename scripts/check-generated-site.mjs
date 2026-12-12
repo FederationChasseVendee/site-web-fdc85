@@ -253,6 +253,11 @@ const youtubeTemplates = templates.filter((content) =>
 if (youtubeTemplates.length !== (hasPlayer ? 1 : 0)) {
   throw new Error("Le lecteur YouTube différé doit cibler une vidéo sans lecture automatique.");
 }
+const mediaControls = [...activeSocialHtml.matchAll(/<div\b[^>]*data-privacy-media="(youtube|facebook)"[^>]*\shidden\b[^>]*>[\s\S]*?<button\b[^>]*aria-describedby="\1-consent"/g)]
+  .map(([, service]) => service);
+if (mediaControls.join(",") !== (hasPlayer ? "youtube,facebook" : "facebook")) {
+  throw new Error("Chaque module social disponible doit proposer son propre bouton de consentement.");
+}
 const facebookSrc = templates
   .map((content) => content.match(/\bsrc="(https:\/\/www\.facebook\.com\/plugins\/page\.php\?[^"]+)"/)?.[1])
   .find(Boolean);

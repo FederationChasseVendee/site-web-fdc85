@@ -26,7 +26,7 @@ facebookPlugin.search = new URLSearchParams({
   <h2 id="social-title" class="script-title">Suivez la Fédération</h2>
   <div class="social-previews-layout">
     <article aria-labelledby="youtube-title">
-      <h3 id="youtube-title">{video ? "Notre dernière vidéo" : "Sur YouTube"}</h3>
+      <h3 id="youtube-title" tabindex="-1">{video ? "Notre dernière vidéo" : "Sur YouTube"}</h3>
       {video ? (
         <div class="video-player" data-social-embed="youtube">
           {video.thumbnail && (
@@ -45,11 +45,20 @@ facebookPlugin.search = new URLSearchParams({
       ) : (
         <p>L’aperçu de la dernière vidéo est indisponible.</p>
       )}
+      {video && (
+        <div class="social-consent" data-privacy-media="youtube" hidden>
+          <p id="youtube-consent">En activant le lecteur, vous autorisez YouTube à charger la vidéo et à utiliser ses traceurs.</p>
+          <button type="button" class="button button-outline" aria-describedby="youtube-consent">Activer le lecteur YouTube</button>
+        </div>
+      )}
     </article>
     <article aria-labelledby="facebook-title">
-      <h3 id="facebook-title">Sur Facebook</h3>
+      <h3 id="facebook-title" tabindex="-1">Sur Facebook</h3>
       <div class="facebook-preview" data-social-embed="facebook" style={`--facebook-height: ${facebookHeight}px`}>
-        <p>Retrouvez les publications de la Fédération via le lien Facebook ci-dessous.</p>
+        <div class="social-consent" data-privacy-media="facebook" hidden>
+          <p id="facebook-consent">En activant le module, vous autorisez Facebook à charger ses publications et à utiliser ses traceurs.</p>
+          <button type="button" class="button button-outline" aria-describedby="facebook-consent">Activer le module Facebook</button>
+        </div>
         <template>
           <iframe
             src={facebookPlugin.href}
@@ -119,8 +128,10 @@ facebookPlugin.search = new URLSearchParams({
   .video-player img { object-fit: cover; }
   .facebook-preview { max-width: 500px; align-self: center; }
   .facebook-preview[data-embed-enabled] { min-height: var(--facebook-height); }
-  .facebook-preview[data-embed-enabled] > p { display: none; }
   .facebook-preview iframe { display: block; width: 100%; border: 0; }
+  .social-consent { margin-block: .75rem; }
+  .social-consent p { margin: 0 0 .5rem; }
+  .social-consent button { cursor: pointer; }
   @media (max-width: 44rem) {
     .social-previews-layout { grid-template-columns: 1fr; }
   }

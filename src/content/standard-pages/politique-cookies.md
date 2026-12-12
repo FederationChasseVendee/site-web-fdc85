@@ -14,6 +14,8 @@ links:
 
 Vous pouvez tout accepter, tout refuser ou choisir les services à autoriser. Aucun de ces trois services ne se charge sans votre accord. Votre choix, y compris un refus, reste dans le stockage local de votre navigateur et est utilisé pendant 180 jours. Vous pouvez le modifier ou retirer votre accord à tout moment avec « Gérer mes choix de confidentialité » en pied de page.
 
+Les boutons « Activer le lecteur YouTube » et « Activer le module Facebook » autorisent uniquement le service indiqué, sans modifier vos autres choix.
+
 ## Services facultatifs
 
 - **Umami Cloud** mesure la fréquentation du site. D’après sa [politique de confidentialité](https://umami.is/privacy), Umami traite notamment l’adresse IP pour fournir le service et calculer des identifiants de visite.
