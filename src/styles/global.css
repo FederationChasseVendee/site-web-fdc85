@@ -315,7 +315,7 @@ p { max-width: 70ch; }
   .menu-shortcuts .menu-list { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 24rem) {
-  .topbar-inner { gap: .375rem; }
+  .topbar-inner { gap: .25rem; padding-right: 5.25rem; }
   .sun-times, .weather-symbol { display: none; }
   .weather-widget:not([hidden]) { grid-template-columns: 1fr; }
 }
