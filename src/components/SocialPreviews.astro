@@ -8,6 +8,18 @@ const facebook = site.socialLinks.find((link) => link.label === "Facebook");
 if (!youtube || !facebook) throw new Error("Liens YouTube ou Facebook manquants.");
 
 const video = await getYouTubePreview(youtube.url);
+const facebookHeight = 520;
+const facebookPlugin = new URL("https://www.facebook.com/plugins/page.php");
+facebookPlugin.search = new URLSearchParams({
+  href: facebook.url,
+  tabs: "timeline",
+  height: String(facebookHeight),
+  small_header: "true",
+  hide_cover: "true",
+  adapt_container_width: "true",
+  show_facepile: "false",
+  locale: "fr_FR",
+}).toString();
 ---
 
 <section class="container social-previews" aria-labelledby="social-title">
@@ -16,7 +28,7 @@ const video = await getYouTubePreview(youtube.url);
   <div class="social-previews-layout">
     <article aria-labelledby="youtube-title">
       {video ? (
-        <div class="video-player" data-youtube-player>
+        <div class="video-player" data-social-embed="youtube">
           {video.thumbnail && (
             <img src={video.thumbnail} alt="" width="480" height="360" loading="lazy" decoding="async" />
           )}
@@ -37,7 +49,16 @@ const video = await getYouTubePreview(youtube.url);
     </article>
     <div class="social-network-links">
       <h3>Sur Facebook</h3>
-      <p>Retrouvez les publications de la Fédération sur sa page Facebook.</p>
+      <div class="facebook-preview" data-social-embed="facebook" style={`--facebook-height: ${facebookHeight}px`}>
+        <template>
+          <iframe
+            src={facebookPlugin.href}
+            title="Publications Facebook de la Fédération"
+            height={facebookHeight}
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </template>
+      </div>
       <SmartLink class="social-facebook" href={facebook.url}>Voir la page Facebook</SmartLink>
       <div class="social-other-networks">
         <p>Retrouvez-nous aussi sur</p>
@@ -52,15 +73,26 @@ const video = await getYouTubePreview(youtube.url);
 </section>
 
 <script>
-  const player = document.querySelector<HTMLElement>("[data-youtube-player]");
-  const template = player?.querySelector("template");
-  if (player && template && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting || entry.intersectionRatio < 0.01) return;
-      observer.disconnect();
-      player.append(template.content.cloneNode(true));
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting, intersectionRatio } of entries) {
+        if (!isIntersecting || intersectionRatio < 0.01) continue;
+        observer.unobserve(target);
+        const source = target.querySelector("template")?.content.querySelector("iframe");
+        if (!source) continue;
+        const frame = document.importNode(source, true);
+        if (target.matches('[data-social-embed="facebook"]')) {
+          const url = new URL(frame.src);
+          url.searchParams.set("width", String(Math.max(180, Math.floor(target.clientWidth))));
+          frame.src = url.href;
+        }
+        target.append(frame);
+      }
     }, { threshold: 0.01 });
-    observer.observe(player);
+    for (const target of document.querySelectorAll("[data-social-embed]")) {
+      target.setAttribute("data-embed-enabled", "");
+      observer.observe(target);
+    }
   }
 </script>
 
@@ -73,6 +105,9 @@ const video = await getYouTubePreview(youtube.url);
   .video-player img { object-fit: cover; }
   :global(.social-link) { display: inline-flex; align-items: center; min-height: 44px; color: var(--ocre-fonce); font-weight: 700; }
   .social-network-links { align-self: start; padding: clamp(1.25rem, 3vw, 1.75rem); border: 1px solid var(--ocre); border-radius: .75rem; background: var(--white); box-shadow: var(--shadow); }
+  .facebook-preview { max-width: 500px; }
+  .facebook-preview[data-embed-enabled] { min-height: var(--facebook-height); margin-bottom: 1rem; }
+  .facebook-preview iframe { display: block; width: 100%; border: 0; }
   .social-network-links p { margin: 0 0 1rem; }
   .social-network-links :global(.social-facebook) { display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.2rem; border-radius: .5rem; background: var(--ocre); color: var(--white); font-weight: 700; text-decoration: none; }
   .social-network-links :global(.social-facebook:hover) { text-decoration: underline; }

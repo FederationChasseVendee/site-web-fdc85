@@ -211,9 +211,10 @@ if (!mainHome || /02\s*51\s*47\s*80\s*90|tel:/.test(mainHome)) {
   throw new Error("Les coordonnées ne doivent pas apparaître dans le contenu principal de l’accueil.");
 }
 const socialPreviews = mainHome.match(/<section\b[^>]*aria-labelledby="social-title"[^>]*>[\s\S]*?<\/section>/)?.[0];
-const hasPlayer = /\sdata-youtube-player\b/.test(socialPreviews ?? "");
-const playerTemplate = socialPreviews?.match(/<template\b[^>]*>([\s\S]*?)<\/template>/);
-const activeSocialHtml = playerTemplate ? socialPreviews.replace(playerTemplate[0], "") : socialPreviews;
+const hasPlayer = socialPreviews?.includes('data-social-embed="youtube"');
+const templatePattern = /<template\b[^>]*>([\s\S]*?)<\/template>/g;
+const templates = [...(socialPreviews ?? "").matchAll(templatePattern)].map(([, content]) => content);
+const activeSocialHtml = socialPreviews?.replace(templatePattern, "");
 if (!socialPreviews ||
   /<(?:iframe|script|embed|object)\b|\s(?:src|srcset)="(?:https?:)?\/\//i.test(activeSocialHtml) ||
   !socialPreviews.includes('href="https://www.facebook.com/chasse85"') ||
@@ -222,8 +223,20 @@ if (!socialPreviews ||
   /<time\b|href="https:\/\/www\.youtube\.com\/watch\?/.test(socialPreviews)) {
   throw new Error("Le bloc social doit proposer un seul lien vers la chaîne YouTube, un lien Facebook et aucun lecteur actif ni date de publication dans le HTML initial.");
 }
-if (hasPlayer ? !/src="https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}"/.test(playerTemplate?.[1] ?? "") : playerTemplate) {
+const youtubeTemplates = templates.filter((content) =>
+  /src="https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}"/.test(content));
+if (youtubeTemplates.length !== (hasPlayer ? 1 : 0)) {
   throw new Error("Le lecteur YouTube différé doit cibler une vidéo sans lecture automatique.");
+}
+const facebookSrc = templates
+  .map((content) => content.match(/\bsrc="(https:\/\/www\.facebook\.com\/plugins\/page\.php\?[^"]+)"/)?.[1])
+  .find(Boolean);
+const facebookPlugin = facebookSrc ? new URL(facebookSrc.replaceAll("&amp;", "&")) : null;
+if (templates.length !== youtubeTemplates.length + 1 ||
+  !socialPreviews.includes('data-social-embed="facebook"') ||
+  facebookPlugin?.searchParams.get("href") !== "https://www.facebook.com/chasse85" ||
+  facebookPlugin.searchParams.get("tabs") !== "timeline") {
+  throw new Error("Le bloc Facebook doit différer le chargement du fil officiel de la Fédération.");
 }
 if (homeHtml.indexOf('class="home-folders') > homeHtml.indexOf('class="section news-section')) {
   throw new Error("Les démarches doivent précéder les actualités.");
