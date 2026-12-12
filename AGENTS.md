@@ -38,9 +38,12 @@ La moyenne d'âge élevée appelle une lecture confortable, pas une police surdi
 
 ## Direction visuelle
 
-Appliquer la charte fournie et s'approcher des maquettes FDC 85 pour la composition et les composants, sans supposer leur validation globale par la cliente. Le skill local `.github/skills/identite-fdc85/SKILL.md` décrit les règles visuelles de travail. La référence FDC 41 concerne surtout l'ordre « accès rapides, puis actualités » ; ne pas copier son graphisme.
+- Prendre le site public actuel comme référence. Avant de modifier une interface, lire `.github/skills/identite-fdc85/SKILL.md` et regarder la page existante la plus proche. Ne pas repartir de la piste `v2-folders`, des autres variantes de l'atelier ni du graphisme FDC 41.
+- Réutiliser les jetons de `src/styles/global.css` et les composants ou modèles existants (`PageHeader`, `SmartLink`, carrefours, index et fiches). Ne pas recréer localement une palette, une typographie ou un style de composant équivalent. Si un nouveau motif doit servir à plusieurs pages, le définir une fois dans le système commun et documenter son usage dans le skill.
+- Préserver ce qui a rendu le site plus clair : une photo qui laisse lire les accès rapides dès l'arrivée, les actualités ensuite, et un menu où les rubriques et les raccourcis ne se mélangent pas. Ne pas reproduire une maquette en l'habillant seulement de ses couleurs : comparer d'abord la composition, l'ordre et la hiérarchie.
+- Garder les liens explicites, sans double chevron décoratif, et les textes courts. Sur ordinateur et mobile, comparer le rendu à une page de référence sans réduire le texte ni les cibles pour faire tenir le contenu. Vérifier aussi le clavier, le focus et le zoom.
 
-La piste 8 est un choix de travail provisoire demandé par l’utilisateur, pas une identité validée par la cliente. Conserver l’atelier de comparaison ; ses autres variantes ne sont pas la direction de ce chantier. Établir la direction visuelle avec la cliente avant de créer `DESIGN.md`.
+Cette référence interne ne vaut pas validation globale par la cliente. Conserver l'atelier de comparaison séparé du site public ; ne pas créer de `DESIGN.md` concurrent avant validation de la direction visuelle.
 
 ## Travail dans le dépôt
 
