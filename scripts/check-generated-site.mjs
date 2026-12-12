@@ -55,11 +55,12 @@ if (manifest.display !== "standalone" ||
   new URL(manifest.scope, manifestUrl).href !== siteRoot) {
   throw new Error("L’application installée doit s’ouvrir à la racine du site, sous la base configurée.");
 }
-for (const size of [180, 192, 512]) {
-  const icon = size === 180 ? appIcon : new URL(
-    manifest.icons.find((entry) => entry.sizes === `${size}x${size}`)?.src ?? "",
-    manifestUrl,
-  );
+for (const [size, purpose] of [[180, "apple"], [192, "any"], [512, "any"], [512, "maskable"]]) {
+  const entry = manifest.icons.find((icon) => icon.sizes === `${size}x${size}` && icon.purpose === purpose);
+  if (purpose !== "apple" && !entry?.src) {
+    throw new Error(`L’icône d’installation ${purpose} de ${size} × ${size} pixels manque au manifeste.`);
+  }
+  const icon = purpose === "apple" ? appIcon : new URL(entry.src, manifestUrl);
   const png = readFileSync(targetFor(icon));
   if (!icon.href.startsWith(siteRoot) || png.toString("ascii", 12, 16) !== "IHDR" ||
     png.readUInt32BE(16) !== size || png.readUInt32BE(20) !== size) {

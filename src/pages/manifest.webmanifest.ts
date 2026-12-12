@@ -10,9 +10,9 @@ export const GET: APIRoute = () => Response.json({
   display: "standalone",
   theme_color: "#0f573e",
   background_color: "#ffffff",
-  icons: [192, 512].map((size) => ({
-    src: `assets/identite/logos/app-${size}.png`,
-    sizes: `${size}x${size}`,
-    type: "image/png",
-  })),
+  icons: [
+    { src: "assets/identite/logos/app-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+    { src: "assets/identite/logos/app-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+    { src: "assets/identite/logos/app-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+  ],
 }, { headers: { "Content-Type": "application/manifest+json" } });
