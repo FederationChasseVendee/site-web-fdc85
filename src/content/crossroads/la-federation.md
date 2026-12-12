@@ -25,6 +25,9 @@ cards:
   - title: Partenaires
     text: Retrouver les organismes qui accompagnent ses actions.
     url: /la-federation/partenaires/
+  - title: Nos espaces naturels
+    text: Découvrir les espaces gérés ou valorisés par la Fédération.
+    url: /nature-et-biodiversite/territoires/
   - title: La revue
     text: En savoir plus sur la publication fédérale.
     url: /la-federation/revue/

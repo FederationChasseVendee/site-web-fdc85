@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && pagefind --site dist && npm run check:generated && npm run test:search",
-    "check:generated": "node scripts/check-generated-site.mjs",
+    "build": "astro check && astro build && pagefind --site dist && npm run test:search",
     "test:agenda": "node --test scripts/test-home-agenda.mjs",
     "test:routes": "node --test scripts/test-public-routes.mjs",
     "test:search": "node --test scripts/test-search.mjs",

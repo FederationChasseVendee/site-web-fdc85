@@ -4,14 +4,14 @@ description: Gestion des territoires de chasse, aménagements, suivi sanitaire e
 intro: Plans de chasse, aménagements et suivi du gibier.
 cards:
   - title: Gérer son territoire
-    text: Consulter le schéma départemental de gestion cynégétique.
-    url: /ressources/sdgc/
+    text: Comprendre le droit de chasse et retrouver les modèles de bail.
+    url: /gestion-des-territoires/gerer-son-territoire/
   - title: Plans de chasse et plans de gestion
     text: Consulter les documents de gestion par espèce.
     url: /chasser-en-vendee/gestion-cynegetique/
   - title: Aménager son territoire
-    text: Découvrir les plantations bocagères.
-    url: /nature-et-biodiversite/plantations-bocageres/
+    text: Découvrir les actions sur les haies, les jachères et les zones humides.
+    url: /gestion-des-territoires/amenager-son-territoire/
   - title: Suivi sanitaire
     text: Comprendre la surveillance des maladies de la faune sauvage.
     url: /nature-et-biodiversite/veille-sanitaire-et-maladies/
