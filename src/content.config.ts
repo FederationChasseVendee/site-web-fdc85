@@ -48,6 +48,7 @@ const pageBaseSchema = z.object({
 const standardPages = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/standard-pages" }),
   schema: pageBaseSchema.extend({
+    intro: pageBaseSchema.shape.intro.optional(),
     huntingCalendar: z.boolean().default(false),
     documents: z.array(documentSchema).default([]),
     links: z.array(linkSchema).default([]),

@@ -1,7 +1,6 @@
 ---
 title: Dates de chasse
 description: Consulter les périodes d’ouverture et de fermeture de la chasse en Vendée.
-intro: Les dates dépendent des espèces, des modes de chasse et des arrêtés applicables.
 huntingCalendar: true
 navigation:
   show: false

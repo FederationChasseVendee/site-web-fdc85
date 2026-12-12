@@ -32,6 +32,8 @@ Retirer l’édition et l’administration du site, mais préserver les contenus
 
 Ne pas inventer de règles, de tarifs, de dates, de témoignages ni de services. Revérifier les informations saisonnières et les liens externes avant publication. Signaler ce qui est ancien, indisponible ou encore à confirmer.
 
+Lors de l’import d’un nouvel arrêté d’ouverture et de clôture ou d’un autre arrêté de la saison qui modifie les périodes de chasse, mettre systématiquement à jour `src/content/hunting-season.ts` dans la même pull request : dates générales et particulières vérifiées, conditions et liens officiels. Le calendrier et l’agenda d’accueil utilisent cette source commune.
+
 Écrire de façon concise : ne pas ajouter de texte explicatif, de répétitions ou de remplissage lorsqu'une information ou une action est déjà claire. Préserver les avertissements utiles et les informations nécessaires aux démarches.
 
 La moyenne d'âge élevée appelle une lecture confortable, pas une police surdimensionnée : conserver une hiérarchie équilibrée et assez d'informations visibles. Prévoir des liens explicites, des cibles faciles à activer, un focus visible, un usage au clavier et un zoom sans perte d'information. Le bouton « Menu » présente les rubriques et les raccourcis prioritaires sans défilement sur un écran d'ordinateur courant. Les sous-rubriques restent accessibles depuis les pages de rubrique, sans dépendre du survol.
