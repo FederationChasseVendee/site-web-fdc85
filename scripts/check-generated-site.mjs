@@ -47,6 +47,27 @@ function targetFor(url) {
     : join(distDirectory, withoutBase);
 }
 
+const manifestUrl = new URL("manifest.webmanifest", siteRoot);
+const manifest = JSON.parse(readFileSync(targetFor(manifestUrl), "utf8"));
+const appIcon = new URL("assets/identite/logos/app-180.png", siteRoot);
+if (manifest.display !== "standalone" ||
+  new URL(manifest.start_url, manifestUrl).href !== siteRoot ||
+  new URL(manifest.scope, manifestUrl).href !== siteRoot) {
+  throw new Error("L’application installée doit s’ouvrir à la racine du site, sous la base configurée.");
+}
+for (const [size, purpose] of [[180, "apple"], [192, "any"], [512, "any"], [512, "maskable"]]) {
+  const entry = manifest.icons.find((icon) => icon.sizes === `${size}x${size}` && icon.purpose === purpose);
+  if (purpose !== "apple" && !entry?.src) {
+    throw new Error(`L’icône d’installation ${purpose} de ${size} × ${size} pixels manque au manifeste.`);
+  }
+  const icon = purpose === "apple" ? appIcon : new URL(entry.src, manifestUrl);
+  const png = readFileSync(targetFor(icon));
+  if (!icon.href.startsWith(siteRoot) || png.toString("ascii", 12, 16) !== "IHDR" ||
+    png.readUInt32BE(16) !== size || png.readUInt32BE(20) !== size) {
+    throw new Error(`L’icône d’installation doit être un PNG de ${size} × ${size} pixels.`);
+  }
+}
+
 const htmlFiles = walk(distDirectory).filter((file) => extname(file) === ".html");
 const routeFiles = htmlFiles.filter((file) => !file.endsWith("404.html"));
 const documentFiles = walk(join(distDirectory, "assets", "documents"))
@@ -86,6 +107,12 @@ for (const htmlFile of htmlFiles) {
   const umamiScripts = html.match(/<script\b[^>]*>/g)
     ?.filter((script) => script.includes(umamiSrc) || script.includes(" data-website-id=")) ?? [];
   const isRedirect = html.includes('<meta http-equiv="refresh"');
+  const hasManifest = html.includes(`<link rel="manifest" href="${manifestUrl.pathname}">`);
+  const hasAppleIcon = html.includes(`<link rel="apple-touch-icon" href="${appIcon.pathname}">`);
+  const hasInstallPanel = /<section\b[^>]* data-app-install hidden\b/.test(html);
+  if (isRedirect ? (hasManifest || hasAppleIcon || hasInstallPanel) : !(hasManifest && hasAppleIcon && hasInstallPanel)) {
+    throw new Error(`Déclaration ou panneau d’installation incorrect dans ${displayPath}.`);
+  }
   const analyticsTemplate = html.match(/<template data-privacy-analytics\b[^>]*>([\s\S]*?)<\/template>/)?.[1];
   if (isRedirect ? umamiScripts.length !== 0 : (
     umamiScripts.length !== 1 || !analyticsTemplate?.includes(umamiScripts[0])

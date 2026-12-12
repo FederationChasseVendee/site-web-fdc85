@@ -1,6 +1,7 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import AppInstall from "../components/AppInstall.astro";
 import PrivacyPreferences from "../components/PrivacyPreferences.astro";
 import "../styles/global.css";
 import site from "../content/site.json";
@@ -26,7 +27,8 @@ const {
 } = Astro.props;
 const pageTitle = title === "Accueil" ? `${site.shortName} — ${site.tagline}` : `${title} — ${site.shortName}`;
 const canonical = new URL(redirectTo ?? Astro.url.pathname, Astro.site);
-const favicon = `${import.meta.env.BASE_URL}favicon.png`.replace(/\/{2,}/g, "/");
+const base = import.meta.env.BASE_URL;
+const favicon = `${base}favicon.png`.replace(/\/{2,}/g, "/");
 const feed = `${import.meta.env.BASE_URL}feed.xml`.replace(/\/{2,}/g, "/");
 const socialImage = image ? new URL(`${import.meta.env.BASE_URL}${image.replace(/^\/+/, "")}`.replace(/\/{2,}/g, "/"), Astro.site) : undefined;
 ---
@@ -49,6 +51,8 @@ const socialImage = image ? new URL(`${import.meta.env.BASE_URL}${image.replace(
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/atom+xml" title={`Actualités — ${site.shortName}`} href={feed} />
     <link rel="icon" type="image/png" href={favicon} />
+    {!redirectTo && <link rel="manifest" href={`${base}manifest.webmanifest`} />}
+    {!redirectTo && <link rel="apple-touch-icon" href={`${base}assets/identite/logos/app-180.png`} />}
     <meta property="og:type" content={contentType} />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content={site.shortName} />
@@ -64,6 +68,7 @@ const socialImage = image ? new URL(`${import.meta.env.BASE_URL}${image.replace(
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <Header />
+    {!redirectTo && <AppInstall />}
     <main id="contenu" tabindex="-1" data-pagefind-body={searchable && !redirectTo ? "" : undefined}>
       <slot />
     </main>
