@@ -40,6 +40,7 @@ Le 12 décembre 2026, l’utilisateur valide une recherche statique dans la barr
 
 - Repartir d'un code propre lors de l'implémentation de la refonte.
 - Récupérer le contenu utile du site existant, sans considérer son classement ou ses composants comme des décisions à conserver.
+- Ne pas publier de rubrique ni de documents de recettes.
 - Retirer les fonctionnalités d'édition et l'administration du site lors de cette implémentation.
 - Ne pas confondre suppression de l'édition du site et suppression des accès aux espaces adhérents externes.
 - Le cadrage reste la source des parcours ; la demande explicite autorise désormais le remplacement de l’implémentation, sans perte des contenus et accès utiles.

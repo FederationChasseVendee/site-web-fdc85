@@ -19,8 +19,6 @@ links:
     url: /ressources/formulaires-et-imprimes/
   - label: Tutoriels
     url: /ressources/tutoriels/
-  - label: Recettes
-    url: /ressources/recettes/
   - label: Questions fréquentes
     url: /ressources/foire-aux-questions/
   - label: Glossaire

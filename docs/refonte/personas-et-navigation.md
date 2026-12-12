@@ -119,13 +119,13 @@ Les détails du PDF ne prouvent pas qu'une prestation ou une formation est actue
 | --- | --- | --- |
 | La Fédération | Présentation, élus, équipe, espaces naturels, publications officielles et partenaires. « Nous contacter » reste un lien commun. | Présentation du siège et du centre de formation ; éventuelles offres de recrutement. |
 | Vos démarches | Les huit entrées et leurs sous-choix ; catalogue et fiches de formation, accès à la sécurité décennale ; un seul Espace Adhérent. « Devenir chasseur » reste un raccourci vers le carrefour qui renvoie aux deux démarches du permis. | Correspondance de tous les intitulés de formation du PDF avec le catalogue et l’offre en cours. |
-| Toute la documentation | Arrêtés, réglementation, schéma de gestion, formulaires, tutoriels, recettes, foire aux questions, glossaire et annuaire. | Vérifier les guides et modèles documentaires à compléter. |
+| Toute la documentation | Arrêtés, réglementation, schéma de gestion, formulaires, tutoriels, foire aux questions, glossaire et annuaire. | Vérifier les guides et modèles documentaires à compléter. |
 | La chasse en Vendée | Calendrier, réglementation, sécurité, modes de chasse, recherche d’un territoire et associations. | Bilan de saison dédié et carte ou bourse aux territoires à vérifier. |
 | Communication & actualités | Actualités, communiqués déjà publiés, agenda, chaîne YouTube et revue. | Newsletter et couverture des archives de presse à vérifier. |
 | Vos territoires et leur gestion | Schéma et plans de gestion, plantations bocagères, suivi sanitaire, recherche du gibier blessé et informations sur les dégâts. | Vérifier les services et documents de gestion ou d’aménagement encore à rapprocher du PDF. |
 | Biodiversité et environnement | Actions, projets, sites gérés, fiches faune et milieux, animations et partenaires. | Vérifier les fiches de sites non reprises et les projets nommés dans le PDF, dont Life Palustris. |
 
-Les pages existantes gardent leur adresse et les redirections sont conservées. Le menu reprend les destinations documentées, sans lien fictif pour les sujets à compléter.
+Les pages conservées gardent leur adresse. La rubrique Recettes et ses documents sont retirés à la demande de l’utilisateur ; l’ancienne adresse `/telechargement/recettes/` renvoie vers « Toute la documentation ». Le menu reprend les destinations documentées, sans lien fictif pour les sujets à compléter.
 
 Le menu compact sépare les sept rubriques des accès rapides. Chaque rubrique s’ouvre par son seul intitulé. Les autres liens et les huit démarches restent disponibles sur leurs pages de rubrique.
 
@@ -317,7 +317,7 @@ Cette table couvre les pages standard, index et formations repérées dans le d�
 | La Fédération → Publications / revue | `documents-statutaires`, statuts, comptes, rapports ; `revue`. | Publication avec date et intitulé explicite ; distinguer dernier document et archives. |
 | Actualités | Articles et index des actualités / archives. | Articles datés ; les informations périmées restent identifiées comme telles. |
 | Nous contacter | `contact` ; renvoi depuis lieux, équipe et pages d'action. | Page utilitaire avec les coordonnées vérifiées, non enfermée dans La Fédération ; les coordonnées figurent aussi dans le pied de page commun. |
-| Tous les documents | `ressources`, `formulaires-et-imprimes`, `tutoriels`, `reglementation`, `sdgc`, `recettes`. | Index secondaire par sujets : démarches, pratique, formations, Fédération. Les recettes peuvent être liées depuis la découverte de la venaison ; elles ne justifient pas une entrée principale. |
+| Tous les documents | `ressources`, `formulaires-et-imprimes`, `tutoriels`, `reglementation`, `sdgc`. | Index secondaire par sujets : démarches, pratique, formations, Fédération. |
 | Aides transversales | FAQ, glossaire, annuaire général. | Réponses et explications contextualisées ; l'annuaire renvoie aux répertoires de référence sans dupliquer leurs données. |
 | Pied de page légal | Mentions légales, RGPD, politique cookies. | Adapter à la future architecture et aux traitements réels ; ne pas recopier des affirmations devenues inexactes. |
 | Redirections | Collection `redirects` et matrices de migration. | Préparer une correspondance anciennes/nouvelles URL lors de la refonte ; aucune suppression automatique. |
