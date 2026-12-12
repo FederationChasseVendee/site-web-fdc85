@@ -52,7 +52,7 @@ Conserver l'identité de l'organisme : Fédération Départementale des Chasseur
 
 La cliente apprécie l'accueil de <https://fdc41.com/>, en particulier la succession accès rapides puis actualités. Cette référence porte sur la hiérarchie de l'accueil ; elle ne constitue pas une demande de copie graphique.
 
-La piste 8 `v2-folders` (prune, lilas, ivoire ; trois dossiers ouverts) est la direction de travail demandée pour cette implémentation. Elle reste provisoire : la cliente n’a pas validé l’identité visuelle et `DESIGN.md` ne doit pas encore être créé.
+La piste 8 `v2-folders` est la direction de travail initiale. Le 19 novembre 2026, l’utilisateur demande une palette rapprochée du logo fourni (verts, bleu et brun), ainsi que la composition d’accueil issue de son croquis. Cette direction reste provisoire : la cliente n’a pas validé l’identité visuelle et `DESIGN.md` ne doit pas encore être créé.
 
 ## Evidence on Hand
 

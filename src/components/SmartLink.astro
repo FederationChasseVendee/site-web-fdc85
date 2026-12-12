@@ -15,5 +15,5 @@ const resolved = resolveUrl(href, import.meta.env.BASE_URL);
 
 <a class={className} href={resolved} aria-current={ariaCurrent} aria-label={ariaLabel} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}>
   <slot />
-  {external && <><span aria-hidden="true"> ↗</span><span class="sr-only"> (site externe, nouvel onglet)</span></>}
+  {external && <span class="sr-only"> (site externe, nouvel onglet)</span>}
 </a>

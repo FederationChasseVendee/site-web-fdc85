@@ -1,0 +1,113 @@
+---
+import SmartLink from "./SmartLink.astro";
+import site from "../content/site.json";
+import { resolveUrl } from "../lib/urls";
+
+const video = {
+  id: "7puc4O5TkzQ",
+  title: "Rapport d’activités 2025–2026 – Fédération des Chasseurs de la Vendée",
+  date: "2026-04-13",
+  thumbnail: "/assets/social/rapport-activites-2025-2026.jpg",
+};
+---
+
+<section class="container social-previews" aria-labelledby="social-title">
+  <h2 id="social-title">Suivez la Fédération</h2>
+  <div class="social-previews-layout">
+    <article aria-labelledby="youtube-title" data-video-preview>
+      <h3 id="youtube-title">Notre dernière vidéo</h3>
+      <div class="video-thumbnail" data-video-thumbnail>
+        <img src={resolveUrl(video.thumbnail, import.meta.env.BASE_URL)} alt="" width="480" height="360" loading="lazy" decoding="async" />
+        <button type="button" class="video-load" data-video-load aria-controls="youtube-player" hidden>Charger la vidéo YouTube</button>
+      </div>
+      <div class="video-player" id="youtube-player" data-video-player hidden></div>
+      <template data-video-template>
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0`}
+          title={video.title}
+          allow="encrypted-media; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </template>
+      <button type="button" class="video-close" data-video-close hidden>Fermer le lecteur</button>
+      <p class="video-title">{video.title}</p>
+      <p class="video-date">Publiée le <time datetime={video.date}>13 avril 2026</time></p>
+      <p class="video-privacy">Le lecteur est chargé uniquement à votre demande. Son activation vous connecte à YouTube, qui peut utiliser des cookies.</p>
+      <SmartLink class="social-link" href={`https://www.youtube.com/watch?v=${video.id}`}>Voir sur YouTube</SmartLink>
+    </article>
+    <div class="social-network-links">
+      <h3>Sur Facebook</h3>
+      <p>Retrouvez les publications de la Fédération sur sa page Facebook.</p>
+      <SmartLink class="social-facebook" href="https://www.facebook.com/chasse85">Voir la page Facebook</SmartLink>
+      <div class="social-other-networks">
+        <p>Retrouvez-nous aussi sur</p>
+        <ul>
+          {site.socialLinks.filter((link) => link.label !== "Facebook").map((link) => (
+            <li><SmartLink href={link.url}>{link.label === "YouTube" ? "Toutes nos vidéos YouTube" : link.label}</SmartLink></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const preview = document.querySelector<HTMLElement>("[data-video-preview]");
+  if (preview) {
+    const thumbnail = preview.querySelector<HTMLElement>("[data-video-thumbnail]");
+    const load = preview.querySelector<HTMLButtonElement>("[data-video-load]");
+    const close = preview.querySelector<HTMLButtonElement>("[data-video-close]");
+    const player = preview.querySelector<HTMLElement>("[data-video-player]");
+    const template = preview.querySelector<HTMLTemplateElement>("[data-video-template]");
+    if (!thumbnail || !load || !close || !player || !template) {
+      throw new Error("Éléments requis pour l’aperçu YouTube introuvables.");
+    }
+
+    load.hidden = false;
+    load.addEventListener("click", () => {
+      player.replaceChildren(template.content.cloneNode(true));
+      thumbnail.hidden = true;
+      player.hidden = false;
+      close.hidden = false;
+      player.querySelector("iframe")?.focus();
+    });
+    close.addEventListener("click", () => {
+      player.replaceChildren();
+      player.hidden = true;
+      close.hidden = true;
+      thumbnail.hidden = false;
+      load.focus();
+    });
+  }
+</script>
+
+<style>
+  .social-previews { padding-block: clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--line); }
+  .social-previews h2 { margin: 0 0 2rem; }
+  .social-previews h3 { margin: 0 0 1.25rem; }
+  .social-previews-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
+  .video-thumbnail { position: relative; }
+  .video-thumbnail img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .video-load { position: absolute; inset: auto 1rem 1rem; width: calc(100% - 2rem); }
+  .video-load, .video-close { min-height: 48px; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: .25rem; background: var(--report); color: var(--ink); font: inherit; font-weight: 750; line-height: 1.3; }
+  .video-load, .video-close { cursor: pointer; }
+  .video-load:hover, .video-close:hover, .social-network-links :global(.social-facebook:hover) { background: var(--white); }
+  .video-close { margin-top: 1rem; }
+  .video-player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+  .video-title { margin: 1.25rem 0 .5rem; font-weight: 700; }
+  .video-date { margin: 0; color: var(--muted); }
+  .video-privacy { font-size: 1rem; }
+  :global(.social-link) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+  .social-network-links { align-self: start; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--space); }
+  .social-network-links p { margin: 0 0 1.25rem; }
+  .social-network-links :global(.social-facebook) { display: inline-flex; align-items: center; min-height: 48px; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: .25rem; background: var(--white); color: var(--ink); font-weight: 750; line-height: 1.3; }
+  .social-other-networks { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .social-other-networks p { margin-bottom: .5rem; }
+  .social-other-networks ul { margin: 0; padding: 0; list-style: none; }
+  .social-other-networks :global(a) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+  @media (max-width: 44rem) {
+    .social-previews-layout { grid-template-columns: 1fr; }
+    .video-load { font-size: 1rem; }
+  }
+</style>

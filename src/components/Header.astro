@@ -1,6 +1,7 @@
 ---
 import site from "../content/site.json";
 import SiteMenu from "./SiteMenu.astro";
+import SmartLink from "./SmartLink.astro";
 import WeatherWidget from "./WeatherWidget.astro";
 import { resolveUrl } from "../lib/urls";
 
@@ -13,6 +14,10 @@ const base = import.meta.env.BASE_URL;
       <img src={resolveUrl(site.logo, base)} width="400" height="111" alt={site.name} />
     </a>
     <div class="header-controls">
+      <nav class="header-shortcuts" aria-label="Accès rapides en en-tête">
+        <SmartLink href="https://fdc85-2.retriever-ea.fr/html/Connexion.aspx">Espace Adhérent</SmartLink>
+        <SmartLink href="mes-demarches/valider-mon-permis/">Valider mon permis</SmartLink>
+      </nav>
       <WeatherWidget />
       <SiteMenu />
     </div>

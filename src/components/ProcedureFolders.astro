@@ -21,7 +21,6 @@ const groups = [
                 <strong>{procedure.title}</strong>
                 {!["mes-demarches/declarer-un-degat/", "mes-demarches/declarer-une-perte/", "mes-demarches/mon-espace/"].includes(procedure.url) && <small>{procedure.text}</small>}
               </span>
-              <span aria-hidden="true">→</span>
             </SmartLink>
             {procedure.url === "mes-demarches/declarer-un-degat/" && (
               <div class="folder-subchoices">
