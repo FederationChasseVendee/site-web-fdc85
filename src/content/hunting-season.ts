@@ -2,6 +2,7 @@ interface HuntingPeriod {
   opening: string;
   closing: string;
   note?: string;
+  source?: { href: string; label: string };
 }
 
 interface HuntingSeason {
@@ -52,12 +53,26 @@ export const huntingSeason: HuntingSeason = {
       periods: [{ opening: "2026-09-20", closing: "2027-01-10", note: "Tir de la poule faisane interdit dans certaines communes (voir l’arrêté)." }],
     },
     {
+      label: "Fuligule milouin",
+      periods: [{
+        opening: "2026-10-01",
+        closing: "2027-01-31",
+        note: "Fermeture anticipée dès que le quota national de 5 000 oiseaux est atteint. Vérifiez l’état du quota dans ChassAdapt avant toute sortie ; déclaration immédiate des prélèvements dans l’application.",
+        source: { href: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000054888321", label: "Lire l’arrêté du 31 août 2026" },
+      }],
+    },
+    {
       label: "Lapin de garenne",
       periods: [{ opening: "2026-09-20", closing: "2027-01-10" }],
     },
     {
       label: "Lièvre",
-      periods: [{ opening: "2026-10-11", closing: "2026-12-06", note: "Soumis à un plan de chasse dans tout le département." }],
+      periods: [{
+        opening: "2026-10-11",
+        closing: "2026-12-06",
+        note: "Soumis à un plan de chasse. L’arrêté modificatif du 28 octobre 2026 a fermé la chasse dans 33 communes du Sud Vendée avant la fermeture départementale.",
+        source: { href: "https://www.laiguillonlapresquile.fr/wp-content/uploads/2026/10/AP26-DDTM85-675-lievres.pdf", label: "Lire l’arrêté modificatif et la liste des communes (PDF)" },
+      }],
     },
     {
       label: "Perdrix rouge et grise",

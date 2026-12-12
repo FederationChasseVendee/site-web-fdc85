@@ -36,7 +36,9 @@ Les contrôles automatiques ne constituent pas une certification WCAG. Vérifier
 
 ## Contenus et anciennes adresses
 
-Les collections typées dans `src/content.config.ts` conservent les 85 articles migrés, 16 fiches espèces, 6 formations, 47 ressources documentaires, 15 questions fréquentes, 116 termes de glossaire et 92 entrées d’annuaire. Les [inventaires WordPress](docs/migration-wordpress.md) et [actualités](docs/migration-actualites.md) décrivent la migration historique, pas l’arborescence future.
+Les collections typées dans `src/content.config.ts` conservent les 85 articles de la migration initiale, 16 fiches espèces, 6 formations, 47 ressources documentaires, 15 questions fréquentes, 116 termes de glossaire et 92 entrées d’annuaire. Les [inventaires WordPress](docs/migration-wordpress.md) et [actualités](docs/migration-actualites.md) décrivent la migration historique, pas l’arborescence future.
+
+L’accueil et la liste d’actualités sont générés à partir de `src/content/articles/`, sans synchronisation avec WordPress. Ajouter les nouvelles publications dans cette collection en conservant leur URL publique et leur date de publication ; renseigner `expiresAt` lorsque la fin est connue ou `archived: true` pour une information devenue caduque. Le 12 décembre 2026, huit résumés des publications manquantes ont été ajoutés d’après la rubrique Actualités de la Fédération, sans recopier les photos dont les droits de réutilisation ne sont pas établis. Le rapport de migration initial reste inchangé.
 
 Les composants partagés et les templates de lecture sont publics. Les contenus se modifient dans le dépôt par branche et pull request, sans éditeur sur le site.
 

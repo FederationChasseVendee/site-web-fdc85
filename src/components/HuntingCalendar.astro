@@ -40,10 +40,11 @@ const groups = [
             <dt>{label}</dt>
             <dd>
               <ul>
-                {periods.map(({ opening, closing, note }) => (
+                {periods.map(({ opening, closing, note, source }) => (
                   <li>
                     <strong>Du <time datetime={opening}>{formatDate(opening)}</time> au <time datetime={closing}>{formatDate(closing)}</time></strong>
                     {note && <p>{note}</p>}
+                    {source && <SmartLink href={source.href}>{source.label}</SmartLink>}
                   </li>
                 ))}
               </ul>
