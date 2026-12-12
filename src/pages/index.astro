@@ -125,12 +125,14 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
     <SmartLink class="more-link" href="la-federation/revue/">Abonnement et anciens numéros de la revue</SmartLink>
   </section>
 
-  <div class="band-sand home-social"><SocialPreviews /></div>
+  <div class="band-sand"><SocialPreviews /></div>
 
   <HomePartners />
 </BaseLayout>
 
 <script>
+  import { removePastAgendaEvents } from "../lib/agenda";
+
   const news = document.querySelector<HTMLElement>("#home-news");
   if (news) {
     const buttons = document.querySelectorAll<HTMLButtonElement>("[data-news-direction]");
@@ -156,15 +158,8 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
     updateControls();
   }
   const events = document.querySelector<HTMLElement>(".home-events");
-  if (events) {
-    const now = new Date();
-    const localDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-    events.querySelectorAll<HTMLElement>("[data-event-end]").forEach((event) => {
-      if (event.dataset.eventEnd && event.dataset.eventEnd < localDate) event.remove();
-    });
-    const empty = document.querySelector<HTMLElement>(".home-events-empty");
-    if (empty && !events.children.length) empty.hidden = false;
-  }
+  const empty = document.querySelector<HTMLElement>(".home-events-empty");
+  if (events && empty) removePastAgendaEvents(events, empty);
 </script>
 
 <style>
@@ -206,7 +201,6 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
   .home-split .rule-title { margin-bottom: 1rem; }
   .home-split-media + div .rule-title::before { width: 2rem; right: calc(100% + .75rem); }
   .home-split-media { min-height: clamp(14rem, 24vw, 20rem); }
-  .home-social :global(.social-previews) { padding-block: 0; }
   @media (max-width: 64rem) {
     .home-latest { grid-template-columns: 1fr; }
   }

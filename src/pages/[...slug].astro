@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ArticlePage from "../templates/ArticlePage.astro";
 import CrossroadsPage from "../templates/CrossroadsPage.astro";
+import FederationPage from "../templates/FederationPage.astro";
 import IndexPage from "../templates/IndexPage.astro";
 import SpeciesPage from "../templates/SpeciesPage.astro";
 import StandardPage from "../templates/StandardPage.astro";
@@ -56,7 +57,9 @@ const publishedTime = item.template === "article" ? item.entry.data.date : undef
   ) : (
     <>
       {item.template === "standard" && <StandardPage entry={item.entry} {slug} />}
-      {item.template === "crossroads" && <CrossroadsPage entry={item.entry} {slug} />}
+      {item.template === "crossroads" && (slug === "la-federation"
+        ? <FederationPage entry={item.entry} {slug} />
+        : <CrossroadsPage entry={item.entry} {slug} />)}
       {item.template === "article" && <ArticlePage entry={item.entry} {slug} />}
       {item.template === "species" && <SpeciesPage entry={item.entry} {slug} />}
       {item.template === "training" && <TrainingPage entry={item.entry} {slug} />}

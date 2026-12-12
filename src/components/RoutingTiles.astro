@@ -5,15 +5,16 @@ import { resolveUrl } from "../lib/urls";
 interface Props {
   label: string;
   links: { title: string; url: string; image?: { src: string } }[];
+  compactPhotos?: boolean;
 }
 
-const { label, links } = Astro.props;
+const { label, links, compactPhotos = false } = Astro.props;
 const leaf = resolveUrl("/assets/identite/logos/ICONES/Feuille.svg", import.meta.env.BASE_URL);
 ---
 
 <nav class="card-grid routing-tiles" aria-label={label} style={`--tile-leaf: url("${leaf}")`}>
   {links.map(({ title, url, image }) => (
-    <div class:list={["tile", image && "tile-photo"]}>
+    <div class:list={["tile", image && "tile-photo", image && compactPhotos && "tile-photo-compact"]}>
       {image && <img src={resolveUrl(image.src, import.meta.env.BASE_URL)} alt="" width="640" height="480" loading="lazy" decoding="async" />}
       <SmartLink href={url}>
         <span class="tile-label">
@@ -27,6 +28,7 @@ const leaf = resolveUrl("/assets/identite/logos/ICONES/Feuille.svg", import.meta
 
 <style>
   .routing-tiles { gap: 1rem; }
+  .tile-photo-compact { min-height: clamp(10rem, 16vw, 13rem); }
   .routing-tiles .tile:not(.tile-photo) { min-height: 7.5rem; }
   .routing-tiles .tile:not(.tile-photo)::before {
     content: "";

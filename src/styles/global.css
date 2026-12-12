@@ -178,11 +178,11 @@ p { max-width: 70ch; }
 .tile-photo a:hover .tile-label, .tile-photo a:focus-visible .tile-label { background: var(--ocre-fonce); }
 .tile a:focus-visible { outline-offset: -5px; }
 .tile:hover > img { transform: scale(1.04); }
-.link-card, .index-item { min-width: 0; padding: 1.25rem 1.4rem; border-radius: .75rem; background: var(--sable-clair); box-shadow: var(--shadow); }
-.link-card h2, .index-item h2, .index-item h3 { margin: 0 0 .4rem; color: var(--ocre-fonce); font: 700 1rem/1.3 var(--sans); letter-spacing: .02em; text-transform: uppercase; }
-.link-card h2 a, .index-item :is(h2, h3) a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
-.link-card h2 a:hover, .index-item :is(h2, h3) a:hover { text-decoration: underline; }
-.link-card p, .index-item p { margin: 0; color: var(--ink); font-size: .9375rem; }
+.index-item { min-width: 0; padding: 1.25rem 1.4rem; border-radius: .75rem; background: var(--sable-clair); box-shadow: var(--shadow); }
+.index-item :is(h2, h3) { margin: 0 0 .4rem; color: var(--ocre-fonce); font: 700 1rem/1.3 var(--sans); letter-spacing: .02em; text-transform: uppercase; }
+.index-item :is(h2, h3) a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
+.index-item :is(h2, h3) a:hover { text-decoration: underline; }
+.index-item p { margin: 0; color: var(--ink); font-size: .9375rem; }
 .index-items:not(.card-grid) { display: grid; gap: 1rem; max-width: 70ch; }
 .eyebrow { margin: 0 0 .5rem; color: var(--muted); font-size: .875rem; }
 
@@ -212,7 +212,7 @@ p { max-width: 70ch; }
 
 /* Ressources, messages, listes */
 .resource-block { max-width: 70ch; }
-.resource-list, .date-list { display: grid; gap: .75rem; list-style: none; padding: 0; margin: 0; max-width: 70ch; }
+.resource-list { display: grid; gap: .75rem; list-style: none; padding: 0; margin: 0; max-width: 70ch; }
 .resource-list a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 56px; padding: .9rem 1.1rem; border-radius: .5rem; background: var(--sable-clair); font-weight: 700; text-decoration: none; }
 .resource-list a:hover { text-decoration: underline; }
 .resource-list span { color: var(--muted); font-size: .875rem; font-weight: 400; }
@@ -234,14 +234,12 @@ p { max-width: 70ch; }
 .pagination ol { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; list-style: none; padding: 0; margin: 0; }
 .pagination a, .pagination span { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; padding: .5rem .75rem; border-radius: .5rem; background: var(--sable-clair); }
 .pagination span[aria-current] { background: var(--ocre); color: var(--white); }
-.species-details, .key-facts dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; }
-.species-details div, .key-facts dl div, .date-list li { padding: 1.1rem 1.25rem; border-radius: .75rem; background: var(--sable-clair); }
-.species-details dt, .key-facts dt { color: var(--ocre-fonce); font-size: .875rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
-.species-details dd, .key-facts dd { margin: .35rem 0 0; }
+.species-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; }
+.species-details div { padding: 1.1rem 1.25rem; border-radius: .75rem; background: var(--sable-clair); }
+.species-details dt { color: var(--ocre-fonce); font-size: .875rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+.species-details dd { margin: .35rem 0 0; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .gallery img { width: 100%; border-radius: .5rem; }
-.date-list li { display: flex; flex-wrap: wrap; gap: .5rem; }
-.date-list span { flex-basis: 100%; }
 .not-found { min-height: 40vh; padding-block: 3rem 5rem; }
 
 /* Démarches (dossiers) */
@@ -251,7 +249,7 @@ p { max-width: 70ch; }
 .folder-report { background: var(--report); }
 .folder-space { background: var(--space); }
 .folder h2 { margin: 0 0 .35rem; padding-bottom: .6rem; border-bottom: 2px solid var(--ocre); color: var(--ocre-fonce); font: 700 1.0625rem/1.3 var(--sans); letter-spacing: .02em; text-transform: uppercase; }
-.folder-links, .discovery-links { padding: 0; margin: 0; list-style: none; }
+.folder-links { padding: 0; margin: 0; list-style: none; }
 .folder-links li { border-bottom: 1px solid rgb(107 84 24 / 25%); }
 .folder-action { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 52px; padding: .55rem 0; text-decoration: none; }
 .folder-action::after { content: "»"; color: var(--ocre-fonce); font-size: 1.3rem; font-weight: 700; }
@@ -275,7 +273,7 @@ p { max-width: 70ch; }
 .site-footer address p { margin-top: .75rem; }
 .site-footer a { color: inherit; }
 .footer-contact a, .footer-cta { display: inline-flex; align-items: center; min-height: 40px; }
-.footer-cta { margin-top: .25rem; padding: .4rem 1.1rem; border-radius: .5rem; background: var(--white); color: var(--ocre-fonce) !important; font-weight: 700; text-decoration: none; }
+.site-footer .footer-cta { margin-top: .25rem; padding: .4rem 1.1rem; border-radius: .5rem; background: var(--white); color: var(--ocre-fonce); font-weight: 700; text-decoration: none; }
 .footer-cta:hover { text-decoration: underline; }
 .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; padding-block: 1rem 1.25rem; border-top: 1px solid rgb(255 255 255 / 35%); font-size: .8125rem; }
 .footer-bottom a { display: inline-flex; align-items: center; min-height: 40px; }
@@ -308,7 +306,7 @@ p { max-width: 70ch; }
   .page-hero { padding-top: calc(var(--topbar) + 5.5rem); }
   .page-hero-band { padding-inline: 1rem 1.25rem; }
   .page-hero h1 { font-size: 1.5rem; }
-  .folders-layout, .card-grid, .news-grid, .species-details, .key-facts dl, .gallery, .footer-main { grid-template-columns: 1fr; }
+  .folders-layout, .card-grid, .news-grid, .species-details, .gallery, .footer-main { grid-template-columns: 1fr; }
   .figures div + div { border-left: 0; border-top: 1px solid var(--ocre); }
   .rule-title::before, .prose h2::before { width: 1.5rem; right: calc(100% + .35rem); }
   .rule-title, .prose h2 { margin-left: 1.25rem; }

@@ -47,7 +47,7 @@ Les jetons et composants sont dans `src/styles/global.css`. Prendre les pages pu
 - Chiffres clés : Merriweather Black, légende Century Gothic, séparateurs ocre (`.figures`).
 - Zones sable à bords ondulés (`.band-sand`) ; pastilles blanches arrondies avec ombre ocre pour les contenus dépliables (`.pill`).
 - Tuiles (`.tile`) : ocre unie avec titre blanc centré, ou photo avec bande ocre opaque en bas ; « Plus d'informations » apparaît au survol et au focus. Le contour de focus est à l'intérieur de la tuile pour ne pas être rogné.
-- Pour les pages carrefours, réutiliser `RoutingTiles` : un lien explicite par tuile, avec une photo uniquement si elle illustre sa destination. Les tuiles sans photo sont plus compactes et portent une feuille ton sur ton issue de la charte ; elle n’indique ni la catégorie ni l’action. Un index peut présenter ses accès thématiques en tuiles via `linkDisplay: tiles`, sans dupliquer son gabarit de liste.
+- Pour les pages carrefours, réutiliser `RoutingTiles` : un lien explicite par tuile, avec une photo uniquement si elle illustre sa destination. Les tuiles sans photo sont plus compactes et portent une feuille ton sur ton issue de la charte ; elle n’indique ni la catégorie ni l’action. Un index peut présenter ses accès thématiques en tuiles via `linkDisplay: tiles`, sans dupliquer son gabarit de liste. La grille de formations utilise `compactPhotos` pour réduire la hauteur de ses tuiles photo.
 - Pour le calendrier de chasse, réutiliser `HuntingCalendar` (`huntingCalendar: true` sur une page standard) : ouverture et fermeture en tête, puis liste des périodes et conditions visibles sans clic. La saison et les sources officielles sont communes avec l’agenda d’accueil.
 - Fiche formation : résumé dans un bloc sable, carte blanche bordée de sable pour objectifs et programme, informations pratiques avec pictogrammes ocre.
 - Pied de page ocre à bord ondulé, texte blanc (le noir de la maquette n'atteint pas 4,5:1), logo rond, réseaux sociaux en cercles sable.
@@ -69,7 +69,7 @@ La route `src/pages/[...slug].astro` choisit un gabarit dans `src/templates/` se
 
 Réutiliser le gabarit existant en paramétrant l'entrée de contenu plutôt qu'en créant une variante pour une seule page. Un carrefour aide à **choisir une destination** ; un index permet de **parcourir une collection**, même s'il propose aussi des tuiles. Conserver les anciennes URL : si une page change d'adresse, vérifier que l'ancienne redirige vers la destination principale équivalente, sans copie de la page.
 
-**Écrans dédiés** : l'Accueil, « Vos démarches », la page 404 et les listes d'actualités (liste courante, archives et pagination) ont leurs propres routes dans `src/pages/` ; ils ne font pas partie des sept gabarits. `BaseLayout` fournit le cadre commun (en-tête, navigation, pied de page et métadonnées), pas la structure éditoriale de la page.
+**Écrans dédiés** : l'Accueil, « Vos démarches », la page 404 et les listes d'actualités (liste courante, archives et pagination) ont leurs propres routes dans `src/pages/`. Le carrefour « La Fédération » passe par la route dynamique mais utilise `FederationPage` pour sa composition spécifique. `BaseLayout` fournit le cadre commun (en-tête, navigation, pied de page et métadonnées), pas la structure éditoriale de la page.
 
 ## Accessibilité et décisions
 

@@ -1,0 +1,100 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import FederationFigures from "../components/FederationFigures.astro";
+import HomePartners from "../components/HomePartners.astro";
+import PageHeader from "../components/PageHeader.astro";
+import SmartLink from "../components/SmartLink.astro";
+import { getCrossroadsCards } from "../lib/crossroads";
+import { resolveUrl } from "../lib/urls";
+
+interface Props {
+  entry: CollectionEntry<"crossroads">;
+  slug: string;
+}
+
+const { entry, slug } = Astro.props;
+const { Content } = await render(entry);
+const { title, intro, hero } = entry.data;
+const base = import.meta.env.BASE_URL;
+const federationFeatured = ["/la-federation/qui-sommes-nous/", "/la-federation/chiffres-cles/", "/la-federation/equipe/", "/la-federation/conseil-administration/", "/la-federation/partenaires/"];
+const otherCards = (await getCrossroadsCards(entry, slug)).filter((card) => !federationFeatured.includes(card.url));
+const missions = [
+  { title: "Missions de service public", text: "La Fédération prépare les candidats à l’examen et assure la validation du permis de chasser." },
+  { title: "Missions techniques", text: "Elle suit les populations, participe à la gestion des espèces et informe les chasseurs et responsables de territoires." },
+  { title: "Éducation à la nature et environnement", text: "Elle agit en faveur des habitats et conduit des actions d’éducation à la nature." },
+];
+---
+
+<PageHeader {slug} {title} {intro} image={hero} feature />
+
+<section class="container section federation-intro" aria-labelledby="federation-words">
+  <img src={resolveUrl("/assets/identite/logos/Avatar_quadri.svg", base)} width="567" height="567" alt="" />
+  <div>
+    <h2 id="federation-words" class="script-title">En quelques mots…</h2>
+    <div class="prose"><Content /></div>
+    <SmartLink class="more-link" href="la-federation/qui-sommes-nous/">Retrouvez qui nous sommes</SmartLink>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="federation-figures">
+  <h2 id="federation-figures" class="script-title">En quelques chiffres…</h2>
+  <FederationFigures />
+</section>
+
+<section class="band-sand" aria-labelledby="federation-missions">
+  <div class="container">
+    <h2 id="federation-missions" class="rule-title">Les missions</h2>
+    <div class="pill-list">
+      {missions.map((mission) => (
+        <details class="pill">
+          <summary>{mission.title}</summary>
+          <p>{mission.text}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="photo-band" aria-labelledby="federation-team">
+  <img src={resolveUrl("/assets/articles/compte-rendu-de-lassemblee-generale/principale-236e0839.webp", base)} alt="" width="1200" height="675" loading="lazy" decoding="async" />
+  <div class="container">
+    <h2 id="federation-team" class="script-title">Découvrez nos équipes</h2>
+  </div>
+  <div class="container button-row">
+    <SmartLink class="button button-ocre" href="la-federation/equipe/">L’équipe</SmartLink>
+    <SmartLink class="button button-ocre" href="la-federation/conseil-administration/">Le conseil d’administration</SmartLink>
+  </div>
+</section>
+
+<section class="container section" aria-label="Nos activités">
+  <div class="card-grid federation-cards">
+    <article class="tile tile-photo">
+      <img src={resolveUrl("/assets/photos/formation-salle.jpg", base)} alt="" width="908" height="418" loading="lazy" decoding="async" />
+      <SmartLink href="formations/"><span class="tile-label">Nos formations</span></SmartLink>
+    </article>
+    <article class="tile tile-photo">
+      <img src={resolveUrl("/assets/photos/espaces-naturels.jpg", base)} alt="" width="908" height="418" loading="lazy" decoding="async" />
+      <SmartLink href="nature-et-biodiversite/"><span class="tile-label">Biodiversité et environnement</span></SmartLink>
+    </article>
+  </div>
+  {otherCards.length > 0 && (
+    <nav class="section-links federation-more" aria-label="Aussi dans La Fédération">
+      {otherCards.map((card) => <SmartLink href={card.url}>{card.title}</SmartLink>)}
+    </nav>
+  )}
+</section>
+
+<HomePartners />
+
+<style>
+  .federation-intro { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+  .federation-intro img { width: 100%; }
+  .federation-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
+  .federation-cards .tile { min-height: clamp(12rem, 20vw, 17rem); }
+  .federation-more { margin-top: 2rem; }
+  @media (max-width: 44rem) {
+    .federation-intro { grid-template-columns: 1fr; justify-items: center; }
+    .federation-intro img { width: 8rem; }
+    .federation-cards { grid-template-columns: 1fr; }
+  }
+</style>
