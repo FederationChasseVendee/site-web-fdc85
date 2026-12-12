@@ -172,8 +172,7 @@ const imageUrl = (path: string) => resolveUrl(path, import.meta.env.BASE_URL);
   .home-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(15 30 24 / 55%) 0%, rgb(15 30 24 / 30%) 45%, rgb(15 30 24 / 45%) 100%); }
   .home-hero-inner { width: var(--container); }
   .home-shortcuts { display: grid; justify-items: center; gap: 1.25rem; }
-  :global(.home-all-actions) { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--white); font-weight: 700; text-shadow: 0 1px 4px rgb(0 0 0 / 60%); }
-  :global(.home-all-actions)::before { content: "»"; font-size: 1.4em; line-height: 1; }
+  :global(.home-all-actions) { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); font-weight: 700; text-shadow: 0 1px 4px rgb(0 0 0 / 60%); }
   .home-shortcuts ul { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(.75rem, 2.5vw, 2.25rem); margin: 0; padding: 0; list-style: none; }
   .home-shortcuts ul :global(a) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; width: clamp(8.5rem, 12vw, 11rem); aspect-ratio: 1; padding: 1rem; border-radius: 50%; background: var(--white); box-shadow: var(--shadow); color: var(--ocre-fonce); font-weight: 700; font-size: .9375rem; line-height: 1.2; text-align: center; text-decoration: none; }
   .home-shortcuts ul :global(a:hover) { background: var(--sable-clair); text-decoration: underline; }

@@ -60,8 +60,7 @@ p { max-width: 70ch; }
 .prose h3 { margin: 2rem 0 .6rem; color: var(--ocre-fonce); font-size: 1rem; letter-spacing: .02em; text-transform: uppercase; }
 
 /* Liens et boutons */
-.more-link, .section-links a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--ocre-fonce); font-weight: 400; }
-.more-link::before, .section-links a::before { content: "»"; font-size: 1.4em; font-weight: 700; line-height: 1; text-decoration: none; }
+.more-link, .section-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ocre-fonce); font-weight: 400; }
 .button-row, .section-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .7rem 1.3rem; border: 2px solid transparent; border-radius: .5rem; font: 700 1rem/1.25 var(--serif); text-decoration: none; text-transform: uppercase; letter-spacing: .02em; }
 .button:hover { text-decoration: underline; }

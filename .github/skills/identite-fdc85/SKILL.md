@@ -39,7 +39,7 @@ Les jetons et composants sont dans `src/styles/global.css`. Reproduire les maque
 - En-tête : barre sable fine avec lever et coucher du soleil calculés pour La Roche-sur-Yon, météo et accès Espace Adhérent / Valider mon permis ; logo blanc sur la photo ; bouton « Menu » dans une forme verte organique en haut à droite.
 - Bandeau de page : photo pleine largeur (environ 40 % de la largeur d'écran) ou fond vert avec silhouette animale ; titre Merriweather en capitales blanches sur une bande ocre partant du bord gauche. Fil d'Ariane sous le bandeau.
 - Titres de section : soit manuscrits Playlist Script en sauge (« En quelques mots… », « Nos formations »), soit Century Gothic en capitales vertes précédées d'un filet partant du bord (`.rule-title`).
-- Liens de suite : « » Retrouvez… » en ocre foncé souligné (`.more-link`).
+- Liens de suite : libellé explicite en ocre foncé souligné (`.more-link`), sans chevron décoratif devant le texte.
 - Chiffres clés : Merriweather Black, légende Century Gothic, séparateurs ocre (`.figures`).
 - Zones sable à bords ondulés (`.band-sand`) ; pastilles blanches arrondies avec ombre ocre pour les contenus dépliables (`.pill`).
 - Tuiles (`.tile`) : ocre unie avec titre blanc centré, ou photo avec bande ocre en bas ; « Plus d'informations » apparaît au survol et au focus.
