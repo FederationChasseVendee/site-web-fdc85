@@ -35,12 +35,15 @@ jobs:
 
       - name: Install SFTP client
         run: |
-          sudo apt-get update
-          sudo apt-get install -y lftp
+          apt_sources=(-o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y lftp
 
       - name: Publish dist to the dedicated beta directory
+        timeout-minutes: 10
         env:
           OVH_SFTP_USER: ${{ vars.OVH_SFTP_USER }}
           OVH_SFTP_KNOWN_HOSTS: ${{ vars.OVH_SFTP_KNOWN_HOSTS }}
+          OVH_FULL_SYNC: ${{ vars.OVH_FULL_SYNC }}
           LFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
         run: bash .github/deploy/ovh-beta.sh

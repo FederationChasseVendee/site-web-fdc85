@@ -73,15 +73,7 @@ Les icônes d’installation reprennent `Avatar_quadri.svg`, recadré sur fond v
 
 ### Bêta OVHcloud
 
-Le workflow [Deploy beta to OVH](.github/workflows/deploy-beta-ovh.yml) se déclenche à chaque push sur `main`. Il génère `dist/` avec `ASTRO_SITE=https://beta.chasse85.fr`, le synchronise par SFTP, puis vérifie la révision servie en HTTPS. Les déploiements ne s’exécutent pas en parallèle ; lors de pushes rapprochés, GitHub peut remplacer un déploiement en attente par le plus récent. La bêta demande aux moteurs de ne pas l’indexer ; ce n’est pas un contrôle d’accès.
-
-Configuration initiale :
-
-1. Dans OVHcloud, rattacher uniquement `beta.chasse85.fr` au dossier `site-beta`, distinct de `www/wordpress`. Dans la zone `chasse85.fr`, publier un enregistrement `A` pour `beta` vers l’IPv4 recommandée de l’hébergement (`46.105.57.169`), puis activer le certificat HTTPS pour ce seul sous-domaine. Ne modifier ni les entrées DNS ni les dossiers ou certificats du site actuel.
-2. Créer un [utilisateur de transfert OVHcloud](https://docs.ovhcloud.com/en/guides/web-cloud/web-hosting/ftp-manage-users) dédié au dossier `site-beta`, en mode SFTP uniquement, sans shell. Vérifier qu’il ne peut pas accéder à `www/wordpress`. Dans son dossier d’arrivée, déposer `.fdc85-beta-root` contenant `beta.chasse85.fr` sur une ligne. Le workflow refuse de synchroniser sans ce marqueur et supprime les fichiers obsolètes du dossier de bêta : ne pas y stocker d’autres fichiers.
-3. Dans l’environnement GitHub `beta-ovh`, autoriser seulement la branche `main`. Renseigner les variables `OVH_SFTP_USER` (identifiant dédié) et `OVH_SFTP_KNOWN_HOSTS` (ligne OpenSSH pour `ssh.cluster120.hosting.ovh.net`, vérifiée via une source de confiance), puis le secret `OVH_SFTP_PASSWORD`. Ne pas utiliser le compte principal OVH ni une clé d’API IAM.
-
-Une fois ces prérequis remplis, le prochain push sur `main` publie la bêta. Si un déploiement échoue pendant la configuration, relancer le dernier run de `main` après correction.
+Le [guide d’exploitation](EXPLOITATION.md) décrit le déploiement de la bêta, les réglages OVHcloud, la rotation des accès et le dépannage.
 
 ### Cloudflare Pages
 
