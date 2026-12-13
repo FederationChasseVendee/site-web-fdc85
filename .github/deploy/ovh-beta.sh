@@ -8,7 +8,7 @@ set -euo pipefail
 [[ "$OVH_SFTP_USER" == 'chasseurde-ghbeta' ]] || { echo 'Refusing deployment: expected the dedicated beta SFTP account' >&2; exit 1; }
 test -s dist/index.html
 test -s dist/pagefind/pagefind.js
-test -s dist/404.html
+test -s dist/_redirects
 
 install -d -m 700 ~/.ssh
 printf '%s\n' "$OVH_SFTP_KNOWN_HOSTS" > ~/.ssh/ovh-beta-known-hosts
@@ -28,7 +28,8 @@ run_sftp() {
   "
 }
 
-install -m 644 .github/deploy/ovh-beta.htaccess dist/.htaccess
+node .github/deploy/ovh-htaccess.mjs
+cat .github/deploy/ovh-beta.htaccess >> dist/.htaccess
 printf '%s\n' "$GITHUB_SHA" > dist/deployed-revision.txt
 echo 'Starting SFTP synchronization'
 sftp_started=$SECONDS
@@ -64,4 +65,15 @@ if [[ "$deployed_revision" != "$GITHUB_SHA" ]]; then
   exit 1
 fi
 "${http_check[@]}" --output /dev/null "$ASTRO_SITE/"
+
+check_redirect() {
+  local source=$1 expected=$2 actual
+  actual="$("${http_check[@]}" --output /dev/null --write-out '%{http_code} %{redirect_url}' "$ASTRO_SITE$source")"
+  if [[ "$actual" != "$expected" ]]; then
+    echo "Unexpected redirect for $source: $actual (expected $expected)" >&2
+    return 1
+  fi
+}
+check_redirect '/je-veux-devenir-chasseur/passer-son-permis/' "301 $ASTRO_SITE/mes-demarches/passer-mon-permis/"
+check_redirect '/fdc85-missing-page-probe' "302 $ASTRO_SITE/"
 echo "HTTPS verification: $((SECONDS - http_started)) s"

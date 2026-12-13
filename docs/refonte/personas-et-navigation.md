@@ -322,7 +322,7 @@ Cette table couvre les pages standard, index et formations repérées dans le d�
 | Tous les documents | `ressources`, `formulaires-et-imprimes`, `tutoriels`, `reglementation`, `sdgc`. | Index secondaire par sujets : démarches, pratique, formations, Fédération. |
 | Aides transversales | FAQ, glossaire, annuaire général. | Réponses et explications contextualisées ; l'annuaire renvoie aux répertoires de référence sans dupliquer leurs données. |
 | Pied de page légal | Mentions légales, RGPD, politique cookies. | Adapter à la future architecture et aux traitements réels ; ne pas recopier des affirmations devenues inexactes. |
-| Redirections | Collection `redirects` et matrices de migration. | Préparer une correspondance anciennes/nouvelles URL lors de la refonte ; aucune suppression automatique. |
+| Redirections | Collection `redirects`, slugs historiques et fichier `_redirects` généré. | Garder les anciennes adresses publiques sur le même domaine : conserver les URL inchangées, rediriger vers l’équivalent s’il existe et revenir à l’accueil sinon. |
 
 Les quatre carrefours actuels seront remplacés ou répartis selon les six nouvelles rubriques **après validation**. Les index sont des moyens de présentation, pas une obligation de conserver des pages doublons.
 

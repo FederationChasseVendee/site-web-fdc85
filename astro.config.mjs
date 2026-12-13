@@ -11,6 +11,14 @@ export default defineConfig({
   base,
   output: "static",
   trailingSlash: "always",
+  integrations: [{
+    name: "legacy-redirects",
+    hooks: {
+      "astro:config:setup": ({ injectRoute }) => {
+        injectRoute({ pattern: "/_redirects", entrypoint: "./src/lib/redirects.ts", prerender: true });
+      },
+    },
+  }],
   markdown: {
     processor: unified({
       rehypePlugins: [rehypeRaw, [rehypeLocalLinks, { base }]],
