@@ -77,7 +77,7 @@ Le [guide d’exploitation](EXPLOITATION.md) décrit le déploiement de la bêta
 
 ### Cloudflare Pages
 
-Pour Cloudflare Pages : commande `npm run build`, sortie `dist`, Node.js 22.12 ou plus récent. Sans variable d’environnement, le site est généré à la racine de `https://fdc85.maury.app`. `ASTRO_SITE` et `ASTRO_BASE_PATH` permettent de personnaliser ces valeurs si nécessaire. La règle 301 dans `public/_redirects` redirige les anciennes adresses préfixées vers la racine.
+Pour Cloudflare Pages : commande `npm run build`, sortie `dist`, Node.js 22.12 ou plus récent. Sans variable d’environnement, le site est généré à la racine de `https://fdc85.maury.app`. `ASTRO_SITE` et `ASTRO_BASE_PATH` permettent de personnaliser ces valeurs si nécessaire.
 
 Les previews de branche Cloudflare sont indépendantes de Pages CMS ; aucun workflow d’édition n’est requis. Le domaine et l’état réel du projet Cloudflare restent à vérifier dans le service de déploiement. Ne pas fusionner ni publier sans accord explicite.
 

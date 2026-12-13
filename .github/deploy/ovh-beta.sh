@@ -29,7 +29,6 @@ run_sftp() {
 }
 
 install -m 644 .github/deploy/ovh-beta.htaccess dist/.htaccess
-rm -f dist/_redirects
 printf '%s\n' "$GITHUB_SHA" > dist/deployed-revision.txt
 echo 'Starting SFTP synchronization'
 sftp_started=$SECONDS
