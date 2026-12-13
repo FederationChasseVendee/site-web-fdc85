@@ -73,7 +73,7 @@ Les icônes d’installation reprennent `Avatar_quadri.svg`, recadré sur fond v
 
 ### Bêta OVHcloud
 
-Le workflow [Deploy beta to OVH](.github/workflows/deploy-beta-ovh.yml) se déclenche à chaque push sur `main`. Il génère `dist/` avec `ASTRO_SITE=https://beta.chasse85.fr`, le synchronise par SFTP, puis vérifie la révision servie en HTTPS. Les déploiements ne s’exécutent pas en parallèle ; lors de pushes rapprochés, GitHub peut remplacer un déploiement en attente par le plus récent. La bêta demande aux moteurs de ne pas l’indexer ; ce n’est pas un contrôle d’accès.
+Le workflow [Deploy beta to OVH](.github/workflows/deploy-beta-ovh.yml) se déclenche à chaque push sur `main`. Il génère `dist/` avec `ASTRO_SITE=https://beta.chasse85.fr`, le synchronise par SFTP, puis vérifie la révision servie en HTTPS. Les déploiements ne s’exécutent pas en parallèle ; lors de pushes rapprochés, GitHub peut remplacer un déploiement en attente par le plus récent. Apache n’affiche pas le contenu des dossiers sans page d’index. Les fichiers restent accessibles par leur URL, et la directive `noindex` ne constitue pas un contrôle d’accès.
 
 Configuration initiale :
 
