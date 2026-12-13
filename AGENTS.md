@@ -58,4 +58,6 @@ Cette référence interne ne vaut pas validation globale par la cliente. Ne pas 
 
 Respecter `.github/copilot-instructions.md` : branche dédiée, commit et pull request pour chaque modification ; aucune fusion sans accord explicite.
 
+Lors de toute modification de l’infrastructure du site (hébergement, DNS, certificats, déploiement, accès ou supervision), mettre à jour [le guide d’exploitation](EXPLOITATION.md) dans la même pull request, y compris les liens, procédures et captures concernés.
+
 Pour du code, utiliser les commandes existantes de `package.json` et les contrôles les plus ciblés couvrant le changement. Les modifications documentaires seules ne nécessitent pas de build.
