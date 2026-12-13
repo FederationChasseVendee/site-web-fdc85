@@ -1,0 +1,7 @@
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+Header always set X-Robots-Tag "noindex"
+
+RewriteEngine On
+RewriteRule ^site-web(?:/(.*))?$ /$1 [R=301,L]

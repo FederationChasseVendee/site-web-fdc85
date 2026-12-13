@@ -71,6 +71,20 @@ Les icônes d’installation reprennent `Avatar_quadri.svg`, recadré sur fond v
 
 ## Publication
 
+### Bêta OVHcloud
+
+Le workflow [Deploy beta to OVH](.github/workflows/deploy-beta-ovh.yml) se déclenche à chaque push sur `main`. Il génère `dist/` avec `ASTRO_SITE=https://beta.chasseur-vendeen.fr`, le synchronise par SFTP, puis vérifie la révision servie en HTTPS. Les déploiements ne s’exécutent pas en parallèle ; lors de pushes rapprochés, GitHub peut remplacer un déploiement en attente par le plus récent. La bêta demande aux moteurs de ne pas l’indexer ; ce n’est pas un contrôle d’accès.
+
+Configuration initiale :
+
+1. Dans OVHcloud, rattacher uniquement `beta.chasseur-vendeen.fr` au dossier `site-beta`, distinct de `www/wordpress`. Publier un enregistrement `A` pour `beta` vers l’IPv4 recommandée de l’hébergement (`46.105.57.169`), puis activer le certificat HTTPS pour ce seul sous-domaine. Ne modifier ni les entrées DNS ni les dossiers ou certificats du site actuel.
+2. Créer un [utilisateur de transfert OVHcloud](https://docs.ovhcloud.com/en/guides/web-cloud/web-hosting/ftp-manage-users) dédié au dossier `site-beta`, en mode SFTP uniquement, sans shell. Vérifier qu’il ne peut pas accéder à `www/wordpress`. Dans son dossier d’arrivée, déposer `.fdc85-beta-root` contenant `beta.chasseur-vendeen.fr` sur une ligne. Le workflow refuse de synchroniser sans ce marqueur et supprime les fichiers obsolètes du dossier de bêta : ne pas y stocker d’autres fichiers.
+3. Dans l’environnement GitHub `beta-ovh`, autoriser seulement la branche `main`. Renseigner les variables `OVH_SFTP_USER` (identifiant dédié) et `OVH_SFTP_KNOWN_HOSTS` (ligne OpenSSH pour `ssh.cluster120.hosting.ovh.net`, vérifiée via une source de confiance), puis le secret `OVH_SFTP_PASSWORD`. Ne pas utiliser le compte principal OVH ni une clé d’API IAM.
+
+Une fois ces prérequis remplis, le prochain push sur `main` publie la bêta. Si un déploiement échoue pendant la configuration, relancer le dernier run de `main` après correction.
+
+### Cloudflare Pages
+
 Pour Cloudflare Pages : commande `npm run build`, sortie `dist`, Node.js 22.12 ou plus récent. Sans variable d’environnement, le site est généré à la racine de `https://fdc85.maury.app`. `ASTRO_SITE` et `ASTRO_BASE_PATH` permettent de personnaliser ces valeurs si nécessaire. La règle 301 dans `public/_redirects` redirige les anciennes adresses préfixées vers la racine.
 
 Les previews de branche Cloudflare sont indépendantes de Pages CMS ; aucun workflow d’édition n’est requis. Le domaine et l’état réel du projet Cloudflare restent à vérifier dans le service de déploiement. Ne pas fusionner ni publier sans accord explicite.
