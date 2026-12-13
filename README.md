@@ -83,6 +83,8 @@ Configuration initiale :
 
 Une fois ces prérequis remplis, le prochain push sur `main` publie la bêta. Si un déploiement échoue pendant la configuration, relancer le dernier run de `main` après correction.
 
+Pour le dépannage initial, seule la PR interne issue de `test-deploiement-beta-ovh` peut aussi publier sur cette même bêta, si sa référence `refs/pull/<numéro>/merge` est explicitement autorisée dans `beta-ovh`. Cette exception est temporaire : la retirer après l’essai. Les autres PR conservent leurs previews Cloudflare Pages.
+
 ### Cloudflare Pages
 
 Pour Cloudflare Pages : commande `npm run build`, sortie `dist`, Node.js 22.12 ou plus récent. Sans variable d’environnement, le site est généré à la racine de `https://fdc85.maury.app`. `ASTRO_SITE` et `ASTRO_BASE_PATH` permettent de personnaliser ces valeurs si nécessaire. La règle 301 dans `public/_redirects` redirige les anciennes adresses préfixées vers la racine.

@@ -3,6 +3,9 @@ name: Deploy beta to OVH
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
@@ -13,6 +16,11 @@ concurrency:
 
 jobs:
   deploy:
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.head.ref == 'test-deploiement-beta-ovh' &&
+       github.event.pull_request.draft == false)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment:
@@ -35,10 +43,12 @@ jobs:
 
       - name: Install SFTP client
         run: |
-          sudo apt-get update
-          sudo apt-get install -y lftp
+          apt_sources=(-o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y lftp
 
       - name: Publish dist to the dedicated beta directory
+        timeout-minutes: 10
         env:
           OVH_SFTP_USER: ${{ vars.OVH_SFTP_USER }}
           OVH_SFTP_KNOWN_HOSTS: ${{ vars.OVH_SFTP_KNOWN_HOSTS }}
