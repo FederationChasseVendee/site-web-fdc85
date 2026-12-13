@@ -78,10 +78,12 @@ Le workflow [Deploy beta to OVH](.github/workflows/deploy-beta-ovh.yml) se décl
 Configuration initiale :
 
 1. Dans OVHcloud, rattacher uniquement `beta.chasse85.fr` au dossier `site-beta`, distinct de `www/wordpress`. Dans la zone `chasse85.fr`, publier un enregistrement `A` pour `beta` vers l’IPv4 recommandée de l’hébergement (`46.105.57.169`), puis activer le certificat HTTPS pour ce seul sous-domaine. Ne modifier ni les entrées DNS ni les dossiers ou certificats du site actuel.
-2. Créer un [utilisateur de transfert OVHcloud](https://docs.ovhcloud.com/en/guides/web-cloud/web-hosting/ftp-manage-users) dédié au dossier `site-beta`, en mode SFTP uniquement, sans shell. Vérifier qu’il ne peut pas accéder à `www/wordpress`. Dans son dossier d’arrivée, déposer `.fdc85-beta-root` contenant `beta.chasse85.fr` sur une ligne. Le workflow refuse de synchroniser sans ce marqueur et supprime les fichiers obsolètes du dossier de bêta : ne pas y stocker d’autres fichiers.
+2. Configurer le [compte de transfert OVHcloud](https://docs.ovhcloud.com/en/guides/web-cloud/web-hosting/ftp-manage-users) `chasseurde-ghbeta` en mode SFTP uniquement, sans shell, avec `site-beta` comme dossier d’arrivée. Vérifier qu’il ne peut pas accéder à `www/wordpress` et ne pas le réaffecter : le workflow n’accepte que ce compte et supprime les fichiers obsolètes de son dossier d’arrivée. N’y stocker aucun autre fichier.
 3. Dans l’environnement GitHub `beta-ovh`, autoriser seulement la branche `main`. Renseigner les variables `OVH_SFTP_USER` (identifiant dédié) et `OVH_SFTP_KNOWN_HOSTS` (ligne OpenSSH pour `ssh.cluster120.hosting.ovh.net`, vérifiée via une source de confiance), puis le secret `OVH_SFTP_PASSWORD`. Ne pas utiliser le compte principal OVH ni une clé d’API IAM.
 
 Une fois ces prérequis remplis, le prochain push sur `main` publie la bêta. Si un déploiement échoue pendant la configuration, relancer le dernier run de `main` après correction.
+
+Pour changer le nom de domaine de la bêta, configurer le DNS et le certificat du nouveau nom, le rattacher au même dossier `site-beta`, puis mettre à jour `ASTRO_SITE` et l’URL de l’environnement dans le workflow. Aucune intervention SFTP n’est nécessaire.
 
 Pour le dépannage initial, seule la PR interne issue de `test-deploiement-beta-ovh` peut aussi publier sur cette même bêta, si sa référence `refs/pull/<numéro>/merge` est explicitement autorisée dans `beta-ovh`. Cette exception est temporaire : la retirer après l’essai. Les autres PR conservent leurs previews Cloudflare Pages.
 

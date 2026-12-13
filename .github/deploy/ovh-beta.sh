@@ -5,7 +5,7 @@ set -euo pipefail
 : "${OVH_SFTP_KNOWN_HOSTS:?Configure OVH_SFTP_KNOWN_HOSTS in the beta-ovh environment}"
 : "${LFTP_PASSWORD:?Configure OVH_SFTP_PASSWORD in the beta-ovh environment}"
 
-[[ "$OVH_SFTP_USER" =~ ^[a-zA-Z0-9_-]+$ ]] || { echo 'Invalid OVH SFTP login' >&2; exit 1; }
+[[ "$OVH_SFTP_USER" == 'chasseurde-ghbeta' ]] || { echo 'Refusing deployment: expected the dedicated beta SFTP account' >&2; exit 1; }
 test -s dist/index.html
 test -s dist/pagefind/pagefind.js
 test -s dist/404.html
@@ -28,29 +28,20 @@ run_sftp() {
   "
 }
 
-# Check the login directory before mirroring with deletions.
-if ! beta_root="$(run_sftp 60s 'cat .fdc85-beta-root')"; then
-  echo 'Refusing deployment: could not read the SFTP directory marker' >&2
-  exit 1
-fi
-if [[ "$beta_root" != "${ASTRO_SITE#https://}" ]]; then
-  echo 'Refusing deployment: expected .fdc85-beta-root in the SFTP login directory' >&2
-  exit 1
-fi
-
 install -m 644 .github/deploy/ovh-beta.htaccess dist/.htaccess
 rm -f dist/_redirects
 printf '%s\n' "$GITHUB_SHA" > dist/deployed-revision.txt
 run_sftp 8m '
   set xfer:use-temp-file yes
-  mirror --reverse --delete --no-perms --parallel=4 --exclude-glob .fdc85-beta-root --exclude-glob deployed-revision.txt dist .
+  mirror --reverse --delete --no-perms --parallel=4 --exclude-glob deployed-revision.txt dist .
   put dist/deployed-revision.txt -o deployed-revision.txt
 '
 
-deployed_revision="$(curl --fail --silent --show-error --retry 4 --retry-all-errors \
-  --max-time 20 "$ASTRO_SITE/deployed-revision.txt?rev=$GITHUB_SHA")"
+http_check=(curl --fail --silent --show-error --max-time 20 --user-agent 'FDC85-Beta-Deploy/1.0')
+deployed_revision="$("${http_check[@]}" --retry 4 --retry-all-errors \
+  "$ASTRO_SITE/deployed-revision.txt?rev=$GITHUB_SHA")"
 if [[ "$deployed_revision" != "$GITHUB_SHA" ]]; then
   echo 'The beta URL is not serving the deployed revision' >&2
   exit 1
 fi
-curl --fail --silent --show-error --max-time 20 --output /dev/null "$ASTRO_SITE/"
+"${http_check[@]}" --output /dev/null "$ASTRO_SITE/"
