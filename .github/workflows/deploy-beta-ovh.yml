@@ -52,5 +52,6 @@ jobs:
         env:
           OVH_SFTP_USER: ${{ vars.OVH_SFTP_USER }}
           OVH_SFTP_KNOWN_HOSTS: ${{ vars.OVH_SFTP_KNOWN_HOSTS }}
+          OVH_FULL_SYNC: ${{ vars.OVH_FULL_SYNC }}
           LFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
         run: bash .github/deploy/ovh-beta.sh

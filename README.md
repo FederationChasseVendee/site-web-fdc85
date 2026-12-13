@@ -85,6 +85,8 @@ Une fois ces prérequis remplis, le prochain push sur `main` publie la bêta. Si
 
 Pour changer le nom de domaine de la bêta, configurer le DNS et le certificat du nouveau nom, le rattacher au même dossier `site-beta`, puis mettre à jour `ASTRO_SITE` et l’URL de l’environnement dans le workflow. Aucune intervention SFTP n’est nécessaire.
 
+Le déploiement compare les empreintes SHA-256 des fichiers au manifeste de la dernière synchronisation SFTP terminée. Les fichiers inchangés ne sont pas renvoyés, même si leurs dates ont changé. Ne pas modifier `site-beta` hors du workflow ; pour réparer un contenu distant modifié ou un manifeste invalide, définir temporairement la variable GitHub `OVH_FULL_SYNC` à `true` dans `beta-ovh`, redéployer, puis retirer cette variable.
+
 Pour le dépannage initial, seule la PR interne issue de `test-deploiement-beta-ovh` peut aussi publier sur cette même bêta, si sa référence `refs/pull/<numéro>/merge` est explicitement autorisée dans `beta-ovh`. Cette exception est temporaire : la retirer après l’essai. Les autres PR conservent leurs previews Cloudflare Pages.
 
 ### Cloudflare Pages

@@ -33,11 +33,27 @@ rm -f dist/_redirects
 printf '%s\n' "$GITHUB_SHA" > dist/deployed-revision.txt
 echo 'Starting SFTP synchronization'
 sftp_started=$SECONDS
-run_sftp 8m '
+state_dir="$(mktemp -d .ovh-beta.XXXXXXXX)"
+trap 'rm -f "$state_dir"/{previous.tmp,previous.json,manifest.json,unchanged.rx,dirty}; rmdir "$state_dir"' EXIT
+manifest='.ht-fdc85-deploy-manifest.json'
+if [[ "${OVH_FULL_SYNC:-}" == 'true' ]]; then
+  echo 'Full synchronization requested'
+elif run_sftp 30s "get $manifest -o $state_dir/previous.tmp"; then
+  mv "$state_dir/previous.tmp" "$state_dir/previous.json"
+else
+  echo 'Remote manifest unavailable; synchronizing all files'
+fi
+node .github/deploy/ovh-beta-manifest.mjs "$state_dir"
+
+# Invalidate the old manifest before modifying files, so an interrupted run cannot skip them next time.
+: > "$state_dir/dirty"
+run_sftp 8m "
   set xfer:use-temp-file yes
-  mirror --verbose=1 --reverse --delete --no-perms --parallel=4 --exclude-glob deployed-revision.txt dist .
+  put $state_dir/dirty -o $manifest
+  mirror --verbose=1 --reverse --delete --no-perms --parallel=4 --transfer-all --exclude-rx-from $state_dir/unchanged.rx --exclude-glob deployed-revision.txt --exclude-glob $manifest dist .
   put dist/deployed-revision.txt -o deployed-revision.txt
-'
+  put $state_dir/manifest.json -o $manifest
+"
 echo "SFTP synchronization and revision upload: $((SECONDS - sftp_started)) s"
 
 http_started=$SECONDS
