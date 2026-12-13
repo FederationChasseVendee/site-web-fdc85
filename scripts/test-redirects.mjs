@@ -1,0 +1,48 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+const origin = "https://chasseur-vendeen.fr";
+const sitemap = readFileSync("dist/sitemap.xml", "utf8");
+const canonical = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url).pathname));
+const rules = new Map();
+
+for (const line of readFileSync("dist/_redirects", "utf8").split(/\r?\n/)) {
+  if (!line || line.startsWith("#")) continue;
+  const [source, target, status] = line.split(" ");
+  assert.equal(status, "301", line);
+  assert.ok(!rules.has(source), `Redirection en double : ${source}`);
+  rules.set(source, target);
+}
+
+test("les redirections ne masquent aucune page canonique et ne forment pas de chaînes", () => {
+  for (const [source, target] of rules) {
+    const path = new URL(source, origin).pathname.replace(/\/?$/, "/");
+    assert.ok(!canonical.has(path), `${source} masque une page canonique`);
+    assert.equal(rules.get(source.endsWith("/") ? source.slice(0, -1) : `${source}/`), target);
+    if (target.startsWith("/")) {
+      const destination = new URL(target, origin).pathname;
+      assert.ok(canonical.has(destination), `${source} mène à une page non publiée : ${target}`);
+      assert.ok(!rules.has(destination), `${source} mène à une autre redirection : ${target}`);
+    } else {
+      assert.equal(new URL(target).protocol, "https:");
+    }
+  }
+});
+
+test("les favoris WordPress mènent au bon parcours, y compris les liens encodés et supprimés", () => {
+  const root = [...canonical].reduce((shortest, path) => path.length < shortest.length ? path : shortest);
+  const cases = [
+    ["je-veux-devenir-chasseur/passer-son-permis/", `${root}mes-demarches/passer-mon-permis/`],
+    ["je-suis-chasseur/espace-adherent-retriever/", `${root}mes-demarches/mon-espace/`],
+    ["connaitre-la-reglementation/la-gestion-cynegetique/les-biens-publics/", `${root}gestion-des-territoires/gerer-son-territoire/#terrains-publics`],
+    ["connaitre-la-reglementation/decladom/", "https://decladom.fr/"],
+    ["je-valide-mon-permis/", "https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85"],
+    ["%F0%9F%93%A2-securite-et-chasse-une-convention-renforcee-avec-la-gendarmerie/", `${root}securite-et-chasse-une-convention-renforcee-avec-la-gendarmerie/`],
+    ["category/actualites/", `${root}actualites/`],
+    ["telechargement/recettes/", root],
+  ];
+  for (const [source, destination] of cases) {
+    assert.equal(rules.get(`${root}${source}`), destination, source);
+  }
+});

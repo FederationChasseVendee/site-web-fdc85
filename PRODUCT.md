@@ -51,6 +51,7 @@ La recherche se lance automatiquement à partir de quatre caractères après une
 - Placer les coordonnées, dont le numéro de téléphone, dans le pied de page commun et sur une page « Nous contacter », pas dans l'en-tête ni dans le contenu principal de l'accueil. Le pied de page reste présent sur l'accueil.
 - Ne pas inventer de dates, tarifs, conditions d'inscription, obligations réglementaires ou disponibilités de formation.
 - L’implémentation conserve Astro en génération statique. Chaque push sur `main` déclenche la publication de la bêta à la racine de `https://beta.chasse85.fr` sur OVHcloud, sans modifier le site actuel `https://chasseur-vendeen.fr`. Aucun serveur applicatif ni compte local n’est ajouté.
+- Au remplacement de WordPress, conserver le domaine `chasseur-vendeen.fr` et les URL publiques qui restent valides. Rediriger les anciennes adresses vers leur équivalent lorsqu’il existe, sinon vers l’accueil.
 - Conserver Umami, YouTube et Facebook derrière un module de consentement. Sans accord pour le service concerné, le module d’accueil propose un lien direct vers la vidéo YouTube ou la page Facebook dans un nouvel onglet, sans modifier les choix. Ces choix restent modifiables depuis le pied de page.
 - Permettre l’installation du site comme application web. Sur mobile, proposer l’installation au plus tôt 20 secondes après l’acceptation de tous les services, ou dès l’arrivée si cet accord est déjà enregistré depuis au moins 20 secondes. Ne pas répéter l’invitation après un refus ni l’afficher en même temps que les choix de confidentialité.
 

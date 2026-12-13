@@ -1,5 +1,5 @@
 ---
-title: Toute la documentation
-description: Retrouvez les documents publiés par la Fédération.
-destination: /ressources/
+title: Ancienne rubrique Recettes
+description: Cette rubrique n’est plus publiée.
+destination: /
 ---
