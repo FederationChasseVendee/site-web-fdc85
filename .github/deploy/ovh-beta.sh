@@ -31,12 +31,16 @@ run_sftp() {
 install -m 644 .github/deploy/ovh-beta.htaccess dist/.htaccess
 rm -f dist/_redirects
 printf '%s\n' "$GITHUB_SHA" > dist/deployed-revision.txt
+echo 'Starting SFTP synchronization'
+sftp_started=$SECONDS
 run_sftp 8m '
   set xfer:use-temp-file yes
-  mirror --reverse --delete --no-perms --parallel=4 --exclude-glob deployed-revision.txt dist .
+  mirror --verbose=1 --reverse --delete --no-perms --parallel=4 --exclude-glob deployed-revision.txt dist .
   put dist/deployed-revision.txt -o deployed-revision.txt
 '
+echo "SFTP synchronization and revision upload: $((SECONDS - sftp_started)) s"
 
+http_started=$SECONDS
 http_check=(curl --fail --silent --show-error --max-time 20 --user-agent 'FDC85-Beta-Deploy/1.0')
 deployed_revision="$("${http_check[@]}" --retry 4 --retry-all-errors \
   "$ASTRO_SITE/deployed-revision.txt?rev=$GITHUB_SHA")"
@@ -45,3 +49,4 @@ if [[ "$deployed_revision" != "$GITHUB_SHA" ]]; then
   exit 1
 fi
 "${http_check[@]}" --output /dev/null "$ASTRO_SITE/"
+echo "HTTPS verification: $((SECONDS - http_started)) s"
