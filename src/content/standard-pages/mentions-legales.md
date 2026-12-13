@@ -1,7 +1,7 @@
 ---
 title: Mentions légales
 description: Informations légales relatives au site de la Fédération des Chasseurs de la Vendée.
-intro: Identité de l’éditeur, responsable de publication et informations d’hébergement.
+intro: Identité de l’éditeur, directeur de la publication et informations d’hébergement.
 navigation:
   show: false
   order: 100
@@ -18,16 +18,19 @@ links:
 
 **Fédération Départementale des Chasseurs de la Vendée (FDC85)**  
 Association régie par la loi du 1er juillet 1901, agréée au titre de la protection de l’environnement  
+SIRET : [786 440 313 00025](https://annuaire-entreprises.data.gouv.fr/etablissement/78644031300025)  
 Les Minées – Route de Château-Fromage  
 B.P. 393 – 85010 La Roche-sur-Yon CEDEX  
 Téléphone : [02 51 47 80 90](tel:+33251478090)  
 Courriel : [fdc85@chasse85.fr](mailto:fdc85@chasse85.fr)
 
-Le responsable de la publication est le président de la Fédération.
+Directeur de la publication : David Marchegay, président de la Fédération.
 
 ## Hébergement
 
-Ce site statique est publié avec **GitHub Pages**, service fourni par GitHub, Inc. Les fichiers publics sont hébergés sur l’infrastructure utilisée par ce service.
+Ce site est hébergé par **Cloudflare, Inc.** via le service Cloudflare Pages.  
+101 Townsend Street, San Francisco, CA 94107, États-Unis  
+Téléphone : [+1 888 993 5273](tel:+18889935273)
 
 ## Contenus
 
