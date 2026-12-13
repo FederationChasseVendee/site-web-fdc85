@@ -28,7 +28,7 @@ run_sftp() {
 }
 
 # Check the login directory before mirroring with deletions.
-if [[ "$(run_sftp 'cat .fdc85-beta-root')" != 'beta.chasseur-vendeen.fr' ]]; then
+if [[ "$(run_sftp 'cat .fdc85-beta-root')" != "${ASTRO_SITE#https://}" ]]; then
   echo 'Refusing deployment: expected .fdc85-beta-root in the SFTP login directory' >&2
   exit 1
 fi

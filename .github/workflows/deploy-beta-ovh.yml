@@ -17,9 +17,9 @@ jobs:
     timeout-minutes: 30
     environment:
       name: beta-ovh
-      url: https://beta.chasseur-vendeen.fr
+      url: https://beta.chasse85.fr
     env:
-      ASTRO_SITE: https://beta.chasseur-vendeen.fr
+      ASTRO_SITE: https://beta.chasse85.fr
       ASTRO_BASE_PATH: /
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
