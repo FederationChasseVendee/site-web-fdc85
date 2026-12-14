@@ -7,6 +7,7 @@ navigation:
   order: 100
 source: directories
 display: cards
+organizationalChart: true
 category: Équipe
 links:
   - label: Contacter la Fédération

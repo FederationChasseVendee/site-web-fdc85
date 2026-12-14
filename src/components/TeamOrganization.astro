@@ -1,0 +1,127 @@
+---
+import type { CollectionEntry } from "astro:content";
+import TeamMember from "./TeamMember.astro";
+
+interface Props {
+  staff: CollectionEntry<"directories">[];
+}
+
+const { staff } = Astro.props;
+const director = staff.find(({ data }) => data.role?.toLocaleLowerCase("fr") === "directrice");
+
+if (!director) {
+  throw new Error("L’organigramme doit contenir la directrice de la Fédération.");
+}
+
+const services = [
+  { id: "administratif", title: "Service administratif", match: "service administratif" },
+  { id: "environnement", title: "Service environnement", match: "service environnement" },
+  { id: "technique", title: "Service technique", match: "service technique" },
+].map((service) => {
+  const members = staff
+    .filter((person) => person.data.description.toLocaleLowerCase("fr").includes(service.match))
+    .sort((a, b) => a.data.order - b.data.order);
+  const manager = members.find(({ data }) => data.role?.toLocaleLowerCase("fr").startsWith("responsable du service"));
+
+  if (!manager) {
+    throw new Error(`L’organigramme doit désigner un responsable pour le ${service.title.toLocaleLowerCase("fr")}.`);
+  }
+
+  return {
+    ...service,
+    manager,
+    members: members.filter((person) => person.id !== manager.id),
+  };
+});
+
+const includedIds = new Set([director.id, ...services.flatMap(({ manager, members }) => [manager.id, ...members.map(({ id }) => id)])]);
+const unassignedStaff = staff.filter(({ id }) => !includedIds.has(id));
+
+if (unassignedStaff.length > 0) {
+  throw new Error(`Membres d’équipe sans service dans l’organigramme : ${unassignedStaff.map(({ data }) => data.name).join(", ")}.`);
+}
+---
+
+<div class="team-organization">
+  <section class="team-director" aria-labelledby="team-director-heading">
+    <h2 id="team-director-heading" class="script-title">Direction de la Fédération</h2>
+    <TeamMember person={director} highlighted />
+  </section>
+
+  <div class="team-services">
+    {services.map((service) => (
+      <section class="team-service" aria-labelledby={`team-service-${service.id}`}>
+        <h2 id={`team-service-${service.id}`} class="rule-title team-service-title">{service.title}</h2>
+        <div class="team-service-manager">
+          <TeamMember person={service.manager} />
+        </div>
+        {service.members.length > 0 && (
+          <ul class="team-service-list">
+            {service.members.map((person) => (
+              <li><TeamMember person={person} /></li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))}
+  </div>
+</div>
+
+<style>
+  .team-organization {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .team-director {
+    display: grid;
+    justify-items: center;
+    gap: .5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--sable);
+    text-align: center;
+  }
+  .team-director h2 {
+    margin: 0;
+  }
+  .team-services {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 1rem;
+  }
+  .team-service {
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--sable);
+    border-radius: .75rem;
+    background: var(--sable-clair);
+  }
+  .team-service-title {
+    margin-bottom: 1rem;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+  }
+  .team-service-title::before {
+    display: none;
+  }
+  .team-service-manager {
+    padding-bottom: .85rem;
+    border-bottom: 1px solid var(--sable);
+  }
+  .team-service-list {
+    display: grid;
+    gap: .8rem;
+    margin: .85rem 0 0;
+    padding-left: 1.25rem;
+    list-style: none;
+  }
+  @media (max-width: 58rem) {
+    .team-services {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 40rem) {
+    .team-services {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
