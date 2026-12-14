@@ -108,6 +108,7 @@ const species = defineCollection({
 const trainings = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/trainings" }),
   schema: z.object({
+    order: z.number().int().default(100),
     title: z.string().min(1),
     description: z.string().min(1),
     summary: z.string().min(1),
@@ -115,7 +116,9 @@ const trainings = defineCollection({
     audience: z.string().min(1),
     prerequisites: z.string().default("Aucun prérequis"),
     program: z.array(z.string().min(1)).min(1),
-    duration: z.string().min(1),
+    duration: z.string().min(1).optional(),
+    schedule: z.string().min(1).optional(),
+    trainers: z.string().min(1).optional(),
     location: z.string().min(1),
     price: z.string().min(1),
     dates: z.array(z.object({
@@ -125,7 +128,7 @@ const trainings = defineCollection({
     })).default([]),
     documents: z.array(documentSchema).default([]),
     registrationUrl: z.string().min(1),
-    image: imageSchema,
+    image: imageSchema.optional(),
   }),
 });
 
@@ -134,6 +137,7 @@ const indexes = defineCollection({
   schema: pageBaseSchema.extend({
     source: z.enum(["articles", "species", "trainings", "documents", "faqs", "glossary", "directories"]),
     organizationalChart: z.boolean().default(false),
+    featuredLinks: z.array(linkSchema.extend({ id: z.string().min(1).optional() })).default([]),
     category: z.string().optional(),
     emptyMessage: z.string().default("Aucun contenu n’est disponible pour le moment."),
     links: z.array(linkSchema).default([]),

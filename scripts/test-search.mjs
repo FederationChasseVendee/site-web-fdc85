@@ -27,7 +27,7 @@ test("la recherche sans accents retrouve les pages en vigueur et identifie l’a
   const { results: archives } = await pagefind.search(query, { filters: { status: "Archive" } });
   const archiveIds = new Set(archives.map(({ id }) => id));
   const current = await Promise.all(results.filter(({ id }) => !archiveIds.has(id)).slice(0, 3).map((hit) => hit.data()));
-  assert.ok(current.some(({ url }) => url === `${baseUrl}formations/`));
+  assert.ok(current.some(({ url }) => url === `${baseUrl}formations/securite-decennale/`));
   const archived = await Promise.all(archives.map((hit) => hit.data()));
   assert.ok(archived.some(({ url, meta }) =>
     url === `${baseUrl}formation-securite-decennale/`

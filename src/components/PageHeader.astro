@@ -9,9 +9,10 @@ interface Props {
   image?: { src: string; alt: string; decorative: boolean; width?: number; height?: number };
   feature?: boolean;
   compact?: boolean;
+  showSilhouette?: boolean;
 }
 
-const { slug, title, intro, image, feature = false, compact = false } = Astro.props;
+const { slug, title, intro, image, feature = false, compact = false, showSilhouette = true } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const imageUrl = image ? resolveUrl(image.src, base) : "";
 ---
@@ -20,7 +21,7 @@ const imageUrl = image ? resolveUrl(image.src, base) : "";
   {image && (image.decorative
     ? <img src={imageUrl} alt="" width={image.width ?? 1600} height={image.height ?? 888} />
     : <img src={imageUrl} alt={image.alt} width={image.width ?? 1600} height={image.height ?? 888} />)}
-  {!image && <img class="page-hero-silhouette" src={resolveUrl("/assets/identite/silhouette-animaux.svg", base)} alt="" width="567" height="567" />}
+  {!image && showSilhouette && <img class="page-hero-silhouette" src={resolveUrl("/assets/identite/silhouette-animaux.svg", base)} alt="" width="567" height="567" />}
   <div class="page-hero-band">
     <h1>{title}</h1>
   </div>

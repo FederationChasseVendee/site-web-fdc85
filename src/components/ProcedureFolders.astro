@@ -9,33 +9,28 @@ const groups = [
 ];
 ---
 
-<div class="folders-layout">
+<div class="procedure-groups">
   {groups.map((group) => (
-    <section class:list={["folder", `folder-${group.id}`]} aria-labelledby={`folder-${group.id}`}>
-      <h2 id={`folder-${group.id}`}>{group.title}</h2>
-      <ul class="folder-links">
+    <section aria-labelledby={`procedure-${group.id}`}>
+      <h2 id={`procedure-${group.id}`}>{group.title}</h2>
+      <ul class="procedure-links">
         {procedures.filter((procedure) => procedure.group === group.id).map((procedure) => (
           <li>
-            <SmartLink class="folder-action" href={procedure.url}>
-              <span>
-                <strong>{procedure.title}</strong>
-                {!["mes-demarches/declarer-un-degat/", "mes-demarches/declarer-une-perte/"].includes(procedure.url) && <small>{procedure.text}</small>}
-              </span>
-            </SmartLink>
+            <SmartLink href={procedure.url}>{procedure.title}</SmartLink>
             {procedure.url === "mes-demarches/declarer-un-degat/" && (
-              <div class="folder-subchoices">
+              <div class="procedure-subchoices">
                 <SmartLink href="mes-demarches/declarer-un-degat/grand-gibier/">Dégâts de grand gibier</SmartLink>
-                <SmartLink href="https://decladom.fr/">Autres dégâts — DECLADOM (non indemnisables)</SmartLink>
+                <SmartLink href="https://decladom.fr/">Autres dégâts — DECLADOM</SmartLink>
               </div>
             )}
             {procedure.url === "mes-demarches/declarer-une-perte/" && (
-              <div class="folder-subchoices">
+              <div class="procedure-subchoices">
                 <SmartLink href="mes-demarches/declarer-une-perte/permis/">Perte de mon permis</SmartLink>
                 <SmartLink href="mes-demarches/declarer-une-perte/arme/">Perte d’une arme</SmartLink>
               </div>
             )}
             {procedure.group === "space" && (
-              <div class="folder-spaces">
+              <div class="procedure-subchoices">
                 <SmartLink href="mes-demarches/mon-espace/">Aide à la connexion</SmartLink>
               </div>
             )}
@@ -45,3 +40,20 @@ const groups = [
     </section>
   ))}
 </div>
+
+<style>
+  .procedure-groups { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, .9fr); gap: 2rem; align-items: start; }
+  .procedure-groups section { min-width: 0; }
+  .procedure-groups h2 { margin: 0 0 .75rem; padding-bottom: .75rem; border-bottom: 2px solid var(--vert); color: var(--vert); font: 400 1.25rem/1.3 var(--sans); text-transform: uppercase; }
+  .procedure-links { margin: 0; padding: 0; list-style: none; }
+  .procedure-links li { border-bottom: 1px solid var(--sable); }
+  .procedure-links :global(a) { display: flex; align-items: center; min-height: 48px; padding-block: .5rem; color: var(--ocre-fonce); font-weight: 700; }
+  .procedure-subchoices { display: grid; padding: 0 0 .5rem 1rem; }
+  .procedure-subchoices :global(a) { min-height: 44px; font-weight: 400; }
+  @media (max-width: 54rem) {
+    .procedure-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 44rem) {
+    .procedure-groups { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

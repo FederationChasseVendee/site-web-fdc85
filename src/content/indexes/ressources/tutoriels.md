@@ -1,5 +1,5 @@
 ---
-title: Tutoriels
+title: Guides pratiques
 description: Guides pratiques et tutoriels proposés par la Fédération.
 intro: Retrouvez les supports qui accompagnent vos démarches en ligne.
 navigation:
@@ -7,6 +7,10 @@ navigation:
   order: 100
 source: documents
 category: Tutoriels
-links: []
+links:
+  - label: Prévention et suivi sanitaire
+    url: /nature-et-biodiversite/veille-sanitaire-et-maladies/
+  - label: Glossaire
+    url: /ressources/glossaire/
 emptyMessage: Les tutoriels seront ajoutés prochainement.
 ---

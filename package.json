@@ -10,6 +10,7 @@
     "test:indexes": "node --test scripts/test-indexes.mjs",
     "test:routes": "node --test scripts/test-public-routes.mjs",
     "test:redirects": "node --test scripts/test-redirects.mjs",
+    "test:deploy-redirects": "node --test scripts/test-ovh-redirect-check.mjs",
     "test:search": "node --test scripts/test-search.mjs",
     "test:social": "node --test scripts/test-social-preview.mjs",
     "preview": "astro preview"

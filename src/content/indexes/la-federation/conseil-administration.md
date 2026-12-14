@@ -1,5 +1,5 @@
 ---
-title: Conseil d’administration
+title: Nos élus
 description: Élus du conseil d’administration de la Fédération des Chasseurs de la Vendée.
 intro: Retrouvez la composition du conseil d’administration.
 navigation:

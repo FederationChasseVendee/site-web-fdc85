@@ -1,12 +1,12 @@
 ---
-title: Où chasser ?
+title: Où chasser ? Bourse au territoire
 description: Trouver un territoire ou une association de chasse en Vendée.
 intro: La Fédération peut orienter les chasseurs vers les territoires correspondant à leur recherche.
 navigation:
   show: false
   order: 100
 links:
-  - label: Associations de chasse
+  - label: Associations cynégétiques spécialisées
     url: /chasser-en-vendee/associations-de-chasse/
 actions:
   - label: Contacter la Fédération

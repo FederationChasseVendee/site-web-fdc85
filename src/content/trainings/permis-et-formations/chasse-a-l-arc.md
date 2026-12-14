@@ -4,6 +4,7 @@ image:
   decorative: true
   width: 1000
   height: 340
+order: 30
 title: Formation à la chasse à l’arc
 description: Journée de formation obligatoire pour pratiquer la chasse à l’arc dans des conditions de sécurité optimales.
 summary: Acquérir les connaissances pratiques nécessaires à la manipulation et à l’utilisation d’un arc de chasse, puis obtenir l’attestation obligatoire.

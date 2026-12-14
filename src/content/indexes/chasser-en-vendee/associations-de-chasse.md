@@ -1,5 +1,5 @@
 ---
-title: Associations de chasse spécialisées
+title: Associations cynégétiques spécialisées
 description: Coordonnées des associations de chasse spécialisées de Vendée.
 intro: Retrouvez les associations départementales consacrées aux modes de chasse, aux espèces et à la recherche du grand gibier blessé.
 navigation:

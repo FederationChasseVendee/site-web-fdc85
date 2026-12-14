@@ -16,7 +16,7 @@ const { entry, slug } = Astro.props;
 const { Content } = await render(entry);
 const { title, intro, hero } = entry.data;
 const base = import.meta.env.BASE_URL;
-const federationFeatured = ["/la-federation/qui-sommes-nous/", "/la-federation/chiffres-cles/", "/la-federation/equipe/", "/la-federation/conseil-administration/", "/la-federation/partenaires/"];
+const federationFeatured = ["/la-federation/qui-sommes-nous/", "/la-federation/partenaires/"];
 const otherCards = (await getCrossroadsCards(entry, slug)).filter((card) => !federationFeatured.includes(card.url));
 const missions = [
   { title: "Missions de service public", items: [
@@ -78,8 +78,8 @@ const missions = [
     <h2 id="federation-team" class="script-title">Découvrez nos équipes</h2>
   </div>
   <div class="container button-row">
-    <SmartLink class="button button-ocre" href="la-federation/equipe/">L’équipe</SmartLink>
-    <SmartLink class="button button-ocre" href="la-federation/conseil-administration/">Le conseil d’administration</SmartLink>
+    <SmartLink class="button button-ocre" href="la-federation/equipe/">Notre équipe</SmartLink>
+    <SmartLink class="button button-ocre" href="la-federation/conseil-administration/">Nos élus</SmartLink>
   </div>
 </section>
 

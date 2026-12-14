@@ -14,6 +14,7 @@ Cette première étape décide de ce que les visiteurs doivent pouvoir trouver e
 | --- | --- |
 | Confirmé par l’utilisateur le 14 décembre 2026 | Retenir « Blanc & signatures » pour l’en-tête : barre blanche et logo couleur fourni ; les raccourcis prennent ensuite la même couleur ocre foncé que le bouton Menu. Cette décision ne vaut pas validation globale par la cliente. |
 | Confirmé par l’utilisateur le 14 décembre 2026 | Retirer du menu « Communication & actualités », les raccourcis vers l’espace adhérent, la validation du permis, les actualités, la prévention et les plans de chasse. Conserver ces destinations ailleurs. Regrouper la chasse accompagnée dans « Passer mon permis » et préserver ses anciennes adresses. |
+| Confirmé par l’utilisateur le 14 décembre 2026 | Comparer le site au tableau Miro fourni et ordonner le catalogue des formations selon sa liste. Les fiches manquantes seront documentées ultérieurement ; ne pas en inventer le contenu. |
 | À vérifier avant publication | Les nouveaux chiffres communiqués sont 27 salariés, 11 648 chasseurs et 1 608 territoires. Leur période et leur source restent à confirmer : le rapport d’activité 2025–2026 existant indique 11 902 chasseurs et 1 589 territoires. |
 | Confirmé | Repartir d'un code propre, récupérer le contenu utile et retirer les fonctionnalités d'édition du site. |
 | Confirmé | Conserver un site statique qui guide vers les services externes existants, notamment les inscriptions, validations et espaces adhérents. |
@@ -129,9 +130,22 @@ Les détails du PDF ne prouvent pas qu'une prestation ou une formation est actue
 | Vos territoires et leur gestion | Droits et baux, schéma et plans de gestion, aménagements (haies, jachères et mares), suivi sanitaire, recherche du gibier blessé et informations sur les dégâts. | Vérifier les dispositifs d’aide et modalités locales avant de les proposer comme démarches. |
 | Biodiversité et environnement | Actions, espaces naturels dont la Ferme de Choisy et les Rouchères, grands projets dont LIFE Palustris et restauration bocagère, fiches faune et milieux, animations et partenaires. | Vérifier les autres fiches de sites et projets nommés dans le PDF avant d’ajouter une destination. |
 
+### Comparaison avec le tableau Miro — 14 décembre 2026
+
+Le catalogue commence par trois cartes sans titre de section : remise à niveau décennale de sécurité, chasse accompagnée et passer mon permis. La chasse accompagnée reste dans la page du permis. Les autres formations suivent l’ordre du Miro : chasse école, chasse à l’arc, piégeage, garde-chasse particulier, hygiène de la venaison, corvidés, chasse au vol, brevet grand gibier et recherche au sang. La fiche « Gestes qui sauvent » reste à compléter : aucun contenu n’a été fourni pour cette formation.
+
+Les autres écarts ne sont pas appliqués car ils contredisent ou dépassent des décisions déjà consignées :
+
+- **Menu principal :** le tableau Miro consulté comprend « Communication & actualités », retiré du menu à la demande du 14 décembre. Ne pas le réintroduire sans nouvel arbitrage.
+- **Gestion des territoires :** le Miro rassemble espace responsable, plans et aménagements. Les décisions actuelles gardent un seul accès RETRIEVER et répartissent les opérations, l’information cynégétique et les sujets environnementaux entre leurs destinations principales ; ne pas ajouter un accès adhérent ou une démarche « Gérer mon territoire » sans arbitrage.
+- **Biodiversité et environnement :** le carrefour reprend les quatre entrées du Miro : Nos actions, Nos espaces naturels, Nos grands projets et Éducation à la nature. Les fiches existantes conservent leurs URL ; « La Fédération » renvoie vers l’index des espaces naturels sans le dupliquer.
+- **Dégâts et services :** les notes du Miro citent DECLADOM, les dégâts de grand gibier, l’indemnisation et la prévention. Les modalités et la distinction exacte des cas restent à vérifier auprès de sources officielles avant de transformer ces annotations en consignes ou en promesses.
+
 Les pages conservées gardent leur adresse. La rubrique Recettes et ses documents sont retirés à la demande de l’utilisateur ; l’ancienne adresse `/telechargement/recettes/` renvoie vers « Toute la documentation ». Le menu reprend les destinations documentées, sans lien fictif pour les sujets à compléter.
 
 Le menu compact sépare les rubriques retenues des accès rapides. Chaque rubrique s’ouvre par son seul intitulé. Les autres liens et les huit démarches restent disponibles sur leurs pages de rubrique.
+
+Les carrefours reprennent les intitulés et les regroupements du Miro sans déplacer les URL publiques. « Où chasser ? Bourse au territoire » conserve la mise en relation par la Fédération sans promettre de places ni créer un nouveau service. « Contacts par secteur » oriente vers la Fédération tant que la liste des référents n’est pas validée. « Communication & actualités » conserve une page hors menu ; aucune inscription à une newsletter ni offre de recrutement n’est ajoutée sans contenu ou service confirmé.
 
 **Confirmé par l’utilisateur le 12 décembre 2026 :** placer le logo à gauche de la barre de navigation et, à droite, les raccourcis, le champ « Recherche » avec sa loupe, puis le bouton « Menu ». Le champ reste sans fond et la recherche n’a pas de page dédiée. Les résultats renvoient vers les pages publiques existantes et permettent de trouver les références aux documents.
 La saisie déclenche la recherche à partir de quatre caractères après une courte pause ; Entrée et la loupe restent utilisables sans attendre.
@@ -163,18 +177,18 @@ Les huit entrées demandées restent visibles sur la page carrefour, dans l'ordr
 | --- | --- | --- |
 | **Passer mon permis** | Inscription au permis. | Rappeler les conditions et les pièces utiles, puis donner l'accès à l'inscription. Les explications détaillées sur l'examen restent dans Devenir chasseur. |
 | **Valider mon permis** | Première validation ou renouvellement, selon les modalités officielles. | Ouvrir directement le portail officiel de validation pour la Vendée. Ne pas confondre permis obtenu et validation. |
-| **Se former** | Choisir une formation pour s'inscrire. | Donner accès aux inscriptions et documents utiles ; renvoyer aux fiches de Formations pour comparer objectifs, publics et programmes. |
+| **Nos formations** | Choisir une formation pour s'inscrire. | Donner accès aux inscriptions et documents utiles ; renvoyer aux fiches de Formations pour comparer objectifs, publics et programmes. |
 | **Déclarer mes prélèvements** | Outil adapté au type de prélèvement. | Expliquer quel service utiliser, dont ChassAdapt lorsque pertinent, sans prétendre qu'il couvre tous les cas. |
 | **Déclarer une arme** | Système d'information sur les armes (SIA). | Guider vers les démarches officielles correspondantes ; ne pas assimiler toute démarche sur une arme à la seule création d'un compte. |
-| **Déclarer un dégât** | **Dégâts de grand gibier** ; **Autres dégâts — DECLADOM (non indemnisables)**. | Orienter vers la bonne procédure. Le volet grand gibier vérifie les conditions applicables et ne promet pas une indemnisation automatique. |
+| **Déclarer un dégât** | **Dégâts de grand gibier** ; **Autres dégâts — DECLADOM**. | Orienter vers la bonne procédure. Le volet grand gibier vérifie les conditions applicables et ne promet pas une indemnisation automatique. |
 | **Déclarer une perte** | **Perte de mon permis** ; **Perte d'une arme**. | Deux démarches distinctes. Le permis peut nécessiter une demande de duplicata ; pour une arme, modalités et interlocuteurs officiels à vérifier, sans extrapoler la procédure du permis. |
-| **Se connecter à mon espace** | **Espace Adhérent**, ouverture directe. | Un seul accès vers le portail RETRIEVER officiel ; « Aide à la connexion » mène aux instructions locales si nécessaire. |
+| **Espace Adhérent** | Ouverture directe du portail. | Un seul accès vers le portail RETRIEVER officiel ; « Aide à la connexion » mène aux instructions locales si nécessaire. |
 
 **Ajustements de libellés proposés, sans changer les actions :** garder « Mes démarches » et « Se former » ; développer « Grand Gibier » en « Dégâts de grand gibier » ; accompagner DECLADOM de « Autres dégâts » pour ne pas exiger de connaître l'outil ; nommer directement les deux types de pertes. L'orthographe et les accents sont harmonisés.
 
 **Important :** « non indemnisables » reprend le classement demandé par l'utilisateur, pas une vérification juridique nouvelle. Le périmètre exact de DECLADOM et les conditions du grand gibier sont à faire confirmer par la Fédération avant publication. Ne pas orienter uniquement sur l'espèce responsable sans vérifier le type de dommage et la procédure applicable.
 
-Pour faciliter le balayage, les huit liens peuvent être présentés sous des repères non cliquables (« Permis et formation », « Déclarations », « Pertes », « Connexion »). Ce sont des titres visuels facultatifs, pas quatre nouvelles pages ni des sous-menus qui cachent les actions.
+**Décision du 14 décembre 2026 :** présenter les démarches en trois colonnes épurées, sans fond de carte, sous les titres « Permis & formation », « Déclarations » et « Mon espace ». Retirer « (non indemnisables) » du libellé DECLADOM ; les modalités restent à vérifier avant publication. Les liens doivent tenir sur une ligne lorsque l'espace le permet, sans compromettre la lecture sur mobile ou au zoom.
 
 ### Séparer l'action de l'information, sans couper les parcours
 
