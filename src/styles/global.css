@@ -188,14 +188,13 @@ p { max-width: 70ch; }
 .eyebrow { margin: 0 0 .5rem; color: var(--muted); font-size: .875rem; }
 
 /* Pastilles dépliables (missions) */
-.pill-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.75rem 3.5rem; }
+.pill-list { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 1.75rem 3.5rem; }
 .pill { flex: 1 1 26rem; max-width: 36rem; border-radius: .75rem; background: var(--white); box-shadow: var(--shadow); }
 .pill:last-child:nth-child(odd) { flex-basis: 100%; max-width: 50rem; }
 .pill summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .9rem 1.4rem; color: var(--ocre); cursor: pointer; font-weight: 700; font-size: 1.0625rem; line-height: 1.3; list-style: none; text-transform: uppercase; }
 .pill summary::-webkit-details-marker { display: none; }
 .pill summary::after { content: ""; flex: none; width: .7rem; height: .7rem; margin-top: -.35rem; border: solid currentColor; border-width: 0 3px 3px 0; transform: rotate(45deg); transition: transform .2s ease-out; }
 .pill[open] summary::after { margin-top: .35rem; transform: rotate(-135deg); }
-.pill p { margin: 0; padding: 0 1.4rem 1.25rem; }
 
 /* Chiffres clés */
 .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); margin: 0; }
