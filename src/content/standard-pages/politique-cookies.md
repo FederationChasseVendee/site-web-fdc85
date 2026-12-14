@@ -26,4 +26,6 @@ Sur mobile, l’invitation à installer le site apparaît au plus tôt 20 second
 
 YouTube et Facebook peuvent traiter des données de connexion et utiliser des traceurs après le chargement de leur module.
 
+La carte de la page « Nous contacter » est fournie par OpenStreetMap. Son affichage transmet des données de connexion, dont l’adresse IP, à ce service. Consultez la [politique de confidentialité d’OpenStreetMap](https://osmfoundation.org/wiki/Privacy_Policy).
+
 Les liens vers Facebook, l’espace adhérent, la validation du permis et les autres plateformes ouvrent des services externes, qui appliquent leurs propres politiques.
