@@ -12,6 +12,7 @@ Cette première étape décide de ce que les visiteurs doivent pouvoir trouver e
 
 | Statut | Point |
 | --- | --- |
+| Confirmé par l’utilisateur le 14 décembre 2026 | Retenir « Blanc & signatures » pour l’en-tête : barre blanche, logo couleur fourni, raccourcis verts et bouton Menu ocre foncé. Cette décision ne vaut pas validation globale par la cliente. |
 | Confirmé par l’utilisateur le 14 décembre 2026 | Retirer du menu « Communication & actualités », les raccourcis vers l’espace adhérent, la validation du permis, les actualités, la prévention et les plans de chasse. Conserver ces destinations ailleurs. Regrouper la chasse accompagnée dans « Passer mon permis » et préserver ses anciennes adresses. |
 | À vérifier avant publication | Les nouveaux chiffres communiqués sont 27 salariés, 11 648 chasseurs et 1 608 territoires. Leur période et leur source restent à confirmer : le rapport d’activité 2025–2026 existant indique 11 902 chasseurs et 1 589 territoires. |
 | Confirmé | Repartir d'un code propre, récupérer le contenu utile et retirer les fonctionnalités d'édition du site. |
