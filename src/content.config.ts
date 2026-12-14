@@ -108,6 +108,7 @@ const species = defineCollection({
 const trainings = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/trainings" }),
   schema: z.object({
+    order: z.number().int().default(100),
     title: z.string().min(1),
     description: z.string().min(1),
     summary: z.string().min(1),

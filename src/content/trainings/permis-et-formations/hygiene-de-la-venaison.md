@@ -2,6 +2,7 @@
 image:
   src: /assets/photos/commons/chevreuil.webp
   decorative: true
+order: 60
 title: Formation à l’hygiène de la venaison
 description: Formation à l’examen initial du gibier sauvage destiné à un repas associatif ou à la commercialisation.
 summary: Savoir apprécier l’état sanitaire du gibier, distinguer une situation normale d’un cas douteux et assurer sa traçabilité.

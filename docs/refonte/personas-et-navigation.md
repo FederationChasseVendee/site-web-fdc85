@@ -13,6 +13,7 @@ Cette première étape décide de ce que les visiteurs doivent pouvoir trouver e
 | Statut | Point |
 | --- | --- |
 | Confirmé par l’utilisateur le 14 décembre 2026 | Retirer du menu « Communication & actualités », les raccourcis vers l’espace adhérent, la validation du permis, les actualités, la prévention et les plans de chasse. Conserver ces destinations ailleurs. Regrouper la chasse accompagnée dans « Passer mon permis » et préserver ses anciennes adresses. |
+| Confirmé par l’utilisateur le 14 décembre 2026 | Comparer le site au tableau Miro fourni et ordonner le catalogue des formations selon sa liste. Les fiches manquantes seront documentées ultérieurement ; ne pas en inventer le contenu. |
 | À vérifier avant publication | Les nouveaux chiffres communiqués sont 27 salariés, 11 648 chasseurs et 1 608 territoires. Leur période et leur source restent à confirmer : le rapport d’activité 2025–2026 existant indique 11 902 chasseurs et 1 589 territoires. |
 | Confirmé | Repartir d'un code propre, récupérer le contenu utile et retirer les fonctionnalités d'édition du site. |
 | Confirmé | Conserver un site statique qui guide vers les services externes existants, notamment les inscriptions, validations et espaces adhérents. |
@@ -127,6 +128,18 @@ Les détails du PDF ne prouvent pas qu'une prestation ou une formation est actue
 | Communication & actualités | Actualités, communiqués déjà publiés, agenda, chaîne YouTube et revue. | Newsletter et couverture des archives de presse à vérifier. |
 | Vos territoires et leur gestion | Droits et baux, schéma et plans de gestion, aménagements (haies, jachères et mares), suivi sanitaire, recherche du gibier blessé et informations sur les dégâts. | Vérifier les dispositifs d’aide et modalités locales avant de les proposer comme démarches. |
 | Biodiversité et environnement | Actions, espaces naturels dont la Ferme de Choisy et les Rouchères, grands projets dont LIFE Palustris et restauration bocagère, fiches faune et milieux, animations et partenaires. | Vérifier les autres fiches de sites et projets nommés dans le PDF avant d’ajouter une destination. |
+
+### Comparaison avec le tableau Miro — 14 décembre 2026
+
+L’ordre des formations du catalogue suit désormais celui du Miro pour les contenus existants. La sécurité décennale, déjà présentée dans le catalogue, précède les fiches ; l’ordre des fiches publiées suit ensuite la chasse à l’arc, le piégeage, le garde-chasse particulier, l’hygiène de la venaison, les corvidés et la chasse au vol. Le Miro mentionne aussi « Chasse école (responsable battue) », « Gestes qui sauvent », « Brevet Grand Gibier » et « Recherche au sang » : aucune fiche correspondante n’est créée avant réception des contenus.
+
+Les autres écarts ne sont pas appliqués car ils contredisent ou dépassent des décisions déjà consignées :
+
+- **Menu principal :** le Miro présente huit entrées de premier niveau, dont « Toutes nos formations » et « Communication & actualités ». Le menu de travail suit le PDF « Arborescence - 111226 », avec six rubriques visibles ; « Communication & actualités » a en outre été retiré du menu à la demande du 14 décembre. À confirmer avant tout changement de structure.
+- **Formations :** le Miro en fait une rubrique principale, tandis que le parcours confirmé regroupe les démarches, dont « Se former », sous « Vos démarches ». Le catalogue reste accessible par ses liens actuels ; décider si une entrée de rubrique distincte est souhaitée sans créer un second parcours d’inscription.
+- **Gestion des territoires :** le Miro rassemble espace responsable, plans et aménagements. Les décisions actuelles gardent un seul accès RETRIEVER et répartissent les opérations, l’information cynégétique et les sujets environnementaux entre leurs destinations principales ; ne pas ajouter un accès adhérent ou une démarche « Gérer mon territoire » sans arbitrage.
+- **Classement éditorial :** le Miro place « Nos espaces naturels » sous « La Fédération » et sépare certaines listes de projets et espèces. Le classement actuel les rattache à « Nature et biodiversité ». Confirmer les destinations principales avant de déplacer des pages ou de modifier leurs URL.
+- **Dégâts et services :** les notes du Miro citent DECLADOM, les dégâts de grand gibier, l’indemnisation et la prévention. Les modalités et la distinction exacte des cas restent à vérifier auprès de sources officielles avant de transformer ces annotations en consignes ou en promesses.
 
 Les pages conservées gardent leur adresse. La rubrique Recettes et ses documents sont retirés à la demande de l’utilisateur ; l’ancienne adresse `/telechargement/recettes/` renvoie vers « Toute la documentation ». Le menu reprend les destinations documentées, sans lien fictif pour les sujets à compléter.
 

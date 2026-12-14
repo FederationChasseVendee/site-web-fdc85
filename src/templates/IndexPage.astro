@@ -45,7 +45,7 @@ if (data.source === "articles") {
   items.push(...entries.map((item) => ({ title: item.data.name, text: item.data.identification, meta: item.data.category, url: `${normalizeSlug(item.id)}/` })));
 } else if (data.source === "trainings") {
   trainingTiles.push(...(await getCollection("trainings"))
-    .sort((a, b) => a.data.title.localeCompare(b.data.title, "fr"))
+    .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title, "fr"))
     .map(({ id, data: training }) => ({
       title: training.title.replace(/^Formation (à la |à l’|au |aux |de |d’)?/i, "").replace(/^./, (letter) => letter.toLocaleUpperCase("fr")),
       url: `${normalizeSlug(id)}/`,
@@ -95,11 +95,11 @@ if (data.source === "articles") {
   </div>
 ) : data.source === "trainings" ? (
   <div class="container section">
+    {entry.body?.trim() && <div class="prose training-links"><Content /></div>}
     <h2 class="script-title">Nos formations</h2>
     {trainingTiles.length > 0
       ? <RoutingTiles label="Choisir une formation" links={trainingTiles} compactPhotos />
       : <p class="empty-message">{data.emptyMessage}</p>}
-    {entry.body?.trim() && <div class="prose training-links"><Content /></div>}
     {data.links.length > 0 && (
       <nav class="section-links training-links" aria-label="Autres ressources">
         {data.links.map((link) => <SmartLink href={link.url}>{link.label}</SmartLink>)}

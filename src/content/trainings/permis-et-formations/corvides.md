@@ -2,6 +2,7 @@
 image:
   src: /assets/species/corbeau-freux.webp
   decorative: true
+order: 70
 title: Formation à la régulation des corvidés
 description: Initiation aux espèces de corvidés, au cadre réglementaire et aux techniques de régulation à tir.
 summary: Mieux connaître les corneilles noires et corbeaux freux afin de protéger les cultures et les populations de petit gibier.

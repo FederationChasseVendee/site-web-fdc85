@@ -2,6 +2,7 @@
 image:
   src: /assets/species/renard-roux.webp
   decorative: true
+order: 40
 title: Formation au piégeage
 description: Formation obligatoire, théorique et pratique, pour obtenir l’agrément de piégeur.
 summary: Identifier les espèces susceptibles d’occasionner des dégâts, choisir et manipuler les pièges dans le respect de la réglementation et du bien-être animal.
