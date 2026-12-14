@@ -11,19 +11,15 @@ display: list
 linkDisplay: tiles
 itemsHeading: Tous les documents
 links:
-  - label: Arrêtés et réglementation
+  - label: Arrêtés & réglementation
     url: /ressources/reglementation/
-  - label: Schéma départemental de gestion cynégétique
-    url: /ressources/sdgc/
-  - label: Formulaires et imprimés
-    url: /ressources/formulaires-et-imprimes/
-  - label: Tutoriels
+  - label: Guides pratiques
     url: /ressources/tutoriels/
-  - label: Questions fréquentes
+  - label: Formulaires & Cerfa
+    url: /ressources/formulaires-et-imprimes/
+  - label: Territoire & dégâts
+    url: /ressources/territoire-et-degats/
+  - label: "FAQ : questions fréquentes"
     url: /ressources/foire-aux-questions/
-  - label: Glossaire
-    url: /ressources/glossaire/
-  - label: Annuaire
-    url: /ressources/annuaire/
 emptyMessage: Aucun document n’est disponible.
 ---

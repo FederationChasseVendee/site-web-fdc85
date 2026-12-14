@@ -1,5 +1,5 @@
 ---
-title: Veille sanitaire et maladies
+title: Suivi sanitaire
 description: Comprendre le réseau de surveillance sanitaire de la faune sauvage en Vendée.
 intro: Les chasseurs participent à la détection des mortalités anormales et à la surveillance de la santé de la faune sauvage.
 navigation:

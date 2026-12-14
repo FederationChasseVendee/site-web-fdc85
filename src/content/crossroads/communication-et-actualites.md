@@ -9,10 +9,10 @@ cards:
   - title: Les communiqués de presse
     text: Retrouver les communiqués publiés.
     url: /communication-et-actualites/communiques-de-presse/
-  - title: Agenda et événements
+  - title: Agenda / événements
     text: Voir les événements annoncés.
     url: /#agenda
-  - title: Vidéos sur YouTube
+  - title: Vidéos YouTube
     text: Ouvrir la chaîne de la Fédération.
     url: https://www.youtube.com/channel/UCC6nzlcPK5KrdXBN8A2vgpw
   - title: Le Chasseur Vendéen

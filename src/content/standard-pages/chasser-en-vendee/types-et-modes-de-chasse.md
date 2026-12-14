@@ -1,5 +1,5 @@
 ---
-title: Types et modes de chasse
+title: Les modes de chasse
 description: Présentation des principales pratiques de chasse.
 intro: Les modes de chasse répondent à des traditions, des espèces et des territoires différents.
 navigation:

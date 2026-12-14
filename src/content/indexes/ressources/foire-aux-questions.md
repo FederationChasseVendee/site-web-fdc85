@@ -1,5 +1,5 @@
 ---
-title: Questions fréquentes
+title: "FAQ : questions fréquentes"
 description: Réponses simples aux questions les plus fréquentes sur les démarches de chasse.
 intro: Consultez les réponses directement, sans accordéon ni contenu masqué.
 navigation:
@@ -14,4 +14,6 @@ links:
     url: /mes-demarches/passer-mon-permis/
   - label: Perte du permis — demander un duplicata
     url: /mes-demarches/declarer-une-perte/permis/
+  - label: Annuaire
+    url: /ressources/annuaire/
 ---

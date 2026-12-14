@@ -1,5 +1,5 @@
 ---
-title: Formulaires et imprimés
+title: Formulaires & Cerfa
 description: Formulaires et imprimés utiles aux chasseurs et responsables de territoire.
 intro: Téléchargez les formulaires publiés par la Fédération.
 navigation:
