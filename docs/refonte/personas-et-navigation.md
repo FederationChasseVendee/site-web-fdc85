@@ -165,7 +165,7 @@ Les huit entrées demandées restent visibles sur la page carrefour, dans l'ordr
 | **Se former** | Choisir une formation pour s'inscrire. | Donner accès aux inscriptions et documents utiles ; renvoyer aux fiches de Formations pour comparer objectifs, publics et programmes. |
 | **Déclarer mes prélèvements** | Outil adapté au type de prélèvement. | Expliquer quel service utiliser, dont ChassAdapt lorsque pertinent, sans prétendre qu'il couvre tous les cas. |
 | **Déclarer une arme** | Système d'information sur les armes (SIA). | Guider vers les démarches officielles correspondantes ; ne pas assimiler toute démarche sur une arme à la seule création d'un compte. |
-| **Déclarer un dégât** | **Dégâts de grand gibier** ; **Autres dégâts — DECLADOM (non indemnisables)**. | Orienter vers la bonne procédure. Le volet grand gibier vérifie les conditions applicables et ne promet pas une indemnisation automatique. |
+| **Déclarer un dégât** | **Dégâts de grand gibier** ; **Autres dégâts — DECLADOM**. | Orienter vers la bonne procédure. Le volet grand gibier vérifie les conditions applicables et ne promet pas une indemnisation automatique. |
 | **Déclarer une perte** | **Perte de mon permis** ; **Perte d'une arme**. | Deux démarches distinctes. Le permis peut nécessiter une demande de duplicata ; pour une arme, modalités et interlocuteurs officiels à vérifier, sans extrapoler la procédure du permis. |
 | **Se connecter à mon espace** | **Espace Adhérent**, ouverture directe. | Un seul accès vers le portail RETRIEVER officiel ; « Aide à la connexion » mène aux instructions locales si nécessaire. |
 
@@ -173,7 +173,7 @@ Les huit entrées demandées restent visibles sur la page carrefour, dans l'ordr
 
 **Important :** « non indemnisables » reprend le classement demandé par l'utilisateur, pas une vérification juridique nouvelle. Le périmètre exact de DECLADOM et les conditions du grand gibier sont à faire confirmer par la Fédération avant publication. Ne pas orienter uniquement sur l'espèce responsable sans vérifier le type de dommage et la procédure applicable.
 
-Pour faciliter le balayage, les huit liens peuvent être présentés sous des repères non cliquables (« Permis et formation », « Déclarations », « Pertes », « Connexion »). Ce sont des titres visuels facultatifs, pas quatre nouvelles pages ni des sous-menus qui cachent les actions.
+**Décision du 14 décembre 2026 :** présenter les démarches en trois colonnes épurées, sans fond de carte, sous les titres « Permis & formation », « Déclarations » et « Mon espace ». Retirer « (non indemnisables) » du libellé DECLADOM ; les modalités restent à vérifier avant publication. Les liens doivent tenir sur une ligne lorsque l'espace le permet, sans compromettre la lecture sur mobile ou au zoom.
 
 ### Séparer l'action de l'information, sans couper les parcours
 
