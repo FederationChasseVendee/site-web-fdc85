@@ -1,5 +1,5 @@
 ---
-title: Agir pour l’environnement
+title: Nos actions
 description: Actions de la Fédération en faveur de la biodiversité et des territoires vendéens.
 intro: La Fédération suit la faune, restaure les habitats et gère des espaces naturels avec les acteurs locaux.
 navigation:
@@ -11,6 +11,14 @@ actions:
 links:
   - label: Comprendre l’éco-contribution
     url: /nature-et-territoires/eco-contribution/
+  - label: La faune
+    url: /nature-et-biodiversite/faune/
+  - label: Les milieux naturels
+    url: /nature-et-biodiversite/milieux-naturels/
+  - label: Les chasseurs aujourd’hui
+    url: /nature-et-biodiversite/chasseurs-aujourdhui/
+  - label: Vivre la nature ensemble
+    url: /nature-et-biodiversite/vivre-la-nature-ensemble/
   - label: Animations nature
     url: /nature-et-territoires/animations/
   - label: Découvrir nos partenaires

@@ -74,3 +74,14 @@ test("les trois accès prioritaires précèdent le catalogue des formations", ()
     "corvides", "chasse-au-vol", "brevet-grand-gibier", "recherche-au-sang",
   ].map((slug) => `${root}formations/${slug}/`));
 });
+
+test("le carrefour Biodiversité et environnement propose quatre destinations publiques", () => {
+  const page = readFileSync("dist/nature-et-biodiversite/index.html", "utf8");
+  const nav = page.match(/<nav\b[^>]*aria-label="Dans la rubrique Biodiversité et environnement"[^>]*>(.*?)<\/nav>/s);
+  assert.ok(nav);
+  const links = [...nav[1].matchAll(/href="([^"]+)"/g)].map(([, url]) => url);
+  const root = [...canonical].reduce((shortest, path) => path.length < shortest.length ? path : shortest);
+  assert.deepEqual(links, ["agir-pour-environnement", "territoires", "grands-projets", "animations"]
+    .map((slug) => `${root}nature-et-biodiversite/${slug}/`));
+  assert.ok(links.every((url) => canonical.has(url)));
+});
