@@ -28,8 +28,8 @@ const groups = [
   {general.note && <p class="general-note">{general.note}</p>}
   <p class="source-note">Ces repères ne couvrent pas toutes les situations. Avant chaque sortie, vérifiez les conditions de l’arrêté et ses éventuelles modifications.</p>
   <div class="button-row calendar-actions">
-    <SmartLink class="button button-primary" href={decree}>Lire l’arrêté d’ouverture et de clôture (PDF)</SmartLink>
-    <SmartLink class="button button-outline" href={officialPage}>Consulter les arrêtés de la saison</SmartLink>
+    <SmartLink class="button button-primary button-readable" href={decree}>Lire l’arrêté d’ouverture et de clôture (PDF)</SmartLink>
+    <SmartLink class="button button-primary button-readable" href={officialPage}>Consulter les arrêtés de la saison</SmartLink>
   </div>
   {groups.filter(({ entries }) => entries.length).map(({ title, entries }) => (
     <div class="period-group">

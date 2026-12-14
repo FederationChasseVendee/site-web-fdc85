@@ -53,6 +53,7 @@ Les jetons et composants sont dans `src/styles/global.css`. Prendre les pages pu
 - Pied de page ocre à bord ondulé, texte blanc (le noir de la maquette n'atteint pas 4,5:1), logo rond, réseaux sociaux aux couleurs des marques en cercles blancs.
 - Retour en haut : lien fixe en bas à droite, avec libellé accessible et cible de 48 pixels, partagé par les pages publiques.
 - Actions téléphoniques et courriel : boutons de même style en police sans empattement, sans capitales forcées.
+- Sources du calendrier : boutons de même couleur, en police sans empattement et sans capitales forcées.
 - Liens sociaux : réutiliser `SocialLinks` pour les logos et les destinations du pied de page et de l’accueil. Sur l’accueil, activer `showLabels` pour accompagner les logos de libellés visibles dans une seule rangée sous les modules.
 
 ## Gabarits du site public

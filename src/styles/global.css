@@ -67,7 +67,7 @@ p { max-width: 70ch; }
 .button-primary, .button-dark, .button-ocre { background: var(--ocre); color: var(--white); box-shadow: var(--shadow); }
 .button-light { background: var(--white); color: var(--ocre-fonce); box-shadow: var(--shadow); }
 .button-outline { border-color: var(--ocre); color: var(--ocre-fonce); background: var(--white); }
-.button-contact { font-family: var(--sans); text-transform: none; letter-spacing: normal; }
+.button-readable { font-family: var(--sans); text-transform: none; letter-spacing: normal; }
 
 /* En-tête : barre sable et menu dans la forme verte */
 .site-header { --menu-width: 7.25rem; position: absolute; z-index: 20; inset: 0 0 auto; }
