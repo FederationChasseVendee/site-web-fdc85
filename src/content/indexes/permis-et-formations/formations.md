@@ -11,7 +11,6 @@ navigation:
   show: false
   order: 100
 source: trainings
-display: cards
 links:
   - label: Préparer l’examen initial — Passer mon permis
     url: /mes-demarches/passer-mon-permis/

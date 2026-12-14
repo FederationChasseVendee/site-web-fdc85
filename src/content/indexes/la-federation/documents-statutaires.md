@@ -6,7 +6,6 @@ navigation:
   show: false
   order: 100
 source: documents
-display: list
 category: Documents statutaires
 links: []
 emptyMessage: Les documents statutaires seront ajoutés prochainement.

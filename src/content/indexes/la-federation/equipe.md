@@ -6,7 +6,6 @@ navigation:
   show: false
   order: 100
 source: directories
-display: cards
 organizationalChart: true
 category: Équipe
 links:

@@ -6,7 +6,6 @@ navigation:
   show: false
   order: 100
 source: documents
-display: list
 category: Formulaires et imprimés
 links: []
 emptyMessage: Les formulaires seront ajoutés prochainement.

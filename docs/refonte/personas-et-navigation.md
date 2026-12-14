@@ -339,7 +339,9 @@ Pour chaque élément non couvert par une page permanente actuelle : vérifier l
 
 **Une destination principale, plusieurs chemins d'accès.** Formations → Sécurité décennale est la fiche d'information ; Mes démarches → Se former donne accès à sa démarche d'inscription. Devenir chasseur affiche directement « Passer mon permis » et « Valider mon permis en Vendée », qui mènent aux mêmes destinations que les liens de Mes démarches. Répéter un lien est souhaitable quand il aide le visiteur ; ne pas créer deux dossiers d'inscription ni deux pages de démarche équivalentes.
 
-**La page parle avant le PDF.** Résumer à qui s'adresse une démarche, ce qu'il faut préparer, comment continuer et qui contacter. Le document complète l'explication. Afficher format, taille disponible, date et portée des documents ; ne pas inventer une taille inconnue.
+**La page parle avant le PDF.** Résumer à qui s'adresse une démarche, ce qu'il faut préparer, comment continuer et qui contacter. Le document complète l'explication. Indiquer la date et la portée utiles ; ne pas inventer une taille inconnue.
+
+**Confirmé le 14 décembre 2026 :** présenter les index sous forme de listes sans fond inspirées de « Vos démarches », en conservant les descriptions et les avertissements. La taille connue d’un fichier suit son titre ; ne pas ajouter d’étiquette de format ou « Page web ». Les formations et l’organigramme conservent leur présentation particulière.
 
 **L’action principale est visible dans le contenu.** La présenter comme un bouton ; réserver « Liens utiles » aux références complémentaires. Si une page ne fait que relayer un lien, orienter directement vers la destination et conserver l’ancienne URL en redirection.
 

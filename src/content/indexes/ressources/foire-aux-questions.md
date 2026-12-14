@@ -6,7 +6,6 @@ navigation:
   show: false
   order: 100
 source: faqs
-display: list
 links:
   - label: Consulter les tarifs et valider le permis pour la Vendée
     url: https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85

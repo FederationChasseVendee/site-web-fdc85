@@ -6,7 +6,6 @@ navigation:
   show: false
   order: 100
 source: directories
-display: cards
 category: Conseil d’administration
 links: []
 emptyMessage: La composition du conseil d’administration sera prochainement disponible.
