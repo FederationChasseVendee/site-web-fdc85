@@ -16,9 +16,10 @@ const base = import.meta.env.BASE_URL;
 const formatDate = (value: Date) => new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(value);
 const icon = (name: string) => `--icon: url("${resolveUrl(`/assets/identite/logos/ICONES/${name}.svg`, base)}")`;
 const contactOnly = data.registrationUrl === "/contact/";
+const registrationByEmail = data.registrationUrl.startsWith("mailto:");
 ---
 
-<PageHeader {slug} title={data.title} image={data.image} />
+<PageHeader {slug} title={data.title} image={data.image} showSilhouette={false} />
 <div class="container training">
   <p class="training-summary">{data.summary}</p>
 
@@ -43,17 +44,19 @@ const contactOnly = data.registrationUrl === "/contact/";
                   {item.note && <> — {item.note}</>}
                 </span>
               ))
-              : contactOnly ? "Contactez la Fédération pour connaître les prochaines sessions" : "Voir les sessions sur la page d’inscription"}
+              : contactOnly || registrationByEmail ? "Contactez la Fédération pour connaître les prochaines sessions" : "Voir les sessions sur la page d’inscription"}
           </dd>
         </div>
         <div><dt><span class="fact-icon" style={icon("Localisation")} aria-hidden="true"></span>Lieu</dt><dd>{data.location}</dd></div>
-        <div><dt><span class="fact-icon" style={icon("Pendule")} aria-hidden="true"></span>Durée</dt><dd>{data.duration}</dd></div>
+        {data.duration && <div><dt><span class="fact-icon" style={icon("Pendule")} aria-hidden="true"></span>Durée</dt><dd>{data.duration}</dd></div>}
+        {data.schedule && <div><dt><span class="fact-icon" style={icon("Pendule")} aria-hidden="true"></span>Horaires</dt><dd>{data.schedule}</dd></div>}
         <div><dt><span class="fact-icon" style={icon("Avatar")} aria-hidden="true"></span>Public</dt><dd>{data.audience}</dd></div>
         <div><dt><span class="fact-icon" style={icon("Coche")} aria-hidden="true"></span>Prérequis</dt><dd>{data.prerequisites}</dd></div>
         <div><dt><span class="fact-icon" style={icon("Page")} aria-hidden="true"></span>Tarif</dt><dd>{data.price}</dd></div>
+        {data.trainers && <div><dt><span class="fact-icon" style={icon("Avatar")} aria-hidden="true"></span>Formateurs</dt><dd>{data.trainers}</dd></div>}
       </dl>
       <p class="training-note">Sessions et tarifs à confirmer avant l’inscription.</p>
-      <SmartLink class="button button-ocre" href={data.registrationUrl}>{contactOnly ? "Se renseigner auprès de la Fédération" : "S’inscrire"}</SmartLink>
+      <SmartLink class="button button-ocre" href={data.registrationUrl}>{contactOnly ? "Se renseigner auprès de la Fédération" : registrationByEmail ? "Contacter la Fédération par courriel" : "S’inscrire"}</SmartLink>
     </section>
   </div>
 

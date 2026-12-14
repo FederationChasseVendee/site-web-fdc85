@@ -7,7 +7,7 @@ navigation:
   order: 100
 actions:
   - label: Accéder à la formation sécurité décennale
-    url: /formations/#securite-decennale
+    url: /formations/securite-decennale/
 links:
   - label: Voir toutes les formations
     url: /permis-et-formations/formations/
