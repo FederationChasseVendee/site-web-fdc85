@@ -128,7 +128,7 @@ if (data.source === "articles") {
                 {item.url ? <SmartLink class="index-link" href={item.url}>{item.title}{item.size && ` (${item.size})`}</SmartLink> : item.title}
               </ItemHeading>
               {item.meta && <p class="index-meta">{item.meta}</p>}
-              <p>{item.text}</p>
+              <p class="index-description">{item.text}</p>
               {item.address && <p>{item.address}</p>}
               {(item.phone || item.email) && (
                 <p class="directory-contacts">
@@ -164,6 +164,7 @@ if (data.source === "articles") {
     color: var(--ocre-fonce);
   }
   .index-item p { margin: .2rem 0 0; }
+  .index-description { font-size: .9375rem; }
   .index-item .index-meta { color: var(--muted); }
   .directory-contacts :global(.index-contact) { display: inline-flex; align-items: center; min-height: 44px; }
 </style>
