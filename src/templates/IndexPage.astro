@@ -116,7 +116,7 @@ if (data.source === "articles") {
 <div class="container content-layout">
   {entry.body?.trim() && <div class="prose"><Content /></div>}
   {data.links.length > 0 && (data.linkDisplay === "tiles" ? (
-    <RoutingTiles label={`Dans la rubrique ${data.title}`} links={data.links.map(({ label, url }) => ({ title: label, url }))} />
+    <RoutingTiles label={`Dans la rubrique ${data.title}`} links={data.links.map(({ label, url }) => ({ title: label, url }))} backgroundPhotos />
   ) : (
     <nav class="section-links" aria-label="Autres ressources">
       {data.links.map((link) => <SmartLink href={link.url}>{link.label}</SmartLink>)}

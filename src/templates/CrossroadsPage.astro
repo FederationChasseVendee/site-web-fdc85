@@ -17,6 +17,6 @@ const cards = await getCrossroadsCards(entry, slug);
 
 <PageHeader {slug} {title} {intro} image={hero} />
 <div class="container content-layout">
-  <RoutingTiles label={`Dans la rubrique ${title}`} links={cards} />
+  <RoutingTiles label={`Dans la rubrique ${title}`} links={cards} backgroundPhotos />
   {entry.body?.trim() && <div class="prose"><Content /></div>}
 </div>
