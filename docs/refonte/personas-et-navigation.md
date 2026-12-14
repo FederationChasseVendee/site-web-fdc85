@@ -331,7 +331,7 @@ Cette table couvre les pages standard, index et formations repérées dans le d�
 | Nature et biodiversité → Faune et milieux | Index faune, 16 fiches espèces, `milieux-naturels`. | Connaissance de la nature ; statut de chaque espèce vérifié et contextualisé. |
 | Nature et biodiversité → Animations | `animations`, `ekolien`. | Informations pédagogiques puis accès aux modalités disponibles. |
 | La Fédération → Missions et chiffres | `qui-sommes-nous`, `chiffres-cles`, `nature-et-territoires/chasseurs-aujourdhui`. | Réunir les présentations qui se recoupent ; dater et sourcer les chiffres. |
-| La Fédération → Organisation | Index équipe, conseil d'administration et leurs entrées d'annuaire. | Organisation par rôles et services ; coordonnées à revérifier. |
+| La Fédération → Organisation | Index équipe et conseil d'administration. | Équipe par services ; pour les élus, le 14 décembre 2026, l’utilisateur retient l’image fournie comme référence, avec le président en tête et les membres par secteur. Composition et coordonnées à revérifier avant publication. |
 | La Fédération → Partenaires | Index partenaires et `nature-et-territoires/partenariats`. | Annuaire unique ; les projets expliquent la coopération et y renvoient. |
 | La Fédération → Publications / revue | `documents-statutaires`, statuts, comptes, rapports ; `revue`. | Publication avec date et intitulé explicite ; distinguer dernier document et archives. |
 | Actualités | Articles et index des actualités / archives. | Articles datés ; les informations périmées restent identifiées comme telles. |
@@ -353,7 +353,9 @@ Pour chaque élément non couvert par une page permanente actuelle : vérifier l
 
 **Une destination principale, plusieurs chemins d'accès.** Formations → Sécurité décennale est la fiche d'information ; Mes démarches → Se former donne accès à sa démarche d'inscription. Devenir chasseur affiche directement « Passer mon permis » et « Valider mon permis en Vendée », qui mènent aux mêmes destinations que les liens de Mes démarches. Répéter un lien est souhaitable quand il aide le visiteur ; ne pas créer deux dossiers d'inscription ni deux pages de démarche équivalentes.
 
-**La page parle avant le PDF.** Résumer à qui s'adresse une démarche, ce qu'il faut préparer, comment continuer et qui contacter. Le document complète l'explication. Afficher format, taille disponible, date et portée des documents ; ne pas inventer une taille inconnue.
+**La page parle avant le PDF.** Résumer à qui s'adresse une démarche, ce qu'il faut préparer, comment continuer et qui contacter. Le document complète l'explication. Indiquer la date et la portée utiles ; ne pas inventer une taille inconnue.
+
+**Confirmé le 14 décembre 2026 :** présenter les index sous forme de listes sans fond inspirées de « Vos démarches », en conservant les descriptions et les avertissements. La taille connue d’un fichier suit son titre ; ne pas ajouter d’étiquette de format ou « Page web ». Les formations et l’organigramme conservent leur présentation particulière.
 
 **L’action principale est visible dans le contenu.** La présenter comme un bouton ; réserver « Liens utiles » aux références complémentaires. Si une page ne fait que relayer un lien, orienter directement vers la destination et conserver l’ancienne URL en redirection.
 

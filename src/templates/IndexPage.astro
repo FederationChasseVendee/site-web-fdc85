@@ -15,6 +15,7 @@ interface IndexItem {
   title: string;
   text: string;
   meta?: string;
+  size?: string;
   url?: string;
   address?: string;
   phone?: string;
@@ -56,7 +57,7 @@ if (data.source === "articles") {
   items.push(...entries.map((item) => ({
     title: item.data.title,
     text: item.data.description,
-    meta: [item.data.fileType, item.data.fileSize].filter(Boolean).join(" · "),
+    size: item.data.fileSize,
     url: item.data.file,
   })));
 } else if (data.source === "faqs") {
@@ -124,23 +125,27 @@ if (data.source === "articles") {
   {items.length > 0 ? (
     <section aria-labelledby={data.itemsHeading ? "index-items-heading" : undefined}>
       {data.itemsHeading && <h2 class="rule-title" id="index-items-heading">{data.itemsHeading}</h2>}
-      <div class:list={["index-items", data.display === "cards" && "card-grid"]}>
+      <ul class="index-items">
         {items.map((item) => (
-          <article class="index-item">
-            {item.meta && <p class="eyebrow">{item.meta}</p>}
-            <ItemHeading>{item.url ? <SmartLink href={item.url}>{item.title}</SmartLink> : item.title}</ItemHeading>
-            <p>{item.text}</p>
-            {item.address && <p>{item.address}</p>}
-            {(item.phone || item.email) && (
-              <p class="directory-contacts">
-                {item.phone && <SmartLink href={`tel:${item.phone.replace(/[^\d+]/g, "")}`}>{item.phone}</SmartLink>}
-                {item.phone && item.email && <span aria-hidden="true"> · </span>}
-                {item.email && <SmartLink href={`mailto:${item.email}`}>{item.email}</SmartLink>}
-              </p>
-            )}
-          </article>
+          <li>
+            <article class="index-item">
+              <ItemHeading>
+                {item.url ? <SmartLink class="index-link" href={item.url}>{item.title}{item.size && ` (${item.size})`}</SmartLink> : item.title}
+              </ItemHeading>
+              {item.meta && <p class="index-meta">{item.meta}</p>}
+              <p class="index-description">{item.text}</p>
+              {item.address && <p>{item.address}</p>}
+              {(item.phone || item.email) && (
+                <p class="directory-contacts">
+                  {item.phone && <SmartLink class="index-contact" href={`tel:${item.phone.replace(/[^\d+]/g, "")}`}>{item.phone}</SmartLink>}
+                  {item.phone && item.email && <span aria-hidden="true"> · </span>}
+                  {item.email && <SmartLink class="index-contact" href={`mailto:${item.email}`}>{item.email}</SmartLink>}
+                </p>
+              )}
+            </article>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   ) : <p class="empty-message">{data.emptyMessage}</p>}
 </div>
@@ -149,4 +154,23 @@ if (data.source === "articles") {
 <style>
   .training-featured { margin-bottom: 2rem; }
   .training-links { margin-top: 2rem; }
+  .index-items {
+    max-width: 70rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .index-items > li { border-bottom: 1px solid var(--sable); }
+  .index-item { padding: .9rem 0; }
+  .index-item :is(h2, h3) { margin: 0; font: 700 1rem/1.4 var(--sans); }
+  .index-item :global(.index-link) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--ocre-fonce);
+  }
+  .index-item p { margin: .2rem 0 0; }
+  .index-description { font-size: .9375rem; }
+  .index-item .index-meta { color: var(--muted); }
+  .directory-contacts :global(.index-contact) { display: inline-flex; align-items: center; min-height: 44px; }
 </style>

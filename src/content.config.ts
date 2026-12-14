@@ -136,7 +136,6 @@ const indexes = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/indexes" }),
   schema: pageBaseSchema.extend({
     source: z.enum(["articles", "species", "trainings", "documents", "faqs", "glossary", "directories"]),
-    display: z.enum(["list", "cards"]).default("cards"),
     organizationalChart: z.boolean().default(false),
     featuredLinks: z.array(linkSchema.extend({ id: z.string().min(1).optional() })).default([]),
     category: z.string().optional(),

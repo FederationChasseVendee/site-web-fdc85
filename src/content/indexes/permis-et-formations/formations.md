@@ -11,7 +11,6 @@ navigation:
   show: false
   order: 100
 source: trainings
-display: cards
 featuredLinks:
   - label: Remise à niveau décennale de sécurité
     id: securite-decennale

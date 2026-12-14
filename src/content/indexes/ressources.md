@@ -7,7 +7,6 @@ navigation:
   label: Toute la documentation
   order: 60
 source: documents
-display: list
 linkDisplay: tiles
 itemsHeading: Tous les documents
 links:

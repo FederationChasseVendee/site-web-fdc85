@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ArticlePage from "../templates/ArticlePage.astro";
+import BoardPage from "../templates/BoardPage.astro";
 import CrossroadsPage from "../templates/CrossroadsPage.astro";
 import FederationPage from "../templates/FederationPage.astro";
 import IndexPage from "../templates/IndexPage.astro";
@@ -63,7 +64,9 @@ const publishedTime = item.template === "article" ? item.entry.data.date : undef
       {item.template === "article" && <ArticlePage entry={item.entry} {slug} />}
       {item.template === "species" && <SpeciesPage entry={item.entry} {slug} />}
       {item.template === "training" && <TrainingPage entry={item.entry} {slug} />}
-      {item.template === "index" && <IndexPage entry={item.entry} {slug} />}
+      {item.template === "index" && (slug === "la-federation/conseil-administration"
+        ? <BoardPage entry={item.entry} {slug} />
+        : <IndexPage entry={item.entry} {slug} />)}
       {item.template === "redirect" && <RedirectPage entry={item.entry} {slug} />}
     </>
   )}
