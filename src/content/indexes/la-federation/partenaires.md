@@ -6,7 +6,6 @@ navigation:
   show: false
   order: 100
 source: directories
-display: cards
 category: Partenaire
 links: []
 emptyMessage: L’annuaire des partenaires sera prochainement disponible.

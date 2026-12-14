@@ -6,7 +6,6 @@ navigation:
   show: false
   order: 100
 source: documents
-display: cards
 category: Tutoriels
 links:
   - label: Prévention et suivi sanitaire

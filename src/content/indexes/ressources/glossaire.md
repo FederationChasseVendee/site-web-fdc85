@@ -6,6 +6,5 @@ navigation:
   show: false
   order: 100
 source: glossary
-display: list
 links: []
 ---

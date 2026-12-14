@@ -6,7 +6,6 @@ navigation:
   show: false
   order: 100
 source: documents
-display: list
 category: Documents statutaires
 links:
   - label: Le Chasseur Vendéen

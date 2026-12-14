@@ -67,6 +67,8 @@ La piste 8 `v2-folders` est la direction de travail initiale. Le 19 novembre 202
 
 Le 14 décembre 2026, l’utilisateur choisit la piste « Blanc & signatures » pour l’en-tête : barre blanche et logo couleur fourni, puis demande des raccourcis de la même couleur ocre foncé que le bouton Menu. Cette décision ne vaut pas validation globale par la cliente.
 
+Le 14 décembre 2026, l’utilisateur demande des listes sans fond inspirées de « Vos démarches » pour les index, en conservant les descriptions ; les formations et l’organigramme gardent leur présentation. La taille connue des fichiers suit leur titre, sans étiquette de format ou de page web.
+
 ## Evidence on Hand
 
 - Brief utilisateur et confirmation de la conservation des services externes.
