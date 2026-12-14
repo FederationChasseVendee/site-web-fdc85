@@ -12,6 +12,7 @@ Cette première étape décide de ce que les visiteurs doivent pouvoir trouver e
 
 | Statut | Point |
 | --- | --- |
+| Confirmé par l’utilisateur le 14 décembre 2026 | Retenir « Blanc & signatures » pour l’en-tête : barre blanche et logo couleur fourni ; les raccourcis prennent ensuite la même couleur ocre foncé que le bouton Menu. Cette décision ne vaut pas validation globale par la cliente. |
 | Confirmé par l’utilisateur le 14 décembre 2026 | Retirer du menu « Communication & actualités », les raccourcis vers l’espace adhérent, la validation du permis, les actualités, la prévention et les plans de chasse. Conserver ces destinations ailleurs. Regrouper la chasse accompagnée dans « Passer mon permis » et préserver ses anciennes adresses. |
 | Confirmé par l’utilisateur le 14 décembre 2026 | Comparer le site au tableau Miro fourni et ordonner le catalogue des formations selon sa liste. Les fiches manquantes seront documentées ultérieurement ; ne pas en inventer le contenu. |
 | À vérifier avant publication | Les nouveaux chiffres communiqués sont 27 salariés, 11 648 chasseurs et 1 608 territoires. Leur période et leur source restent à confirmer : le rapport d’activité 2025–2026 existant indique 11 902 chasseurs et 1 589 territoires. |
@@ -176,18 +177,18 @@ Les huit entrées demandées restent visibles sur la page carrefour, dans l'ordr
 | --- | --- | --- |
 | **Passer mon permis** | Inscription au permis. | Rappeler les conditions et les pièces utiles, puis donner l'accès à l'inscription. Les explications détaillées sur l'examen restent dans Devenir chasseur. |
 | **Valider mon permis** | Première validation ou renouvellement, selon les modalités officielles. | Ouvrir directement le portail officiel de validation pour la Vendée. Ne pas confondre permis obtenu et validation. |
-| **Se former** | Choisir une formation pour s'inscrire. | Donner accès aux inscriptions et documents utiles ; renvoyer aux fiches de Formations pour comparer objectifs, publics et programmes. |
+| **Nos formations** | Choisir une formation pour s'inscrire. | Donner accès aux inscriptions et documents utiles ; renvoyer aux fiches de Formations pour comparer objectifs, publics et programmes. |
 | **Déclarer mes prélèvements** | Outil adapté au type de prélèvement. | Expliquer quel service utiliser, dont ChassAdapt lorsque pertinent, sans prétendre qu'il couvre tous les cas. |
 | **Déclarer une arme** | Système d'information sur les armes (SIA). | Guider vers les démarches officielles correspondantes ; ne pas assimiler toute démarche sur une arme à la seule création d'un compte. |
-| **Déclarer un dégât** | **Dégâts de grand gibier** ; **Autres dégâts — DECLADOM (non indemnisables)**. | Orienter vers la bonne procédure. Le volet grand gibier vérifie les conditions applicables et ne promet pas une indemnisation automatique. |
+| **Déclarer un dégât** | **Dégâts de grand gibier** ; **Autres dégâts — DECLADOM**. | Orienter vers la bonne procédure. Le volet grand gibier vérifie les conditions applicables et ne promet pas une indemnisation automatique. |
 | **Déclarer une perte** | **Perte de mon permis** ; **Perte d'une arme**. | Deux démarches distinctes. Le permis peut nécessiter une demande de duplicata ; pour une arme, modalités et interlocuteurs officiels à vérifier, sans extrapoler la procédure du permis. |
-| **Se connecter à mon espace** | **Espace Adhérent**, ouverture directe. | Un seul accès vers le portail RETRIEVER officiel ; « Aide à la connexion » mène aux instructions locales si nécessaire. |
+| **Espace Adhérent** | Ouverture directe du portail. | Un seul accès vers le portail RETRIEVER officiel ; « Aide à la connexion » mène aux instructions locales si nécessaire. |
 
 **Ajustements de libellés proposés, sans changer les actions :** garder « Mes démarches » et « Se former » ; développer « Grand Gibier » en « Dégâts de grand gibier » ; accompagner DECLADOM de « Autres dégâts » pour ne pas exiger de connaître l'outil ; nommer directement les deux types de pertes. L'orthographe et les accents sont harmonisés.
 
 **Important :** « non indemnisables » reprend le classement demandé par l'utilisateur, pas une vérification juridique nouvelle. Le périmètre exact de DECLADOM et les conditions du grand gibier sont à faire confirmer par la Fédération avant publication. Ne pas orienter uniquement sur l'espèce responsable sans vérifier le type de dommage et la procédure applicable.
 
-Pour faciliter le balayage, les huit liens peuvent être présentés sous des repères non cliquables (« Permis et formation », « Déclarations », « Pertes », « Connexion »). Ce sont des titres visuels facultatifs, pas quatre nouvelles pages ni des sous-menus qui cachent les actions.
+**Décision du 14 décembre 2026 :** présenter les démarches en trois colonnes épurées, sans fond de carte, sous les titres « Permis & formation », « Déclarations » et « Mon espace ». Retirer « (non indemnisables) » du libellé DECLADOM ; les modalités restent à vérifier avant publication. Les liens doivent tenir sur une ligne lorsque l'espace le permet, sans compromettre la lecture sur mobile ou au zoom.
 
 ### Séparer l'action de l'information, sans couper les parcours
 

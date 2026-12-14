@@ -65,6 +65,8 @@ La cliente apprécie l'accueil de <https://fdc41.com/>, en particulier la succes
 
 La piste 8 `v2-folders` est la direction de travail initiale. Le 19 novembre 2026, l’utilisateur demande une palette rapprochée du logo fourni (verts, bleu et brun), ainsi que la composition d’accueil issue de son croquis. Le 12 décembre 2026, il fournit la charte graphique et demande de l'appliquer avec une lecture confortable et une navigation simple. Après présentation des maquettes, il retient les changements de structure des pages « La Fédération » et « Nos formations » ; leurs chiffres et photographies restent à vérifier. Ne pas en déduire une validation globale par la cliente.
 
+Le 14 décembre 2026, l’utilisateur choisit la piste « Blanc & signatures » pour l’en-tête : barre blanche et logo couleur fourni, puis demande des raccourcis de la même couleur ocre foncé que le bouton Menu. Cette décision ne vaut pas validation globale par la cliente.
+
 ## Evidence on Hand
 
 - Brief utilisateur et confirmation de la conservation des services externes.
