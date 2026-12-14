@@ -40,6 +40,8 @@ Les informations sont fournies à titre général. Les textes officiels en vigue
 
 Les photos d’illustration ne documentent pas nécessairement le lieu ou l’événement présenté. Les fichiers ci-dessous ont été redimensionnés et convertis en WebP ; leur affichage peut être recadré. Les licences indiquées concernent les photos, pas l’ensemble du site.
 
+Les portraits de l’équipe proviennent de la [page Organigramme](https://chasseur-vendeen.fr/la-federation/lorganigramme/) de la Fédération. Leur droit de reproduction sur ce site reste à confirmer avant publication.
+
 - [Pigeon ramier à Enghien](https://commons.wikimedia.org/wiki/File:Common_Wood-Pigeon_Enghien.jpg) — Alexis Lours, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - [Chevreuil en sous-bois](https://commons.wikimedia.org/wiki/File:Roe_deer_in_woodland,_France.jpg) — Clément Bardot, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - [Cerf élaphe](https://commons.wikimedia.org/wiki/File:Red_deer_(Cervus_elaphus),_France.jpg) — Clément Bardot, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

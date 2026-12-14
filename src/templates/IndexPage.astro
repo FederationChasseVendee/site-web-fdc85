@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from "astro:content";
 import PageHeader from "../components/PageHeader.astro";
 import RoutingTiles from "../components/RoutingTiles.astro";
 import SmartLink from "../components/SmartLink.astro";
+import TeamOrganization from "../components/TeamOrganization.astro";
 import { normalizeSlug } from "../lib/content";
 
 interface Props {
@@ -26,6 +27,13 @@ const data = entry.data;
 const ItemHeading = data.itemsHeading ? "h3" : "h2";
 const items: IndexItem[] = [];
 const trainingTiles = [];
+const directoryEntries = data.source === "directories"
+  ? await getCollection(
+    "directories",
+    ({ data: directory }) => !data.category
+      || directory.category.toLocaleLowerCase("fr").includes(data.category.toLocaleLowerCase("fr")),
+  )
+  : [];
 
 if (data.source === "articles") {
   const entries = await getCollection("articles", ({ data: article }) => !data.category || article.category === data.category);
@@ -60,12 +68,7 @@ if (data.source === "articles") {
     .sort((a, b) => a.data.term.localeCompare(b.data.term, "fr"))
     .map((item) => ({ title: item.data.term, text: item.data.definition })));
 } else {
-  const entries = await getCollection(
-    "directories",
-    ({ data: directory }) => !data.category
-      || directory.category.toLocaleLowerCase("fr").includes(data.category.toLocaleLowerCase("fr")),
-  );
-  items.push(...entries
+  items.push(...directoryEntries
     .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, "fr"))
     .map((item) => ({
     title: item.data.name,
@@ -80,7 +83,17 @@ if (data.source === "articles") {
 ---
 
 <PageHeader {slug} title={data.title} intro={data.intro} image={data.hero} feature={data.source === "trainings"} compact={data.source === "trainings"} />
-{data.source === "trainings" ? (
+{data.organizationalChart ? (
+  <div class="container content-layout">
+    {entry.body?.trim() && <div class="prose"><Content /></div>}
+    {data.links.length > 0 && (
+      <nav class="section-links" aria-label="Autres ressources">
+        {data.links.map((link) => <SmartLink href={link.url}>{link.label}</SmartLink>)}
+      </nav>
+    )}
+    <TeamOrganization staff={directoryEntries} />
+  </div>
+) : data.source === "trainings" ? (
   <div class="container section">
     <h2 class="script-title">Nos formations</h2>
     {trainingTiles.length > 0

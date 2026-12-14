@@ -134,6 +134,7 @@ const indexes = defineCollection({
   schema: pageBaseSchema.extend({
     source: z.enum(["articles", "species", "trainings", "documents", "faqs", "glossary", "directories"]),
     display: z.enum(["list", "cards"]).default("cards"),
+    organizationalChart: z.boolean().default(false),
     category: z.string().optional(),
     emptyMessage: z.string().default("Aucun contenu n’est disponible pour le moment."),
     links: z.array(linkSchema).default([]),
@@ -181,6 +182,7 @@ const directories = defineCollection({
     category: z.string().min(1),
     role: z.string().optional(),
     order: z.number().int().default(100),
+    portrait: imageSchema.optional(),
     address: z.string().optional(),
     phone: z.string().optional(),
     email: z.email().optional(),
