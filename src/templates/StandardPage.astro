@@ -16,26 +16,53 @@ const { Content } = await render(entry);
 const { title, intro, hero, huntingCalendar, actions, documents, links, cta } = entry.data;
 const currentUrl = resolveUrl(`${slug}/`, import.meta.env.BASE_URL);
 const usefulLinks = links.filter((link) => link.url.includes("#") || resolveUrl(link.url, import.meta.env.BASE_URL) !== currentUrl);
+const hasUsefulLinks = usefulLinks.length > 0;
 ---
 
 <PageHeader {slug} {title} {intro} image={hero} />
 <div class="container content-layout">
   {huntingCalendar && <HuntingCalendar />}
-  <article class="prose">
-    {actions.length > 0 && (
-      <div class="button-row content-actions">
-        {actions.map(({ label, url }, index) => (
-          <SmartLink class={`button ${/^(tel:|mailto:)/.test(url) ? "button-primary button-readable" : index === 0 ? "button-primary" : "button-outline"}`} href={url}>{label}</SmartLink>
-        ))}
-      </div>
+  <div class:list={["standard-content", { "with-useful-links": hasUsefulLinks }]}>
+    <div class="standard-body">
+      <article class="prose standard-prose">
+        {actions.length > 0 && (
+          <div class="button-row content-actions">
+            {actions.map(({ label, url }, index) => (
+              <SmartLink class={`button ${/^(tel:|mailto:)/.test(url) ? "button-primary button-readable" : index === 0 ? "button-primary" : "button-outline"}`} href={url}>{label}</SmartLink>
+            ))}
+          </div>
+        )}
+        <Content />
+      </article>
+      <ResourceLinks title="Documents à télécharger" items={documents} />
+    </div>
+    {hasUsefulLinks && (
+      <aside class="useful-links">
+        <ResourceLinks title="Liens utiles" items={usefulLinks} />
+      </aside>
     )}
-    <Content />
-  </article>
-  <ResourceLinks title="Documents à télécharger" items={documents} />
-  <ResourceLinks title="Liens utiles" items={usefulLinks} />
+  </div>
   {usefulLinks.length !== links.length && (
     <p class="status-message">L’ancien lien de service renvoyait à cette page. Sa destination actuelle reste à confirmer ; <SmartLink href="contact/">contactez la Fédération pour être orienté</SmartLink>.</p>
   )}
+
+  <style>
+    .standard-content, .standard-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3rem;
+    }
+
+    .standard-content:not(.with-useful-links) .standard-prose { max-width: none; }
+    .useful-links { overflow-wrap: anywhere; }
+
+    @media (min-width: 52rem) {
+      .with-useful-links {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+  </style>
 </div>
 {cta && (
   <aside class="cta-panel">
