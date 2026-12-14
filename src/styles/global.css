@@ -116,7 +116,6 @@ p { max-width: 70ch; }
 .menu-list a { display: flex; align-items: center; min-height: 44px; height: 100%; padding: .35rem .5rem; border-radius: .25rem; color: var(--vert); font-size: .9375rem; line-height: 1.35; text-decoration: none; }
 .menu-list a:hover, .menu-list a[aria-current] { background: var(--sable-clair); text-decoration: underline; }
 .menu-sections .menu-list a { font-weight: 700; }
-.menu-shortcuts .menu-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .75rem; }
 
 .weather-widget:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 .4rem; min-width: 0; font-size: .8125rem; }
 .weather-symbol { font-size: 1.2rem; line-height: 1; }
@@ -319,7 +318,6 @@ p { max-width: 70ch; }
   .footer-bottom { justify-content: center; }
 }
 @media (max-width: 30rem) {
-  .menu-shortcuts .menu-list { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 24rem) {
   .site-header { --menu-width: 4.5rem; }
