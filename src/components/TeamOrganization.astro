@@ -51,7 +51,7 @@ if (unassignedStaff.length > 0) {
   <div class="team-services">
     {services.map((service) => (
       <section class="team-service" aria-labelledby={`team-service-${service.id}`}>
-        <h2 id={`team-service-${service.id}`} class="rule-title">{service.title}</h2>
+        <h2 id={`team-service-${service.id}`} class="rule-title team-service-title">{service.title}</h2>
         <div class="team-service-manager">
           <TeamMember person={service.manager} />
         </div>
@@ -96,9 +96,12 @@ if (unassignedStaff.length > 0) {
     border-radius: .75rem;
     background: var(--sable-clair);
   }
-  .team-service h2 {
+  .team-service-title {
     margin-bottom: 1rem;
     font-size: clamp(1rem, 1.5vw, 1.25rem);
+  }
+  .team-service-title::before {
+    display: none;
   }
   .team-service-manager {
     padding-bottom: .85rem;
