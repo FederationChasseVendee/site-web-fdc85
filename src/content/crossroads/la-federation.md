@@ -22,7 +22,7 @@ cards:
   - title: Conseil d’administration
     text: Découvrir les élus de la Fédération.
     url: /la-federation/conseil-administration/
-  - title: Partenaires
+  - title: Nos Partenaires
     text: Retrouver les organismes qui accompagnent ses actions.
     url: /la-federation/partenaires/
   - title: Nos espaces naturels

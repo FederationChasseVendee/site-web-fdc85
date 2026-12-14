@@ -25,7 +25,7 @@ const usefulLinks = links.filter((link) => link.url.includes("#") || resolveUrl(
     {actions.length > 0 && (
       <div class="button-row content-actions">
         {actions.map(({ label, url }, index) => (
-          <SmartLink class={`button ${index === 0 ? "button-primary" : "button-outline"}`} href={url}>{label}</SmartLink>
+          <SmartLink class={`button ${/^(tel:|mailto:)/.test(url) ? "button-primary button-contact" : index === 0 ? "button-primary" : "button-outline"}`} href={url}>{label}</SmartLink>
         ))}
       </div>
     )}

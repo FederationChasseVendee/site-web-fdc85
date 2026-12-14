@@ -12,7 +12,7 @@ actions:
     url: https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85
 links:
   - label: Chasse accompagnée
-    url: /permis-et-formations/chasse-accompagnee/
+    url: /mes-demarches/passer-mon-permis/#chasse-accompagnee
   - label: Trouver une association de chasse
     url: /chasser-en-vendee/associations-de-chasse/
 ---

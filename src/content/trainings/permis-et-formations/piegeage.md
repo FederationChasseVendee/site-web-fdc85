@@ -22,11 +22,6 @@ duration: 16 heures minimum, réparties sur deux jours
 location: Lieu précisé sur la convocation de la FDC 85
 price: Gratuit ; caution de 50 € encaissée uniquement en cas d’absence non justifiée
 dates: []
-documents:
-  - label: Mémento de la réglementation relative aux ESOD
-    url: /assets/documents/reglementation/memento-reglementation-esod.pdf
-    type: PDF
-    size: 1,4 Mo
 registrationUrl: /contact/
 ---
 

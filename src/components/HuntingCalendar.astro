@@ -27,9 +27,9 @@ const groups = [
   </dl>
   {general.note && <p class="general-note">{general.note}</p>}
   <p class="source-note">Ces repères ne couvrent pas toutes les situations. Avant chaque sortie, vérifiez les conditions de l’arrêté et ses éventuelles modifications.</p>
-  <div class="section-links">
-    <SmartLink href={decree}>Lire l’arrêté d’ouverture et de clôture (PDF)</SmartLink>
-    <SmartLink href={officialPage}>Consulter les arrêtés de la saison</SmartLink>
+  <div class="button-row calendar-actions">
+    <SmartLink class="button button-primary" href={decree}>Lire l’arrêté d’ouverture et de clôture (PDF)</SmartLink>
+    <SmartLink class="button button-outline" href={officialPage}>Consulter les arrêtés de la saison</SmartLink>
   </div>
   {groups.filter(({ entries }) => entries.length).map(({ title, entries }) => (
     <div class="period-group">
@@ -67,6 +67,7 @@ const groups = [
   .season-dates dt { color: var(--ocre-fonce); }
   .season-dates dd { margin-top: .2rem; color: var(--vert); font: 700 clamp(1.1rem, 3vw, 1.5rem)/1.35 var(--serif); }
   .general-note, .source-note { margin: .65rem 0 0; }
+  .calendar-actions { gap: .75rem; margin-top: 1rem; }
   .period-group { margin-top: 1.6rem; }
   .period-group h3 { color: var(--vert); margin-bottom: .5rem; }
   .period-list { margin: 0; border-bottom: 1px solid var(--line); }
