@@ -331,7 +331,7 @@ Cette table couvre les pages standard, index et formations repérées dans le d�
 | Nature et biodiversité → Faune et milieux | Index faune, 16 fiches espèces, `milieux-naturels`. | Connaissance de la nature ; statut de chaque espèce vérifié et contextualisé. |
 | Nature et biodiversité → Animations | `animations`, `ekolien`. | Informations pédagogiques puis accès aux modalités disponibles. |
 | La Fédération → Missions et chiffres | `qui-sommes-nous`, `chiffres-cles`, `nature-et-territoires/chasseurs-aujourdhui`. | Réunir les présentations qui se recoupent ; dater et sourcer les chiffres. |
-| La Fédération → Organisation | Index équipe, conseil d'administration et leurs entrées d'annuaire. | Organisation par rôles et services ; coordonnées à revérifier. |
+| La Fédération → Organisation | Index équipe et conseil d'administration. | Équipe par services ; pour les élus, le 14 décembre 2026, l’utilisateur retient l’image fournie comme référence, avec le président en tête et les membres par secteur. Composition et coordonnées à revérifier avant publication. |
 | La Fédération → Partenaires | Index partenaires et `nature-et-territoires/partenariats`. | Annuaire unique ; les projets expliquent la coopération et y renvoient. |
 | La Fédération → Publications / revue | `documents-statutaires`, statuts, comptes, rapports ; `revue`. | Publication avec date et intitulé explicite ; distinguer dernier document et archives. |
 | Actualités | Articles et index des actualités / archives. | Articles datés ; les informations périmées restent identifiées comme telles. |

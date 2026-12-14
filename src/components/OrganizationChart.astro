@@ -1,0 +1,70 @@
+---
+import TeamMember from "./TeamMember.astro";
+import type { CollectionEntry } from "astro:content";
+
+type Person = { data: Pick<CollectionEntry<"directories">["data"], "name" | "role" | "portrait"> };
+interface Props {
+  leader: Person;
+  leaderTitle: string;
+  groups: { id: string; title: string; manager?: Person; members: Person[] }[];
+}
+
+const { leader, leaderTitle, groups } = Astro.props;
+---
+
+<div class="organization">
+  <section class="organization-leader" aria-labelledby="organization-leader-heading">
+    <h2 id="organization-leader-heading" class="script-title">{leaderTitle}</h2>
+    <TeamMember person={leader} highlighted />
+  </section>
+  <div class="organization-groups">
+    {groups.map((group) => (
+      <section class="organization-group" aria-labelledby={`organization-${group.id}`}>
+        <h2 id={`organization-${group.id}`} class="rule-title organization-group-title">{group.title}</h2>
+        {group.manager && <div class="organization-manager"><TeamMember person={group.manager} /></div>}
+        {group.members.length > 0 && (
+          <ul class:list={["organization-list", !group.manager && "organization-list-first"]}>
+            {group.members.map((person) => <li><TeamMember {person} /></li>)}
+          </ul>
+        )}
+      </section>
+    ))}
+  </div>
+</div>
+
+<style>
+  .organization { display: grid; gap: 2.5rem; }
+  .organization-leader {
+    display: grid;
+    justify-items: center;
+    gap: .5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--sable);
+    text-align: center;
+  }
+  .organization-leader h2 { margin: 0; }
+  .organization-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    align-items: start;
+    gap: 1rem;
+  }
+  .organization-group {
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--sable);
+    border-radius: .75rem;
+    background: var(--sable-clair);
+  }
+  .organization-group-title { margin-bottom: 1rem; font-size: clamp(1rem, 1.5vw, 1.25rem); }
+  .organization-group-title::before { display: none; }
+  .organization-manager { padding-bottom: .85rem; border-bottom: 1px solid var(--sable); }
+  .organization-list {
+    display: grid;
+    gap: .8rem;
+    margin: .85rem 0 0;
+    padding-left: 1.25rem;
+    list-style: none;
+  }
+  .organization-list-first { margin-top: 0; padding-left: 0; }
+</style>
