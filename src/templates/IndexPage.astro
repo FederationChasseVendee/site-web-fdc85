@@ -45,7 +45,7 @@ if (data.source === "articles") {
   items.push(...entries.map((item) => ({ title: item.data.name, text: item.data.identification, meta: item.data.category, url: `${normalizeSlug(item.id)}/` })));
 } else if (data.source === "trainings") {
   trainingTiles.push(...(await getCollection("trainings"))
-    .sort((a, b) => a.data.title.localeCompare(b.data.title, "fr"))
+    .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title, "fr"))
     .map(({ id, data: training }) => ({
       title: training.title.replace(/^Formation (à la |à l’|au |aux |de |d’)?/i, "").replace(/^./, (letter) => letter.toLocaleUpperCase("fr")),
       url: `${normalizeSlug(id)}/`,
@@ -95,6 +95,11 @@ if (data.source === "articles") {
   </div>
 ) : data.source === "trainings" ? (
   <div class="container section">
+    {data.featuredLinks.length > 0 && (
+      <div class="training-featured">
+        <RoutingTiles label="Accès prioritaires" links={data.featuredLinks.map(({ label, url, id }) => ({ title: label, url, id }))} />
+      </div>
+    )}
     <h2 class="script-title">Nos formations</h2>
     {trainingTiles.length > 0
       ? <RoutingTiles label="Choisir une formation" links={trainingTiles} compactPhotos />
@@ -142,5 +147,6 @@ if (data.source === "articles") {
 )}
 
 <style>
+  .training-featured { margin-bottom: 2rem; }
   .training-links { margin-top: 2rem; }
 </style>

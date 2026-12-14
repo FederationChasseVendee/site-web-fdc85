@@ -1,5 +1,5 @@
 ---
-title: Prévention et sécurité
+title: La sécurité à la chasse
 description: Règles essentielles et dispositifs de formation pour chasser en sécurité.
 intro: La sécurité relève de la responsabilité de chacun et s’impose pendant toute action de chasse.
 navigation:
@@ -7,8 +7,12 @@ navigation:
   order: 100
 actions:
   - label: Accéder à la formation sécurité décennale
-    url: /formations/#securite-decennale
+    url: /formations/securite-decennale/
 links:
+  - label: Police de la chasse
+    url: /chasser-en-vendee/police-de-la-chasse/
+  - label: Collision avec la faune
+    url: /chasser-en-vendee/collision-avec-la-faune/
   - label: Voir toutes les formations
     url: /permis-et-formations/formations/
 ---

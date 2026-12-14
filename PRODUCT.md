@@ -28,6 +28,8 @@ L'utilisateur demande de regrouper toutes les démarches dans « Mes démarches 
 
 Le 12 décembre 2026, l’utilisateur choisit le PDF fourni « Arborescence - 111226 » comme référence du menu, plutôt que la carte mentale ou le menu de la maquette d’accueil. Le 14 décembre, il demande de retirer « Communication & actualités » et plusieurs raccourcis du menu, sans supprimer leurs destinations. Les formations restent regroupées dans « Vos démarches » et les adresses existantes sont conservées. Les sujets sans contenu vérifié restent à compléter avant publication.
 
+Le 14 décembre 2026, l’utilisateur demande de comparer l’arborescence du site au tableau Miro et confirme l’ordre de ses formations comme référence pour le catalogue. Le menu Miro diffère du menu confirmé par le PDF ; ces différences autres que l’ordre des formations restent à arbitrer. Les contenus manquants de formations seront fournis ultérieurement : ne pas créer de fiches sans ces éléments.
+
 ## Operating Context
 
 Le dépôt contient déjà un site Astro statique, du contenu migré de WordPress, des ressources documentaires, des annuaires et des liens vers des services externes.

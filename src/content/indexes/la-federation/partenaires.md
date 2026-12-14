@@ -1,5 +1,5 @@
 ---
-title: Nos Partenaires
+title: Nos partenaires
 description: Partenaires institutionnels, associatifs et techniques de la Fédération.
 intro: Découvrez les organismes qui soutiennent ou accompagnent les actions de la Fédération.
 navigation:

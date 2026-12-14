@@ -6,12 +6,20 @@ navigation:
   show: false
   order: 100
 links:
-  - label: Conseil d’administration
+  - label: Nos élus
     url: /la-federation/conseil-administration/
-  - label: L’équipe
+  - label: Notre équipe
     url: /la-federation/equipe/
-  - label: Documents statutaires
+  - label: Contacts par secteur
+    url: /la-federation/contacts-par-secteur/
+  - label: Siège et centre de formation
+    url: /la-federation/siege-et-centre-de-formation/
+  - label: Nos espaces naturels
+    url: /nature-et-biodiversite/territoires/
+  - label: Publications officielles
     url: /la-federation/documents-statutaires/
+  - label: La Fédération en chiffres
+    url: /la-federation/chiffres-cles/
 ---
 
 La Fédération Départementale des Chasseurs de la Vendée est une association régie par la loi de 1901. Son conseil d’administration, composé de représentants des territoires et des modes de chasse, définit la politique fédérale. Il s’appuie sur des commissions et sur les services administratif, technique et environnement.

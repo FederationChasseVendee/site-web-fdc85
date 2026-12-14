@@ -1,5 +1,5 @@
 ---
-title: La revue fédérale
+title: Le Chasseur Vendéen
 description: Publication d’information de la Fédération des Chasseurs de la Vendée.
 intro: La revue relaie la vie fédérale, les actions de terrain et les informations utiles aux chasseurs.
 navigation:

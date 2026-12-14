@@ -1,5 +1,5 @@
 ---
-title: Gestion cynégétique
+title: Plans de chasse et plans de gestion
 description: Comprendre l’organisation de la gestion des espèces et des territoires de chasse.
 intro: La gestion cynégétique cherche à concilier populations de faune sauvage, habitats et activités humaines.
 navigation:
@@ -15,6 +15,8 @@ links:
     url: /ressources/sdgc/
   - label: Dégâts causés par la faune
     url: /chasser-en-vendee/degats-causes-par-la-faune/
+  - label: Bilan provisoire des prélèvements 2024–2025
+    url: /bilans-de-plan-de-chasse/
 documents:
   - label: Schéma départemental de gestion cynégétique 2024-2030
     url: /assets/documents/sdgc/sdgc-2024-2030.pdf

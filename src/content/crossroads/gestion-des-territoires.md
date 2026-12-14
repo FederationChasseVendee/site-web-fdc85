@@ -15,10 +15,7 @@ cards:
   - title: Suivi sanitaire
     text: Comprendre la surveillance des maladies de la faune sauvage.
     url: /nature-et-biodiversite/veille-sanitaire-et-maladies/
-  - title: Recherche du gibier blessé
+  - title: La recherche du gibier blessé
     text: Trouver les coordonnées d’un conducteur de chien de sang.
     url: /chasser-en-vendee/recherche-animaux-blesses/
-  - title: Dégâts causés par la faune
-    text: Consulter les informations sur la prévention et le suivi des dégâts.
-    url: /chasser-en-vendee/degats-causes-par-la-faune/
 ---

@@ -32,7 +32,11 @@ La chasse accompagnée est accessible dès 15 ans, gratuitement pendant un an. L
 
 Pendant l’action de chasse, l’accompagné et son parrain disposent d’une seule arme pour deux. Le parrain doit remplir les conditions réglementaires, être assuré pour cet accompagnement et avoir suivi la formation prévue.
 
-La chasse accompagnée permet de découvrir plusieurs modes de chasse, mais ne dispense pas de réussir ensuite l’examen pour chasser seul. Pour préparer votre formation, [contactez la Fédération](/contact/).
+La chasse accompagnée permet de découvrir plusieurs modes de chasse, mais ne dispense pas de réussir ensuite l’examen pour chasser seul.
+
+La formation pratique dure 3 h 30 et se déroule au siège de la Fédération à La Roche-sur-Yon. Elle est encadrée par le service technique et comprend des mises en situation simulées. Prévoyez une tenue adaptée à la météo.
+
+Le catalogue 2026 indiquait une formation gratuite avec une caution de 50 €. Pour connaître les prochaines dates et confirmer les modalités, [contactez la Fédération](/contact/).
 
 ## Après un échec ou en cas de situation particulière
 

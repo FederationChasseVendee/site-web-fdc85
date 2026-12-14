@@ -4,6 +4,7 @@ image:
   decorative: true
   width: 1280
   height: 614
+order: 80
 title: Découverte de la chasse au vol
 description: Matinée d’initiation à la fauconnerie, à ses traditions, à sa réglementation et à ses modes de chasse.
 summary: Découvrir les rapaces utilisés, les pratiques actuelles et une démonstration en conditions réelles avec des spécialistes.

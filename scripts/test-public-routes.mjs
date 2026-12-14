@@ -7,7 +7,7 @@ test("les huit démarches restent explicites et ont une adresse unique", () => {
   assert.equal(procedures.length, 8);
   assert.equal(new Set(procedures.map(({ url }) => url)).size, 8);
   assert.deepEqual(procedures.map(({ title }) => title), [
-    "Passer mon permis", "Valider mon permis", "Se former", "Déclarer mes prélèvements",
+    "Passer mon permis", "Valider mon permis", "Nos formations", "Déclarer mes prélèvements",
     "Déclarer une arme", "Déclarer un dégât", "Déclarer une perte", "Espace Adhérent",
   ]);
   assert.equal(

@@ -7,31 +7,22 @@ navigation:
   label: La chasse en Vendée
   order: 20
 cards:
-  - title: Dates de chasse
+  - title: "Saison de la chasse : calendrier"
     text: Consulter les périodes et les arrêtés en vigueur.
     url: /chasser-en-vendee/dates-de-chasse/
-  - title: Bilans de plan de chasse
-    text: Lire le bilan provisoire des prélèvements de la saison 2024–2025.
-    url: /bilans-de-plan-de-chasse/
-  - title: Réglementation
-    text: Connaître les règles applicables en Vendée.
-    url: /chasser-en-vendee/reglementation/
-  - title: Prévention et sécurité
+  - title: Les espèces chassables ?
+    text: Vérifier quelles espèces peuvent être chassées et à quelles périodes.
+    url: /chasser-en-vendee/especes-chassables/
+  - title: La sécurité à la chasse
     text: Retrouver les règles et les bons comportements.
     url: /chasser-en-vendee/prevention-et-securite/
-  - title: Types et modes de chasse
+  - title: Les modes de chasse
     text: Découvrir la diversité des pratiques.
     url: /chasser-en-vendee/types-et-modes-de-chasse/
-  - title: Où chasser ?
+  - title: Où chasser ? Bourse au territoire
     text: Rechercher un territoire de chasse en Vendée.
     url: /chasser-en-vendee/ou-chasser/
-  - title: Associations de chasse
+  - title: Associations cynégétiques spécialisées
     text: S’informer sur les structures associatives.
     url: /chasser-en-vendee/associations-de-chasse/
-  - title: Police de la chasse
-    text: Comprendre la surveillance des territoires.
-    url: /chasser-en-vendee/police-de-la-chasse/
-  - title: Collision avec la faune
-    text: Adopter les premiers réflexes après une collision.
-    url: /chasser-en-vendee/collision-avec-la-faune/
 ---

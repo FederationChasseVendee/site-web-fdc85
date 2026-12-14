@@ -1,5 +1,5 @@
 ---
-title: L’équipe
+title: Notre équipe
 description: Services et collaborateurs de la Fédération des Chasseurs de la Vendée.
 intro: Retrouvez les interlocuteurs de la Fédération et leurs domaines d’intervention.
 navigation:
