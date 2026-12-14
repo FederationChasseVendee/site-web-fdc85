@@ -85,3 +85,18 @@ test("le carrefour Biodiversité et environnement propose quatre destinations pu
     .map((slug) => `${root}nature-et-biodiversite/${slug}/`));
   assert.ok(links.every((url) => canonical.has(url)));
 });
+
+test("les cartes des carrefours et accès thématiques ont une image décorative sans perdre leurs liens", () => {
+  for (const [file, label, count] of [
+    ["dist/devenir-chasseur/index.html", "Dans la rubrique Devenir chasseur", 6],
+    ["dist/ressources/index.html", "Dans la rubrique Toute la documentation", 5],
+  ]) {
+    const page = readFileSync(file, "utf8");
+    const nav = page.match(new RegExp(`<nav\\b[^>]*aria-label="${label}"[^>]*>(.*?)</nav>`, "s"));
+    assert.ok(nav, label);
+    assert.equal([...nav[1].matchAll(/<a\b[^>]*href=/g)].length, count);
+    const images = [...nav[1].matchAll(/<img\b[^>]*>/g)].map(([image]) => image);
+    assert.equal(images.length, count);
+    assert.ok(images.every((image) => /alt=""/.test(image) && /marais-de-bouin\.webp/.test(image)));
+  }
+});
