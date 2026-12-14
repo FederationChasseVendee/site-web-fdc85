@@ -69,10 +69,7 @@ fi
 check_redirect() {
   local source=$1 expected=$2 actual
   actual="$("${http_check[@]}" --output /dev/null --write-out '%{http_code} %{redirect_url}' "$ASTRO_SITE$source")"
-  if [[ "$actual" != "$expected" ]]; then
-    echo "Unexpected redirect for $source: $actual (expected $expected)" >&2
-    return 1
-  fi
+  node .github/deploy/check-redirect.mjs "$source" "$expected" "$actual"
 }
 check_redirect '/je-veux-devenir-chasseur/passer-son-permis/' "301 $ASTRO_SITE/mes-demarches/passer-mon-permis/"
 check_redirect '/fdc85-missing-page-probe' "302 $ASTRO_SITE/"
