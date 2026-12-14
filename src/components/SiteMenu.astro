@@ -1,6 +1,5 @@
 ---
 import site from "../content/site.json";
-import { permitValidationUrl } from "../lib/routes.mjs";
 import { resolveUrl } from "../lib/urls";
 import SmartLink from "./SmartLink.astro";
 
@@ -14,16 +13,11 @@ const currentPath = Astro.url.pathname;
 const isCurrent = (url: string) => currentPath === resolveUrl(url, base);
 
 const shortcuts: MenuLink[] = [
-  { label: "Valider mon permis", url: permitValidationUrl },
   { label: "Passer mon permis", url: "mes-demarches/passer-mon-permis/" },
   { label: "Nos formations", url: "formations/" },
   { label: "Devenir chasseur", url: "devenir-chasseur/" },
   { label: "Calendrier de la chasse", url: "chasser-en-vendee/dates-de-chasse/" },
-  { label: "Prévention et sécurité", url: "chasser-en-vendee/prevention-et-securite/" },
   { label: "Déclarer un dégât", url: "mes-demarches/declarer-un-degat/" },
-  { label: "Plans de chasse et de gestion", url: "chasser-en-vendee/gestion-cynegetique/" },
-  { label: "Les actualités", url: "actualites/" },
-  { label: "Espace Adhérent", url: "https://fdc85-2.retriever-ea.fr/html/Connexion.aspx" },
   ...site.primaryActions
     .filter((item) => item.url === "contact/")
     .map(({ label, url }) => ({ label, url })),
@@ -41,7 +35,7 @@ const shortcuts: MenuLink[] = [
       <div class="menu-sections">
         <h2>Rubriques du site</h2>
         <ul class="menu-list">
-          {site.navigation.map((link) => (
+          {site.navigation.filter((link) => link.url !== "communication-et-actualites/").map((link) => (
             <li><SmartLink href={link.url} aria-current={isCurrent(link.url) ? "page" : undefined}>{link.label}</SmartLink></li>
           ))}
         </ul>

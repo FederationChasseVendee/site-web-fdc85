@@ -26,7 +26,7 @@ La refonte doit partir des besoins des visiteurs, et non de l'organisation inter
 
 L'utilisateur demande de regrouper toutes les démarches dans « Mes démarches », pour les distinguer du reste du site consacré à la prise d'information. Les mêmes liens peuvent aussi être proposés dans les rubriques d'information, sans dupliquer les pages : « Devenir chasseur » doit notamment donner accès à « Passer mon permis » et « Valider mon permis en Vendée ».
 
-Le 12 décembre 2026, l’utilisateur choisit le PDF fourni « Arborescence - 111226 » comme référence du menu, plutôt que la carte mentale ou le menu de la maquette d’accueil. Le menu provisoire reprend ses sept rubriques, regroupe les formations dans « Vos démarches » et conserve les parcours et adresses existants. Les sujets sans contenu vérifié restent à compléter avant publication.
+Le 12 décembre 2026, l’utilisateur choisit le PDF fourni « Arborescence - 111226 » comme référence du menu, plutôt que la carte mentale ou le menu de la maquette d’accueil. Le 14 décembre, il demande de retirer « Communication & actualités » et plusieurs raccourcis du menu, sans supprimer leurs destinations. Les formations restent regroupées dans « Vos démarches » et les adresses existantes sont conservées. Les sujets sans contenu vérifié restent à compléter avant publication.
 
 ## Operating Context
 
@@ -87,4 +87,4 @@ Prévoir une navigation explicite, un vocabulaire courant, une lecture confortab
 
 Le socle actuel vise WCAG 2.2 AA. La refonte doit préserver cette ambition ; les contrôles automatiques ne constituent pas une certification.
 
-Le bouton « Menu » ouvre les sept rubriques et les raccourcis prioritaires sur ordinateur et mobile. Le 12 décembre 2026, l’utilisateur demande que le menu tienne sans défilement sur un écran d’ordinateur courant ; les sous-rubriques restent accessibles depuis leur page de rubrique. L’ouverture et la fermeture doivent être explicites et utilisables au clavier (dont Échap), au toucher et au zoom.
+Le bouton « Menu » ouvre les rubriques et les raccourcis retenus sur ordinateur et mobile. Le 12 décembre 2026, l’utilisateur demande que le menu tienne sans défilement sur un écran d’ordinateur courant ; les sous-rubriques restent accessibles depuis leur page de rubrique. L’ouverture et la fermeture doivent être explicites et utilisables au clavier (dont Échap), au toucher et au zoom.

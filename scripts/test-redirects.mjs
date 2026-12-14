@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 const origin = "https://chasseur-vendeen.fr";
@@ -34,6 +34,9 @@ test("les favoris WordPress mènent au bon parcours, y compris les liens encodé
   const root = [...canonical].reduce((shortest, path) => path.length < shortest.length ? path : shortest);
   const cases = [
     ["je-veux-devenir-chasseur/passer-son-permis/", `${root}mes-demarches/passer-mon-permis/`],
+    ["je-veux-devenir-chasseur/chasser-accompagne/", `${root}mes-demarches/passer-mon-permis/#chasse-accompagnee`],
+    ["permis-et-formations/chasse-accompagnee/", `${root}mes-demarches/passer-mon-permis/#chasse-accompagnee`],
+    ["devenir-chasseur/chasse-accompagnee/", `${root}mes-demarches/passer-mon-permis/#chasse-accompagnee`],
     ["je-suis-chasseur/espace-adherent-retriever/", `${root}mes-demarches/mon-espace/`],
     ["connaitre-la-reglementation/la-gestion-cynegetique/les-biens-publics/", `${root}gestion-des-territoires/gerer-son-territoire/#terrains-publics`],
     ["connaitre-la-reglementation/decladom/", "https://decladom.fr/"],
@@ -45,4 +48,11 @@ test("les favoris WordPress mènent au bon parcours, y compris les liens encodé
   for (const [source, destination] of cases) {
     assert.equal(rules.get(`${root}${source}`), destination, source);
   }
+});
+
+test("la chasse accompagnée figure dans la page du permis et le mémento retiré n’est pas publié", () => {
+  const page = readFileSync("dist/mes-demarches/passer-mon-permis/index.html", "utf8");
+  assert.match(page, /id="chasse-accompagnee"/);
+  assert.match(page, /formation pratique élémentaire obligatoire/);
+  assert.equal(existsSync("dist/assets/documents/reglementation/memento-reglementation-esod.pdf"), false);
 });

@@ -26,6 +26,14 @@ Pour réviser les questions théoriques, utilisez [l’entraînement officiel gr
 
 Après la réussite, [validez votre permis pour la Vendée](https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85) et assurez-vous avant de chasser.
 
+<h2 id="chasse-accompagnee">Chasse accompagnée</h2>
+
+La chasse accompagnée est accessible dès 15 ans, gratuitement pendant un an. Le futur chasseur suit d’abord une formation pratique élémentaire obligatoire. Une autorisation de chasser accompagné doit ensuite être délivrée avant toute pratique.
+
+Pendant l’action de chasse, l’accompagné et son parrain disposent d’une seule arme pour deux. Le parrain doit remplir les conditions réglementaires, être assuré pour cet accompagnement et avoir suivi la formation prévue.
+
+La chasse accompagnée permet de découvrir plusieurs modes de chasse, mais ne dispense pas de réussir ensuite l’examen pour chasser seul. Pour préparer votre formation, [contactez la Fédération](/contact/).
+
 ## Après un échec ou en cas de situation particulière
 
 Après un échec à l’examen, la Fédération indique qu’un nouveau dossier d’inscription doit être déposé. Pour une perte de titre ou toute autre situation particulière, consultez la démarche correspondante ou contactez la Fédération avant d’engager une procédure.

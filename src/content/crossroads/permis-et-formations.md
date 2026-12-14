@@ -18,7 +18,7 @@ cards:
     url: https://validationpermischasser.chasseurdefrance.com/?federation=FDC_85
   - title: Chasse accompagnée
     text: Découvrir la pratique avec un parrain.
-    url: /permis-et-formations/chasse-accompagnee/
+    url: /mes-demarches/passer-mon-permis/#chasse-accompagnee
   - title: S’entraîner à l’examen
     text: Réviser les questions théoriques avec Chassexam, l’outil officiel gratuit.
     url: https://www.chasseurdefrance.com/app-mobile-permis-chasse/

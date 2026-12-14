@@ -4,7 +4,7 @@
 
 Cette première étape décide de ce que les visiteurs doivent pouvoir trouver et de la façon de les y conduire. Elle ne décide pas encore du graphisme ni du framework de la copie propre.
 
-**Le menu provisoire reprend les sept rubriques du PDF « Arborescence - 111226 ».** Les actions restent dans « Vos démarches » ; les autres rubriques peuvent y renvoyer sans dupliquer les pages. L'accueil garde les accès rapides avant les actualités. Les personas servent à concevoir et tester les parcours ; le visiteur n'a pas à sélectionner un profil pour entrer.
+**Le menu provisoire s’appuie sur le PDF « Arborescence - 111226 », avec les retraits demandés le 14 décembre 2026.** Les actions restent dans « Vos démarches » ; les autres rubriques peuvent y renvoyer sans dupliquer les pages. L'accueil garde les accès rapides avant les actualités. Les personas servent à concevoir et tester les parcours ; le visiteur n'a pas à sélectionner un profil pour entrer.
 
 **Ce qui change depuis la version 1 :** Passer mon permis et Se former rejoignent Mes démarches comme entrées d'action. Les dégâts distinguent grand gibier et DECLADOM ; les pertes distinguent permis et arme. « Se connecter à mon espace » conduit à l'accès unique « Espace Adhérent ». « Devenir chasseur » propose aussi des liens directs pour passer et valider le permis.
 
@@ -12,6 +12,8 @@ Cette première étape décide de ce que les visiteurs doivent pouvoir trouver e
 
 | Statut | Point |
 | --- | --- |
+| Confirmé par l’utilisateur le 14 décembre 2026 | Retirer du menu « Communication & actualités », les raccourcis vers l’espace adhérent, la validation du permis, les actualités, la prévention et les plans de chasse. Conserver ces destinations ailleurs. Regrouper la chasse accompagnée dans « Passer mon permis » et préserver ses anciennes adresses. |
+| À vérifier avant publication | Les nouveaux chiffres communiqués sont 27 salariés, 11 648 chasseurs et 1 608 territoires. Leur période et leur source restent à confirmer : le rapport d’activité 2025–2026 existant indique 11 902 chasseurs et 1 589 territoires. |
 | Confirmé | Repartir d'un code propre, récupérer le contenu utile et retirer les fonctionnalités d'édition du site. |
 | Confirmé | Conserver un site statique qui guide vers les services externes existants, notamment les inscriptions, validations et espaces adhérents. |
 | Confirmé | Commencer par les personas et la navigation ; la moyenne d'âge du public est élevée. |
@@ -128,7 +130,7 @@ Les détails du PDF ne prouvent pas qu'une prestation ou une formation est actue
 
 Les pages conservées gardent leur adresse. La rubrique Recettes et ses documents sont retirés à la demande de l’utilisateur ; l’ancienne adresse `/telechargement/recettes/` renvoie vers « Toute la documentation ». Le menu reprend les destinations documentées, sans lien fictif pour les sujets à compléter.
 
-Le menu compact sépare les sept rubriques des accès rapides. Chaque rubrique s’ouvre par son seul intitulé. Les autres liens et les huit démarches restent disponibles sur leurs pages de rubrique.
+Le menu compact sépare les rubriques retenues des accès rapides. Chaque rubrique s’ouvre par son seul intitulé. Les autres liens et les huit démarches restent disponibles sur leurs pages de rubrique.
 
 **Confirmé par l’utilisateur le 12 décembre 2026 :** placer le logo à gauche de la barre de navigation et, à droite, les raccourcis, le champ « Recherche » avec sa loupe, puis le bouton « Menu ». Le champ reste sans fond et la recherche n’a pas de page dédiée. Les résultats renvoient vers les pages publiques existantes et permettent de trouver les références aux documents.
 La saisie déclenche la recherche à partir de quatre caractères après une courte pause ; Entrée et la loupe restent utilisables sans attendre.

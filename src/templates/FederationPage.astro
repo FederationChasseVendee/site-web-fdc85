@@ -19,9 +19,24 @@ const base = import.meta.env.BASE_URL;
 const federationFeatured = ["/la-federation/qui-sommes-nous/", "/la-federation/chiffres-cles/", "/la-federation/equipe/", "/la-federation/conseil-administration/", "/la-federation/partenaires/"];
 const otherCards = (await getCrossroadsCards(entry, slug)).filter((card) => !federationFeatured.includes(card.url));
 const missions = [
-  { title: "Missions de service public", text: "La Fédération prépare les candidats à l’examen et assure la validation du permis de chasser." },
-  { title: "Missions techniques", text: "Elle suit les populations, participe à la gestion des espèces et informe les chasseurs et responsables de territoires." },
-  { title: "Éducation à la nature et environnement", text: "Elle agit en faveur des habitats et conduit des actions d’éducation à la nature." },
+  { title: "Missions de service public", items: [
+    { label: "Permis et formations", text: "Préparer les candidats à l’examen, accueillir les futurs chasseurs accompagnés, assurer la validation annuelle et proposer des formations, notamment au piégeage et à la chasse à l’arc." },
+    { label: "Surveillance des territoires", text: "Participer à la surveillance et à la lutte contre le braconnage." },
+    { label: "Veille sanitaire", text: "Suivre la santé de la faune sauvage pour contribuer à la protection de la santé publique." },
+    { label: "Dégâts agricoles", text: "Prévenir les dégâts de grand gibier aux cultures et les indemniser dans le cadre prévu par la loi." },
+  ] },
+  { title: "Missions techniques", items: [
+    { label: "Suivi des espèces", text: "Observer les populations grâce aux comptages, aux indices d’évolution et aux données de prélèvement." },
+    { label: "Gestion durable", text: "Utiliser ces observations pour les programmes adaptés aux territoires et aux espèces, ainsi que pour les plans de chasse et de gestion." },
+    { label: "Actions collectives", text: "Accompagner les acteurs locaux dans la mise en place d’outils de gestion." },
+    { label: "Habitats et milieux naturels", text: "Agir avec les agriculteurs et les forestiers : haies, jachères et cultures favorables à la faune contribuent aux habitats et aux continuités écologiques." },
+  ] },
+  { title: "Éducation à la nature et environnement", items: [
+    { label: "Protection de l’environnement", text: "Agréée à ce titre, la Fédération contribue aux échanges sur la gestion de la faune sauvage et des habitats." },
+    { label: "Représentation", text: "Porter la voix de la chasse et des chasseurs dans les commissions départementales consacrées notamment à l’agriculture, aux espaces naturels et à l’aménagement foncier." },
+    { label: "Défense des milieux", text: "Pouvoir se porter partie civile en cas d’atteinte à l’environnement, aux espèces ou à leurs habitats." },
+    { label: "Sensibilisation", text: "Partager les connaissances de terrain et mener des actions d’éducation à la nature auprès des scolaires et du grand public." },
+  ] },
 ];
 ---
 
@@ -48,7 +63,9 @@ const missions = [
       {missions.map((mission) => (
         <details class="pill">
           <summary>{mission.title}</summary>
-          <p>{mission.text}</p>
+          <ul class="mission-items">
+            {mission.items.map(({ label, text }) => <li><strong>{label} :</strong> {text}</li>)}
+          </ul>
         </details>
       ))}
     </div>
@@ -92,6 +109,9 @@ const missions = [
   .federation-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
   .federation-cards .tile { min-height: clamp(12rem, 20vw, 17rem); }
   .federation-more { margin-top: 2rem; }
+  .mission-items { margin: 0; padding: 0 1.4rem 1.25rem 2.6rem; }
+  .mission-items li + li { margin-top: .65rem; }
+  .mission-items li::marker { color: var(--ocre); }
   @media (max-width: 44rem) {
     .federation-intro { grid-template-columns: 1fr; justify-items: center; }
     .federation-intro img { width: 8rem; }
