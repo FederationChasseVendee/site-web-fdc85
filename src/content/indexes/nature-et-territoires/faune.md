@@ -6,7 +6,6 @@ navigation:
   show: false
   order: 100
 source: species
-display: cards
 links: []
 emptyMessage: Les fiches espèces seront ajoutées progressivement.
 ---

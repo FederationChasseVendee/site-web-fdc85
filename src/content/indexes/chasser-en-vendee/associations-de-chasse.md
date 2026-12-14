@@ -6,7 +6,6 @@ navigation:
   show: false
   order: 100
 source: directories
-display: cards
 category: Association spécialisée
 links:
   - label: Rechercher un territoire de chasse
